@@ -144,6 +144,7 @@
 \newcommand{\on}{\operatorname}
 
 \newcommand{\eps}{\epsilon}
+\newcommand{\lb}{\lambda}
 \newcommand{\tl}{\tilde}
 
 % make \textbf automatically include math
@@ -174,6 +175,7 @@
 \newcommand{\trans}{\twoheadrightarrow}
 \newcommand{\tensor}{\otimes}
 \newcommand{\Tensor}{\bigotimes}
+\newcommand{\bigmid}{\Big |}
 \renewcommand{\mid}{~\middle|~}
 
 \newcommand{\subseteqop}{~\mathring \subseteq~}
@@ -181,6 +183,9 @@
 
 \newcommand{\supseteqop}{~\mathring \supseteq~}
 \newcommand{\supseteqcl}{~\bar \supseteq~ \vphantom{\mathring \subseteq}}
+
+\newcommand{\opensub}[2]{\underset{\subseteqop #2}{#1}}
+\newcommand{\opensubil}[2]{{#1}_{\subseteqop #2}}
 
 %--- STUFF IN FANCY BRACKETS ---
 \newcommand{\stack}[2]{\begin{array}{c} #1\\#2\end{array}}
@@ -194,6 +199,7 @@
 \newcommand{\dmu}{\ d\mu}
 \newcommand{\dist}{\textnormal{dist}}
 \newcommand{\spt}{\textnormal{spt}}
+\newcommand{\del}{\partial}
 
 % mathbb
 \newcommand{\bk}{\Bbbk}
@@ -236,11 +242,16 @@
 %mathfrac
 \newcommand{\fa}{\mathfrak{a}}
 
+
 % real numbers in fancy costumes
 \newcommand{\barR}{\ol{\mathbb{R}}}
 \newcommand{\bRnn}{\mathbb{R}^{n \times n}}
 \newcommand{\bRmn}{\mathbb{R}^{m \times n}}
 \newcommand{\bRnm}{\mathbb{R}^{n \times m}}
+
+% ol
+\newcommand{\oz}{{\ol{z}}}
+\newcommand{\ow}{{\ol{w}}}
 
 % vectors
 \newcommand{\vzero}{\kern-1.2pt\vec{\kern1.2pt 0}} 

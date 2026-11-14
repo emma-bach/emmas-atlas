@@ -584,7 +584,7 @@ Note that is simply a direct generalization of the Chebyshev metric \ref{th:cheb
 \chapter{Infinite Series}
 \section{Achilles and the Turtle}
 \section{Convergence Tests}
-\section{Real Power Series}
+\section{Power Series}
 \begin{definition}
 	A \tib{power series} is a series of the form
 	\begin{align*}
@@ -652,4 +652,42 @@ Note that is simply a direct generalization of the Chebyshev metric \ref{th:cheb
 \section{The Exponential Function}
 \chapter{Euclidean Geometry}
 \section{The Complex Numbers $\bC$}
+\begin{theorem}
+	Complex exponential function
+\end{theorem}
 \section{Circles, Angles and Trigonometry}
+\begin{theorem}
+	The complex exponential function gives a continuous surjection
+	\begin{align*}
+		\bR &\to S^1\\
+		x &\mapsto e^{ix}
+	\end{align*}
+\end{theorem}
+This means that the complex exponential function gives a parametrization of the circle. The one thing left to show is that $x$ corresponds to the angle on the circle in radians, i.e. that our surjection can be restricted to a bijection and that we do one full rotation each time we increase $x$ by $2\pi$.
+\begin{importantdefinition}{Sine and Cosine}{}
+	We define
+	\begin{align*}
+		\sin(x) = \Re e^{ix} =\\
+		\cos(x) = \Im e^{ix} =
+	\end{align*}
+\end{importantdefinition}
+\begin{theorem}
+	$\sin$ has a root in $\bR_{> 0}$.
+\end{theorem}
+\begin{importantdefinition}{}{}
+	We define the number $\pi \in \bR$ as the smallest nonzero root of $\sin x$.
+\end{importantdefinition}
+\begin{theorem}
+	We have $\sin(\pi/2) = 1$.
+\end{theorem}
+\begin{theorem}
+	We have:
+	\begin{align*}
+		\sin(x + \pi/2) = \cos(x)\\
+		\cos(x + \pi/2) = -\sin(x)
+	\end{align*}
+\end{theorem}
+\begin{theorem}
+	$e^{ix}$ is $\pi$-antiperiodic
+\end{theorem}
+Note that this also means that $e^{ix}$ is $2\pi$-periodic.

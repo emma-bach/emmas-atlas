@@ -1,0 +1,173 @@
+\part{Optimization Theory}
+\chapter{Newton-Type Methods}
+\begin{definition}
+	Newton's method is an algorithm for finding a root of a continuously differentiable function $f: \bR^n \to \bR^n$ whose differential is invertible, consisting of the following steps:
+	\begin{enumerate}
+		\item Make an initial guess $x_0 \in \bR^n$
+		\item Linearize $f$ via first-order Taylor expansion:
+		\begin{align*}
+			f(x_n) + Df(x_n)(x_{n+1} - x_n) := 0
+		\end{align*}
+		and take the solution as the next iterate:
+		\begin{align*}
+			f(x_n) + Df(x_n)(x_{n+1} - x_n) &:= 0\\
+			\implies f(x_n) + Df(x_n)(x_{n+1})  - Df(x_n)(x_n) &:= 0\\
+			\implies Df(x_n)(x_{n+1}) &:= Df(x_n)(x_n) - f(x_n)\\
+			\implies Df(x_n)^{-1}(Df(x_n)(x_{n+1})) &:= Df(x_n)^{-1}(Df(x_n)(x_n) - f(x_n))\\
+			\implies x_{n+1} &:= x_n - Df(x_n)^{-1}f(x_n)
+		\end{align*}
+	\end{enumerate}
+\end{definition}
+In practical applications, we usually only have access to an approximation $M_n$ of $Df(x_n)$, giving us a generalized iteration of the form
+\begin{align*}
+	x_{n+1} = x_n - M_n^{-1}f(x_n),
+\end{align*}
+whose convergence behaviour depends on how well $M_n$ approximates $Df(x_n)$.
+\section{Local Convergence}
+\begin{definition}
+	Let $x_n : \bN \to \bR^n$ be a sequence of vectors converging to a vector $x_\infty$. Then we say that:
+	\begin{enumerate}
+		\item $x_n$ converges \tib{Q-linearly} if there exists a constant $c \in \bR_{< 1}$ such that
+		\begin{align*}
+			\norm{x_{n+1} - x_\infty} \leq c\norm{x_n - \ol x_\infty}
+		\end{align*}
+		\item $x_n$ converges \tib{Q-superlinearly} if there exists a sequence of real numbers $c_n \to 0$ such that
+		\begin{align*}
+			\norm{x_{n+1} - x_\infty} \leq c_n\norm{x_n - \ol x_\infty}
+		\end{align*}
+		\item $x_n$ converges \tib{Q-quadratically} if there exists a constant $c \in \bR$ such that
+		\begin{align*}
+			\norm{x_{n+1} - x_\infty} \leq c\norm{x_n - \ol x_\infty}^2
+		\end{align*}
+	\end{enumerate}
+\end{definition}
+\begin{proposition}
+	As long as $x_n \neq x_\infty$ for all $n$, we have that:
+	\begin{enumerate}
+		\item $x_n$ converges \tib{Q-linearly} if
+		\begin{align*}
+			\limsup_{n \to \infty}
+			\frac{\norm{x_{n+1} - x_\infty}}{\norm{x_n - x_\infty}} < 1
+		\end{align*}
+		\item $x_n$ converges \tib{Q-superlinearly} if
+		\begin{align*}
+			\limsup_{n \to \infty}
+			\frac{\norm{x_{n+1} - x_\infty}}{\norm{x_n - x_\infty}} = 0
+		\end{align*}
+		\item $x_n$ converges \tib{Q-quadratically} if
+		\begin{align*}
+			\limsup_{n \to \infty}
+			\frac{\norm{x_{n+1} - x_\infty}}{\norm{x_n - x_\infty}^2} < \infty
+		\end{align*}
+	\end{enumerate}
+\end{proposition}
+In practice, for linear convergence, we desire reasonably small constants, such as $c \leq \frac{1}{2}$.
+\begin{theorem}
+	Let $f : \bR^n \to \bR^n$ be continuously differentiable with $f(x_\infty) = 0$. Let the sequence $x_n$ be given by a Newton-type iteration
+	\begin{align*}
+		x_{n+1} := x_n - M_n^{-1}f(x_n).
+	\end{align*}
+	Then $x_n$ converges to $x_\infty$ with contraction rate
+	\begin{align*}
+		\norm{x_{n+1} - x_n} \leq \kappa_n\norm{x_n - x_\infty} + \frac{\omega}{2}\norm{x_n - x_\infty}^2
+	\end{align*}
+	iff:
+	\begin{enumerate}
+		\item There exists $\omega \in \bR$ such that
+		\begin{align*}
+			\norm{M_n^{-1}(Df(x_n) - Df(x))} \leq \omega\norm{x_n - x}
+		\end{align*}
+		\item There exists $\kappa \in \bR_{< 1}$ and a sequence $\kappa_n : \bN \to \bR$ such that
+		\begin{align*}
+			\norm{M_n^{-1}(Df(x_n) - M_n)} \leq \kappa_n \leq \kappa
+		\end{align*}
+		\item These constants fulfill
+		\begin{align*}
+			\norm{x_0 - x_\infty} < \frac{2(1 - \kappa)}{\omega}
+		\end{align*}
+	\end{enumerate}
+\end{theorem}
+Notably, $\kappa = 0$ if we have $M_n = Df(x_n)$, so if convergence occurs in the exact Newton method, it is always quadratic.
+\begin{definition}
+	An iterative solution $x_{n+1} := G(x_n)$ to a root-finding problem $f(x_\infty) = 0$ with initial guess $x_0$ is called \tib{affine invariant} iff.
+	the iteration $y_{n+1} := G(y_n)$ with initial guess
+	\begin{align*}
+		y_0 = B^{-1}(x_0 - b)
+	\end{align*}
+	leads to iterates satisfying
+	\begin{align*}
+		y_n = B^{-1}(x_n - b).
+	\end{align*} Notably, these then become a solution to the transformed problem
+	\begin{align*}
+		\tilde f(x_\infty) := Af(By + b) = 0
+	\end{align*}
+\end{definition}
+Affine invariance is highly relevant for practical purposes, since the efficiency of an iteration that isn't affinely invariant will depend on factors like the chosen system of physical units in an engineering problem, and will generally require significantly more careful scaling of model equations.
+
+\begin{theorem}[\tbf{Ostrowski's Attractor Theorem}]
+	Let the sequence $x_n : \bN \to \bR^n$ be given by
+	\begin{align*}
+		x_{n+1} = G(x_n),
+	\end{align*}
+	where $G$ has a fixed point $G(x_\infty) = x_\infty$ and is continuously differentiable on a neighbourhood of that fixed point. Then:
+	\begin{enumerate}
+		\item If the spectral radius $\rho(G(x^\infty))$ is smaller than one, the fixed point is asymptotically stable and $x_n$ converges to $x_\infty$ $Q$-linearly, with the spectral radius as the convergence factor.
+		\item If the spectral radius is greater than one, $x_n$ may diverge even if $x_0$ is arbitrarily close to $x_\infty$.
+	\end{enumerate} 
+\end{theorem}
+\begin{theorem}[\tbf{Sufficient and Necessary Conditions for Local Convergence of Newton-Type Methods}]
+	Let the sequence $x_n : \bN \to \bR^n$ be given by the Newton type iteration
+	\begin{align*}
+		x_{n+1} = x_n - M(x_n)^{-1}f(x_n),
+	\end{align*}
+	where $f$ is twice continuously differentiable and $M$ is continuously differentiable and invertible in a neighbourhood of a root $x_\infty$ of $f$.
+	
+	Then if the spectral radius 
+	\begin{align*}
+		\sigma = \rho\lr(I - M(x_\infty)^{-1}Df(x_\infty))
+	\end{align*}
+	is smaller than one, $x_n$ converges to $x_\infty$ $Q$-linearly with convergence factor $\rho$. If $\sigma > 1$, the fixed point is unstable.
+\end{theorem}
+
+\clearpage
+
+\section{Global Convergence}
+
+For a given function $f : \bR^n \to \bR^n$, consider the merit function
+\begin{align*}
+	V(x) = \frac{1}{2}\norm{f(x)}^2,
+\end{align*}
+which shares the roots of $f$.
+We additionally have
+\begin{align*}
+	DV(x)^\top = Df(x)^\top f(x),
+\end{align*}
+so the exact Newton step $v(x) := -Df(x)^\top f(x)$ is a descent direction for any point with $f(x) \neq 0$. Thus, there exists $\alpha \in (0,1]$ such that
+\begin{align*}
+	V(x + \alpha v(x)) < V(x).
+\end{align*}
+We can enforce a more significant decrease of the merit function by enforcing the \tib{Armijo condition}
+\begin{align*}
+	V(x + \alpha v(x)) \leq V(x) + \alpha \gamma DV(x)v(x)
+\end{align*}
+for some constant $\gamma \in (0, 1/2)$. By choosing a step length $\alpha$ that satisfies the Armijo condition, we can prevent our iterates from jumping between points of nearly equal merit without making meaningful progress.
+\newpar
+A simple way of enforcing the Armijo condition is \tib{backtracking line search}, where one starts with $\alpha = 1$ and then sets $\alpha \gets \lambda \alpha$, with some constant $\lambda \in (0,1)$, until $\alpha$ fulfills the Armijo condition.
+\begin{proposition}
+	If $v(x)$ is a descent direction and $V$ is continuously differentiable, backtracking line search always terminates and returns the largest value
+	$\alpha \in \lr{\beta^n \mid n \in \bN}$ that satisfies the Armijo condition.
+\end{proposition}
+Thus, we can globalize the Newton method by setting
+\begin{align*}
+	x_{n+1} := x_n - \alpha(x_n)Df(x_n)^\top f(x_n),
+\end{align*}
+where $\alpha(x_n) \in (0,1]$. Under mild assumptions on $f$, this globalized Newton method converges to a stationary point of the merit function $V$, which may be a root of $f$ but which can also be any other point where $Df(x)$ is singular.
+\chapter{Numerical Optimal Control}
+\begin{definition}
+	A \tib{controlled dynamic system in continuous time} can be described by an ordinary differential equation
+	\begin{align*}
+		\dot x(t) = f(x(t), u(t), t) \quad t \in \bR
+	\end{align*}
+	where $t \in \bR$ represents time, $u(t) \in \bR^n$ are the \tib{controls}, and $x(t) \in \bR^m$ is the state.
+\end{definition}
+	

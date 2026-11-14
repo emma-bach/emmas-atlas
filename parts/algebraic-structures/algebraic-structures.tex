@@ -1,6 +1,62 @@
 \part{Algebraic Structures}
 \parttoc
 \chapter{$(\bN, +)$ is a Monoid}
+\begin{importantdefinition}{$(\bN, +)$ is a monoid}{}
+	Addition of natural numbers has the following properties:
+	\begin{enumerate}
+		\item The order in which we resolve a chain of additions doesn't matter - addition is \tib{associative}:
+		\begin{align*}
+			\forall &a,b,c \in \bN :\\
+			&(a + b) + c = a + (b + c)
+		\end{align*}
+		\item The number $0$ is a special element, which leaves other numbers unchanged when added to them:
+		\begin{align*}
+			\forall &n \in \bN:\\
+			&n + 0 = 0 + n = n
+		\end{align*}
+		we call such an element a \tib{neutral element} or \tib{identity element}.
+	\end{enumerate}
+	A \tib{monoid} is any algebraic structure which shares these key properties of the natural numbers. That means that we define a monoid to be any set $M$ equipped with any binary operation 
+	\begin{align*}
+		\diamond : M \times M &\to M\\
+		(m,n) &\mapsto m \diamond n,
+	\end{align*}
+	that is associative and has a neutral element.
+\end{importantdefinition}
+Note that while the natural numbers also fulfill $a + b = b + a$ - we say that addition of natural numbers is \tib{commutative} - we don't require that arbitrary monoid operations have to be commutative. 
+
+If $(M, *)$ is a monoid and $*$ is commutative, we can emphasize this fact by calling $(M, *)$ an \tib{abelian monoid}, or just a \tib{commutative monoid}.
+\begin{example}
+	A simple example of a non-commutative monoid that should be familiar to anyone who has programmed before is the \tib{free monoid on a set $\Sigma$}, also known less formally as a \tib{word monoid}. Our setup here is as follows:
+	\begin{enumerate}
+		\item We have some alphabet of characters, say
+		\begin{align*}
+			\Sigma = \lr{"a","w"}.
+		\end{align*}
+		\item We denote by $*$ the operation of string concatenation - simply taking two sequences of letters and writing one after the other:
+		\begin{align*}
+			"a" * "w" &= "aw"\\
+			"w" * "a" &= "wa"\\
+			"awa" * "wa" &= "awawa" 
+		\end{align*}
+		We see immediately that our operation isnt commutative, since $"a" * "w" \neq "w" * "a"$.
+		\item We allow an empty string $""$, which acts as our neutral element:
+		\begin{align*}
+			"a" * "" = "" * "a" = "a"
+		\end{align*}
+		\item Taking the set $\Sigma^*$ of everything that can be spelled using the letters in our alphabet, $(\Sigma^*, *)$ becomes a non-commutative monoid.
+	\end{enumerate}
+\end{example}
+\begin{exercise}
+	Check for yourself that the following examples also define monoids. Are they commutative? What are their neutral elements?
+	\begin{enumerate}
+		\item The positive natural numbers $\bN \setminus \lr{0}$, equipped with multiplication.
+		\item The set $\lr{\ttt{True}, \ttt{False}}$, equipped with logical \ttt{AND} or \ttt{OR}.
+		\item The power set $\cP(S)$ of any set $S$, equipped with set union or set intersection.
+		\item The set of functions $S \to S$ from any set $S$ into itself, equipped with function composition. 
+		\item The set of functions $S \to M$ from any set $S$ into a preexisting monoid $(M, \diamond)$, where $f \diamond g$ is the function taking $s \in S$ to $(f \diamond g)(s) = f(s) \diamond g(s)$.
+	\end{enumerate}
+\end{exercise}
 \chapter{$(\bZ, +, -)$ is a Group}
 \section{Group Homomorphisms}
 \begin{theorem}

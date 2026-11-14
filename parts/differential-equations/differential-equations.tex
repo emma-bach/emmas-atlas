@@ -1,0 +1,80 @@
+\part{Differential Equations}
+\chapter{Initial Value Problems}
+\begin{definition}
+	An \tib{ordinary differential equation}, \tib{ODE} for short, is any equation involving an unknown function and its derivatives. A general ODE takes the form
+	\begin{align*}
+		f(x, y(x), y'(x), y''(x), \hdots, y^{(n)}(x)) := 0
+	\end{align*}
+	If we additionally enforce initial values 
+	\begin{align*}
+		y(0) &= y_0,\\
+		y'(0) &= y_1,\\ 
+		\hdots
+	\end{align*}
+	we call our system of equations an \tib{initial value problem}.
+\end{definition}
+\begin{definition}
+	Most ODEs arising in practice take the form
+	\begin{align*}
+		y^{(n)}(x) = f(x, y(x), y'(x), y''(x), \hdots, y^{(n-1)})
+	\end{align*}
+	we refer to these as ODEs in \tib{explicit} or \tib{normal form}.
+\end{definition}
+\begin{importanttheorem}{Peano Existence Theorem}{}
+	Any explicit first-order initial value problem 
+	\begin{align*}
+		y'(t) &= f(t,y(t)),\\
+		y(0) &= y_0,
+	\end{align*}
+	with $f : \underset{\subseteqop \bR \times \bR^n}{U} \to \bR^n$ continuous, has a local solution $z : I \to \bR^n$ defined on a neighbourhood $I \subseteq \bR$ of $t_0$.
+\end{importanttheorem}
+The Peano existence theorem notably doesn't guarantee uniqueness - for example, the initial value problem
+\begin{align*}
+	y'(t) &= \sqrt{\abs{y(t)}}\\
+	y(0) &= 0
+\end{align*}
+is solved by the zero function, or by any function
+\begin{align*}
+	y(t) 
+	&=
+	\begin{cases}
+		0 & t \leq t_0\\
+		\frac{(t - t_0)^2}{4} & t \geq t_0
+	\end{cases}
+\end{align*}
+\begin{importanttheorem}{Local Picard-Lindelöf}{}
+	Any explicit first-order initial value problem 
+	\begin{align*}
+		y'(t) &= f(t,y(t)),\\
+		y(t_0) &= y_0,
+	\end{align*}
+	has a unique solution on $C : [t_0-\epsilon, t_0 + \epsilon] \times [y_0 - \delta, y_0 + \delta]$, as long as:
+	\begin{enumerate}
+		\item $f$ is Lipschitz continuous on $C$,
+		\item $f$ is bounded on $C$ by a constant $c$,
+		\item $c \cdot \epsilon \leq \delta$
+	\end{enumerate}
+\end{importanttheorem}
+\begin{corollary}
+	In particular, there exists a local solution if $f$ is continuously differentiable.
+\end{corollary}
+\begin{proof}
+	Every continuously differentiable function is locally Lipschitz.
+\end{proof}
+\begin{theorem}[\tbf{Grönwall's Inequality}] Let $b,c \geq 0$ be constants. Let $v$ be a nonnegative continuous function satisfying
+	\begin{align*}
+		v(x) \leq b + c\abs{\int_{x_0}^x v(t) ~dt}.
+	\end{align*}
+	Then 
+	\begin{align*}
+		v(x) \leq be^{c\abs{x - x_0}}
+	\end{align*}
+\end{theorem}
+\begin{importantcorollary}{Global Picard-Lindelöf}{}
+	Any explicit first-order initial value problem 
+	\begin{align*}
+		y'(t) &= f(t,y(t)),\\
+		y(t_0) &= y_0,
+	\end{align*}
+	with $f : \bR \times \bR^n \to \bR^n$ Lipschitz continuous in its final $n$ components, has a unique global solution $z : \bR \to \bR^n$.
+\end{importantcorollary}

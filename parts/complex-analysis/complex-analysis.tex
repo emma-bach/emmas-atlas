@@ -1,4 +1,40 @@
 \part{Complex Analysis}
+\chapter{Complex Differentiability}
+\section{Complex Derivatives}
+\begin{definition}
+	Let $f : \bC\to \bC$. We call $f$ \tib{complex differentiable} if it has a Fréchet derivative. We call $f$ \tib{holomorphic} on $U \subseteqop \bC$ if it is complex differentiable at each point $z \in U$.
+\end{definition}
+\begin{importanttheorem}{Cauchy-Riemann Equations}{}
+	Let $U \subseteq \bC$ be open, let $z_0 \in U$, and let $f : U \to \bC$. Then $f$ is complex differentiable if and only if it is differentiable as a function $\bR^2 \to \bR^2$ with $\del_1 f_1 = \del_2 f_2$ and $\del_2 f_1 = -\del_1 f_2$
+\end{importanttheorem}
+\begin{proofsketch}
+	Multiplication with a complex number $a + bi$ in $\bC$ corresponds to multiplication with a matrix
+	\begin{align*}
+		\begin{pmatrix}
+			a & -b\\
+			b & a
+		\end{pmatrix}.
+	\end{align*}
+	and vice versa. Thus, complex derivative define valid Jacobians, and a Jacobian corresponds to a complex number iff. it has the form
+	\begin{align*}
+		\begin{pmatrix}
+			\del_1 f_1 & \del_2 f_1\\
+			\del_1 f_2 & \del_2 f_2
+		\end{pmatrix}
+		=
+		\begin{pmatrix}
+			\del_1 f_1 & -\del_1 f_2\\
+			\del_1 f_2 & \del_1 f_1
+		\end{pmatrix}.
+	\end{align*}
+\end{proofsketch}
+\begin{theorem}
+	Let $f, g : \bC \to \bC$ be holomorphic on a connected open set $U \subseteqop \bC$. Then:
+	\begin{enumerate}
+		\item If $\Re(f) = \Re(g)$, we have $f(z) = g(z) + ic$ for some $c \in \bR$
+		\item If $\Im(f) = \Im(g)$, we have $f(z) = g(z) + c$ for some $c \in \bR$.
+	\end{enumerate}
+\end{theorem}
 \section{Complex Power Series}
 Since $\bC \cong \bR^2$, we know already that a series (or, more generally, a sequence) converges if and only if all components converge and is Cauchy if and only if all components are Cauchy. Additionally, our earlier proofs of absolute convergence of power series on their radius of convergence (\ref{th:realconvergenceradius}) and of the Cauchy-Hadamard formula (\ref{th:realcauchyhadamard})work identically for complex numbers.
 \begin{corollary}
@@ -12,5 +48,122 @@ Since $\bC \cong \bR^2$, we know already that a series (or, more generally, a se
 	The radius of convergence of a complex power series is given by
 	\begin{align*}
 		\rho = \frac{1}{\displaystyle \limsup_{n \to \infty} \abs{a_n}^\frac{1}{n}}
+	\end{align*}
+\end{corollary}
+\begin{theorem}
+	Complex power series are holomorphic on their radius of convergence, with derivative
+	\begin{align*}
+		\frac{d}{dz} \sum_{i = 0}^\infty a_n(z - z_0)^n = \sum_{i = 0}^\infty na_n (z - z_0)^{n-1}
+	\end{align*}
+\end{theorem}
+\section{Wirtinger Calculus}
+\begin{lemma}
+	Let $f : \bC \to \bC$ be $\bR$-linear. Then there exist unique $c_1, c_2 \in \bC$ such that
+	\begin{align*}
+		f(z) = c_1z + c_2 \ol z
+	\end{align*}
+\end{lemma}
+\begin{importantcorollary}{Wirtinger Derivatives}{}
+	Let $f : U \subseteqop \bC \to \bC$ be differentiable at $p \in U$ as a function $\bR^2 \to \bR^2$. Then there exist uniquely determined constants $\del_wf(p), \del_\ow f(p) \in \bC$, called the \tib{Wirtinger derivatives of $f$}, such that
+	\begin{align*}
+		Df(p)(z) = \del_wf(p)z + \del_\ow f(p)\oz
+	\end{align*}
+\end{importantcorollary}
+\begin{theorem}
+	Let $f : \opensubil{U}{\bC} \to \bC$ be $\bR^2$-differentiable at a point $p \in U$. Then we have
+	\begin{align*}
+		\del_w f(p) &= \frac{1}{2} \lr(\del_1 f(p) - i\del_2 f(p)),\\
+		\del_\ow f(p) &= \frac{1}{2} \lr(\del_1 f(p) + i\del_2 f(p)).
+	\end{align*}
+\end{theorem}
+\begin{importanttheorem}{}{}
+	Let $f : \opensubil{U}{\bC} \to \bC$ be $\bR^2$-differentiable at a point $p \in U$. Then $f$ is complex differentiable at $p$ if and only if $\del_\ow f(p) = 0$, in which case we get $f'(p) = \del_w(p)$.
+\end{importanttheorem}
+\begin{theorem}
+	The Wirtinger differential operators are $\bC$-linear and fulfill the product rule.
+\end{theorem}
+\begin{theorem}
+	Let $f : \opensubil{U}{\bC} \to \bC$ be $\bR^2$-differentiable at a point $p \in U$.
+	Let $I \subseteq \bR$ be an interval around $q \in \bR$. Let $\gamma : I \to U$ be differentiable with $\gamma(q) = p$. Then
+	\begin{align*}
+		(f \circ \gamma)'(q) = \del_w f(p)\gamma'(q) + \del_\ow f(p) \ol{\gamma'(q)}
+	\end{align*}
+\end{theorem}
+\section{Conformal and Biholomorphic Maps}
+\begin{proposition}
+	We call a differentiable function $f : V \to W$ orientation preserving/reversing iff. its differential $Df(x)$ is orientation preserving/reversing at every $x \in V$.
+\end{proposition}
+Note that:
+\begin{enumerate}
+	\item This matches our original definition, since linear maps are their own differentials.
+	\item Trying to check whether $f$ itself is somehow orientation preserving directly wouldn't work, since knowing the images of a basis under an arbitary nonlinear function doesn't actually tell us anything about the structure of the function, and indeed a nonlinear function might preserve the orientation of one basis but reverse the orientation of another.
+\end{enumerate}
+\begin{definition}
+	We call a function $f : \opensubil{U}{\bC} \to \bC$ \tib{antiholomorphic} on $U$ if $\ol f$ is holomorphic on $U$.
+\end{definition}
+\begin{exercise}
+	Show that holomorphic functions are orientation-preserving, while antiholomorphic functions are orientation-reversing.
+\end{exercise}
+\chapter{Complex Line Integrals}
+\begin{proposition}
+	A complex line integral can be written as a sum of real line integrals, as follows:
+\end{proposition}
+\section{Complex Antiderivatives}
+\begin{lemma}
+	Let $U \subseteqop \bC$ be open. Let $f : U \to \bC$ be continuous. Let $F_1, F_2 : U \to \bC$ be antiderivatives of $f$. Then $F_2 - F_1$ is locally constant.
+\end{lemma}
+\begin{theorem}
+	Let $U \subseteqop \bC$ be open and connected. Let $f : U \to \bC$ be continuous. Then the following are equivalent:
+	\begin{enumerate}
+		\item $f$ has an antiderivative on $U$.
+		\item $\int_\gamma f(z) ~dz = 0$ for all closed curves $\gamma : [a,b] \to U$.
+		\item If $\gamma_1 : [a,b] \to U$ and $\gamma_2 : [c,d] \to U$ are continuous with $\gamma_1(a) = \gamma_2(c)$ and $\gamma_1(b) = \gamma_2(d)$, then 
+		\begin{align*}
+			\int_{\gamma_1} f(z) ~dz = \int_{\gamma_2} f(z) ~dz
+		\end{align*}
+	\end{enumerate}
+\end{theorem}
+\begin{theorem}
+	Let $B \subseteqop \bC$ be an open ball. Let $f : B \to \bC$ be a continuous function such that the integral along the boundary of every rectangle contained in $B$ is zero. Then $f$ has an antiderivative on $B$.
+\end{theorem}
+\begin{theorem}[\tbf{Goursat's Lemma}]
+	Let $U \subseteqop \bC$ be open, $f : U \to \bC$ holomorphic, and let $R \subseteq U$ be a rectangle bounded by a curve $\gamma$. Then
+	\begin{align*}
+		\int_\gamma f(z) ~dz = 0
+	\end{align*}
+\end{theorem}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be open. Let $f : U \to \bC$ be holomorphic. Then there exists a neighbourhood around every $z \in U$ on which $f$ has an antiderivative.
+\end{corollary}
+\begin{corollary}
+	Every holomorphic function on an open star-shaped domain has an antiderivative.
+\end{corollary}
+\section{Cauchy's Integral Theorem}
+\begin{theorem}[\tbf{Cauchy's Rectangular Integral Theorem}]
+	Let $U \subseteqop \bC$ be open, $f : U \to \bC$ holomorphic, and let $R$ be a closed rectangle in $\bC$ bounded by $\gamma$. Let $\phi : R \to U$ be continuously differentiable. Then we have
+	\begin{align*}
+		\int_{\phi \circ \gamma} f(z) ~dz = 0.
+	\end{align*}
+\end{theorem}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be an open set containing some closed annulus 
+	\begin{align*}
+		\lr{z \in \bC \mid r \leq \abs{z - z_0} \leq R}
+	\end{align*}
+	around a point $z_0 \in U$.
+	Let $f : U \to \bC$ be holomorphic. Then
+	\begin{align*}
+		\int_{\gamma_R(z_0)} f(z) ~dz = \int_{\gamma_r(z_0)} f(z) ~dz
+	\end{align*}
+\end{corollary}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be an open set containing some closed disc 
+	\begin{align*}
+		\lr{z \in \bC \mid \abs{z - z_0} \leq R}
+	\end{align*}
+	around a point $z_0 \in U$.
+	Let $f : U \to \bC$ be holomorphic. Then
+	\begin{align*}
+		\int_{\gamma_R(z_0)} f(z) ~dz = 0
 	\end{align*}
 \end{corollary}
