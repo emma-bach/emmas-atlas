@@ -1,216 +1,219 @@
-\part{Differential Geometry}
-\chapter{Smooth Manifolds}
-\section{Abstract Smooth Manifolds}
-\begin{importantdefinition}{Smooth Manifolds via Charts}{smoothmanifoldcharts}
-	An \tib{$n$-dimensional smooth manifold} is a second-countable Hausdorff space $M$ together with a collection of maps called "charts" such that:
-	\begin{enumerate}
-		\item Each chart is a homeomorphism $\Phi : U \to U' \subseteq \bR^n$, where $U$ is open in $M$ and $U'$ is open in $\bR^n$.
-		\item Each point $x \in M$ is in the domain of some chart,
-		\item Given charts $\Phi : U \to U'$ and $\Psi : V \to V'$, the coordinate change function $\Phi\Psi^{-1} : \Psi(U \cap V) \to \Phi(U \cap V)$ is smooth (i.e. infinitely continuously differentiable)
-		\item The collection of charts is maximal, i.e. if a map fulfills conditions (1) and doesn't violate condition (3) when taken together with preexisting charts, then that new map is a chart.
-	\end{enumerate}
-	We call our any collection of charts satisfying conditions $1,2$ and $3$ an \tib{atlas} of $M$.
-\end{importantdefinition}
-Note that this definition directly generalizes topological manifolds, but with additional smoothness demands on our charts. Since most manifolds can't be equipped with the structure of a vector space, differentiability isn't well-defined for our charts $\Phi : U \to U \subseteq \bR^n$, so instead we move that demand to the coordinate change functions $\Phi\Psi^{-1}$, which are functions mapping $\bR^n$ into itself.
+\part{Smooth Manifolds}
+\chapter{Differentiable Structures}
+Our goal is to generalize the notion of differentiability to topological manifolds. This turns out to be non-trivial: Since $M$ is locally homeomorphic to $\bR^n$, given a homeomorphism $x : \opensubil{U}{M} \to \opensubil{x(U)}{\bR^n}$, it seems natural to define a function $f : \opensubil{U}{M} \to \bR$ to be differentiable at a point $p \in U$ if the pullback $f \circ x^{-1} : \bR^n \to \bR$ is differentiable at $p$. Unfortunately, if $p$ if $y : \opensubil{V}{M} \to \opensubil{y(V)}{\bR^n}$ is another homeomorphism defined on a different neighbourhood of $p$, our new pullback $f \circ y^{-1} : \bR^n \to \bR$ won't necessarily be differentiable at $p$.
 \newpar
-We also want to construct a second, slightly more abstract definition of a smooth manifold, based on the notion of \tib{functional structures}.
-\begin{importantdefinition}{}{}
-	Let $(X, \cO)$ be a topological space. A \tib{fuctional structure} on $X$ is a function $F_X$ defined on the collection $\cO$ of open sets in $X$, such that:
-	\begin{enumerate}
-		\item $F_X(U)$ is a subalgebra of the algebra $C(U, \bR)$ of continuous real-valued functions on $U$$^1$\marginnote{$^1$Originally defined in Exercise \ref{ex:realfunctionalgebra}.},
-		\item $F_X(U)$ contains all constant functions,
-		\item If $V \subseteq U$ and $f \in F_X(U)$, then $f|_V \in F_X(V)$, and
-		\item If $U = \bigcup_{i \in I} U_i$ and $f|_{U_i} \in F_x(U_i)$ for all $i$, then $f \in F_X(U)$.
-	\end{enumerate}
-	The pair $(X, F)$ is called a \tib{functionally structured space}.
-\end{importantdefinition}
-\noindent
-In particular, we care about the following functional structures on $X = \bR^n$:
-\begin{enumerate}
-	\item $F_X(U) = C(U, \bR)$,
-	\item $F_X(U) = C^k(U, \bR)$,
-	\item $F_X(U) = C^\infty(U, \bR)$,
-	\item $F_X(U) = A(U, \bR)$ ($=$ the set of analytic functions $U \to \bR$).
-\end{enumerate}
-\begin{exercise}
-	If $(X, F_X)$ is a functionally structured space, we can turn $(U, F_U)$ into a functionally structured space by setting $F_U(V) = F_X(V)$ for all subsets $V \subseteq U$.
-\end{exercise}
-\begin{importantdefinition}{}{}
-	A \tib{morphism of functionally structured spaces}
+This issue can be fixed by enforcing one extra condition: Since
+\begin{align*}
+	f \circ y^{-1} = f \circ x^{-1} \circ (x \circ y^{-1}),
+\end{align*}
+smoothness of the pullback by $x^{-1}$ implies smoothness of the pullback by $y^{-1}$ as long as the \tib{coordinate change function} $x \circ y^{-1}$ is differentiable. This is the key to defining smooth manifolds - we want to select among all homeomorphisms on a topological manifold a collection of local homeomorphisms such that the manifold is covered and coordinate changes are differentiable.
+
+\begin{definition}
+	Given two open subsets $U,V \subseteqop M$ and two homeomorphisms $x : \opensubil{U}{M} \to \opensubil{x(U)}{\bR^n}$ and $y : \opensubil{V}{M} \to \opensubil{y(V)}{\bR^n}$, we call $x$ and $y$ \tib{$C^k$-related} if the coordinate change maps
 	\begin{align*}
-		(X, F_X) \to (Y, F_Y)
+		y \circ x^{-1} : x(U \cap V) &\to y(U \cap V)\\
+		x \circ y^{-1} : y(U \cap V) &\to x(U \cap V)
 	\end{align*}
-	is a continuous function $\Phi : X \to Y$ such that precomposition pulls back elements of $F_Y(U)$ to elements of $F_X(\Phi^{-1}(U))$:
-	\begin{align*}
-		f \in F_Y(U) \implies f \circ \Phi \in F_X(\Phi^{-1}(U))
-	\end{align*}
-	An isomorphism, as always, is a morphism whose inverse exists and is a morphism.
-\end{importantdefinition}
-\begin{importantdefinition}{Smooth Manifolds via Functional Structure}{smoothmanifoldfunctional}
-	An $n$-dimensional differentiable manifold is a second countable \ul{functionally structured} Hausdorff space $(M, F)$ which is locally isomorphic to $(\bR^n, C^\infty)$, i.e. each point in $M$ has a neighborhood $U$ such that $(U, F_U) \cong (V, C^\infty_V)$.
-\end{importantdefinition}
-\pagebreak
-\begin{theorem}
-	Our two definitions of smooth manifolds are equivalent.
-\end{theorem}
+	are both $C^k$, or, equivalently, if either of the coordinate change maps is a $C^k$-diffeomorphism.
+\end{definition}
+
+Note that this is automatically vacuously true if $U \cap V = \emptyset$.
+
+\begin{definition}
+	A \tib{$C^k$-atlas $\cA$} on a topological $n$-maniold $M$ is a family of mutually $C^k$-related homeomorphisms $x : \opensubil{U_x}{M} \to \opensubil{x(U_x)}{\bR^n}$ whose domains cover $M$. A member $(x, U_x)$ of an atlas $\cA$ is called a \tib{chart} or \tib{coordinate system} on $U$.
+\end{definition}
+
+The term "coordinate system" originates from the fact that a chart $x$ assigns to each point $p \in M$ a tuple of "coordinates" $(x^1(p), \hdots, x^n(p)) \in \bR^n$.
+
+The simplest example of a smooth manifold is $\bR^n$, for which the identity $I_n : \bR^n \to \bR^n$ suffices as an atlas. Of course, nothing changes if we make the atlas bigger: Adding any number of $C^k$-diffeomorphisms $x : \opensubil{U}{\bR^n} \to \opensubil{V}{\bR^n}$ won't violate mutual $C^k$-relatedness, since compositions of diffeomorphisms are diffeomorphisms.
+
+\begin{corollary}
+ Any atlas $\cA$ of $C^k$-related charts on a topological manifold $M$ is contained in a unique maximal atlas $\ol \cA$ on $M$.
+\end{corollary}
 \begin{proof}
-	\begin{enumerate}
-		\item[$\Rightarrow:$] Let $M$ be a smooth manifold in the sense of Definition \ref{df:smoothmanifoldcharts}. We need to define the sets $F(U)$ for all open sets $U$. Let $U$ be the domain of a chart $\Phi : U \to U' \subseteq \bR^n$. Then we can set
-		\begin{align*}
-			F(U) = \lr{f \circ \Phi \mid f \in C^\infty(U', \bR)}
-		\end{align*}
-		Then $F$ inherits the properties defining a functional structure from $C^\infty(U', \bR)$, and $\Phi$ is an isomorphism between $F$ and $C^\infty$ by definition of $F$.
-		\item[$\Leftarrow:$] Let $(M, F)$ be a smooth manifold in the sense of Definition \ref{df:smoothmanifoldfunctional}. We take our charts $\Phi : U \to V$ to be isomorphisms $(U, F_U) \cong (V, C_V^\infty)$. 
-		\newpar
-		It remains to be shown that the coordinate change function $\theta := \Phi\Psi^{-1}$ of any pair of charts is $C^\infty$, and that our atlas is maximal.
-		Since $\theta$ is a morphism, $f \circ \theta$ is $C^\infty$ for any $f \in C^\infty$. Therefore, $\pi_i \circ \theta$ is $C^\infty$ for all $i \in [1..n]$, so $\theta$ is also $C^\infty$. 
-		\newpar
-		At the same time, if $\Phi$ and $\Psi$ are homeomorphisms and $\theta$ is $C^\infty$, then $\theta$ is clearly an isomorphism, since $\theta \in C^\infty$ implies $f \circ \theta \in C^\infty$ for all $f \in C^\infty$ and $\theta^{-1} \in C^\infty$ exists and fulfills the same conditions. Therefore, our atlas is maximal.
-	\end{enumerate}
+	Let $\cA$ be an atlas on $M$. Let $\ol \cA$ denote the set of all charts that are $C^k$-compatible with every chart in $\cA$.
+	\newpar
+	Let $(x,U)$ and $(y, V) \in \ol \cA$ be charts. Let $v  \in x(U \cap V)$ be arbitrary. Since the charts in $\cA$ cover $M$, there exists a chart $(z, W) \in \cA$ with $x^{-1}(v) \in W$. Since $p \in U \cap V \cap W$, and since $x$ and $y$ must be  $C^k$-compatible with $z$, it follows from composition that $x$ and $y$ must be $C^k$-compatible:
+	\begin{align*}
+		x \circ y^{-1} = (x \circ z^{-1}) \circ (z \circ y^{-1})
+	\end{align*}
+	\newpar
+	If $\cB$ is any other $C^k$-atlas containing $\cA$, then each of its charts must be smoothly compatible with each chart in $\cA$, giving us $\cB \subseteq \ol \cA$, so $\ol \cA$ is indeed maximal.
 \end{proof}
-\begin{proposition}
-	These two constructions are inverse to each other.
-\end{proposition}
-From now on, we will implicitly assume that every functional structure induced by a chart structure and every chart structure induced by a functional structure is created via this construction, where charts correspond to local isomorphisms of the functional structures.
-\newpar
-This lets us generalize smoothness from vector spaces to manifolds:
-\begin{importantdefinition}{}{}
-	A map between manifolds is called \tib{smooth} or \tib{$C^\infty$} if it is a morphism between their respective functional structures
+
+\begin{importantdefinition}{$C^k$-manifold}{}
+	A $C^k$-manifold is a pair $(M, \cA)$ consisting of a topological manifold $M$ equipped with a maximal $C^k$-atlas $\cA$.
 \end{importantdefinition}
-\begin{importanttheorem}{}{}
-	A map $f : M \to N$ between two smooth manifolds is smooth in the sense of being a morphism between functional structures if and only if, for any charts $\Phi : U \to U' \subseteq \bR^m$ on $M$ and $\Psi : V \to V' \subseteq \bR^n$ on $N$, the function $\Psi \circ f \circ \Phi^{-1}$ is smooth.
+
+\begin{definition}
+	Two $C^k$-manifolds $(M, \cA)$ and $(N, \cN)$ are called \tib{diffeomorphic} if there exists a function $f : M \to N$ such that
+	\begin{align*}
+		x \in \cB \Leftrightarrow x \circ f \in \cA.
+	\end{align*}
+\end{definition}
+
+\chapter{Bundles}
+\section{The Tangent Bundle of $\bR^n$}
+\section{General Vector and Tangent Bundles}
+A vector bundle is the canonical way of assigning a vector space to each point $p$ of a topological space $B$. If you are already familiar with fibre bundles, you can imagine a vector bundle as a fibre bundle whose fibres are vector spaces.
+\begin{importantdefinition}{Vector Bundles}{}
+	An \tib{$n$-dimensional vector bundle} or \tib{$n$-plane bundle} is a tuple
+	\begin{align*}
+		\xi = (E,B,\pi,\oplus,\odot),
+	\end{align*}
+	occasionally abbreviated to just $\pi : E \to B$,
+	consisting of:
+	\begin{enumerate}
+		\item Topological spaces $E$ and $B$, called the \tib{total space} and \tib{base space} of $\xi$,
+		\item A continuous surjection $\pi : E \to B$,
+		\item Maps
+		\begin{align*}
+			\oplus : \bigcup_{p \in B} \pi^{-1}(p) \times \pi^{-1}(p) \to E\\
+			\odot : \bR \times E \to E,
+		\end{align*}
+		such that:
+		\begin{enumerate}
+			\item $\odot$ and $\oplus$ map every fibre $\pi^{-1}(p)$ into itself, i.e. the images $\oplus(\pi^{-1}(p) \times \pi^{-1}(p))$ and $\odot(\bR \times \pi^{-1}(p))$ lie in $\pi^{-1}(p)$.
+			\item For each $p$, $(\pi^{-1}(p), \oplus, \odot)$ is an $n$-dimensional $\bR$-vector space.
+		\end{enumerate}
+	\end{enumerate}
+	Such that each fibre is locally homeomorphic to a product with $\bR^n$, i.e. for each $p \in B$, there exists a neighbourhood $U$ of $p$ and a homeomorphism $\phi : \pi^{-1}(U) \cong U \times \bR^n$ which is simultaneously a vector space isomorphism $\pi^{-1}(q) \cong q \times \bR^n$ for each $q \in U$.
+\end{importantdefinition}
+The simplest $n$-vector bundle over a topological space $B$ is just $B \times \bR^n$, with $\pi : B \times \bR^n \to B$ the usual projection, and the usual vector space structure on each fibre. Accordingly, this is called the \tib{trivial $n$-vector bundle over $B$} and denoted $\eps^n(B)$.
+\begin{definition}
+	An \tib{equivalence} between two vector bundles $\xi_1 = \pi_1 : E_1 \to B$ and $\xi_2 = \pi_2 : E_2 \to B$ over the same base space are equivalent if there is a homeomorphism $h : E_1 \to E_2$ which maps each fibre $\pi_1^{-1}(p)$ onto $\pi_2^{-1}(p)$ isomorphically.
+\end{definition}
+\begin{definition}
+	A bundle is called \tib{trivial} if it equivalent to the trivial bundle over its base space.
+\end{definition}
+\begin{definition}
+	A \tib{bundle map} between two vector bundles $\xi_1 = \pi_1 : E_1 \to B$ and $\xi_2 = \pi_2 : E_2 \to B$ over the same base space is a pair of continuous maps $\ol f : E_1 \to E_2$ and $f : B_1 \to B_2$ such that:
+	\begin{enumerate}
+		\item The bundle map commutes with the projections, i.e.
+		\begin{align*}
+			\pi_2 \circ \ol f = f \circ \pi_1,
+		\end{align*}
+		implying that $\ol f$ takes a fibre $\pi_1^{-1}(p)$ into $\pi_2^{-1}(f(p))$.
+		\item $\ol f$ is linear on each fibre.
+	\end{enumerate}
+\end{definition}
+Note that an equivalence of fibres is just a bijective bundle map.
+\begin{importanttheorem}{Tangent Bundles}{}
+	It is possible to assign to each smooth $n$-manifold $M$ an $n$-dimensional vector bundle $TM$ over $M$, and to each smooth map $f : M \to N$ a bundle map $(f_*, f)$, such that:
+	\begin{enumerate}
+		\item The assignment $f \to f_*$ is a monoid homomorphism, i.e. we have $(\id_M)_* = \id_{TM}$ and $(g \circ f)_* = g_* \circ f_*$.
+		\item There are equivalences $\phi^n : T\bR^n \cong \eps(\bR^n)$, and for every smooth function $f : \bR^n \to \bR^m$, we have
+		\begin{align*}
+			f_* \circ \phi^m = \phi^n \circ D_*f,
+		\end{align*}
+		where $D_*f(v,p) = (f(p), Df(p)(v))$ - thus, the tangent bundle of $\bR^n$ should be trivial, and $f_*$ should correspond to the differential of $f$.
+		\item If $U \subseteq M$ is an open submanifold, we have $TU \cong (TM)|_U$, and for each $f : M \to N$, we have $(f|_U)_* = f_*|_{TU}$
+	\end{enumerate}
+	We call $TM$ the \tib{tangent bundle of $M$}.
 \end{importanttheorem}
 \begin{proof}
-	\begin{enumerate}
-		\item[$\Rightarrow$:] Let $f : (M, F_M) \to (N, F_N)$ be a morphism. Let $\pi_i : \bR^n \to \bR$ be the $i$-th coordinate projection function. Since charts are isomorphisms, we get:
-		\begin{align*}
-			&\pi_i \in C^\infty(\bR^n, \bR)\\
-			\implies &\pi_i \circ \Psi \in F_N(V)\\
-			\implies &\pi_i \circ \Psi \circ f \in F_M(f^{-1}(V))\\
-			\implies &\pi_i \circ \Psi \circ f \circ \Phi^{-1} \in C^\infty(\Phi(f^{-1}(V)), \bR)
-		\end{align*}
-		Since every component of $\Psi \circ f \circ \Phi^{-1}$ is smooth, the entire function is smooth.
-		
-		
-		\item[$\Leftarrow$:] Let $\Psi \circ f \circ \Phi^{-1}$ be smooth for all charts $\Phi, \Psi$. Since $\Phi$ is bijective, the set on which this function is well-defined is 
-		\begin{align*}
-			\Phi(f^{-1}(V)) \cap \Phi(U) = \Phi(f^{-1}(V) \cap U).
-		\end{align*}
-		Let $g \in F_N(U)$. Then we have $g = h \circ \Psi$ for some chart $\Psi : V \to \bR^n$ and some smooth real-valued function $h \in C^\infty(\bR^n, \bR)$.
-		\newpar
-		We get:
-		\begin{align*}
-			&g := h \circ \Phi \in F_N(V)\\
-			\implies &h \in C^\infty(\bR^n, \bR)\\
-			\implies &h \circ \Psi \circ f \circ \Phi^{-1} \in C^\infty(\Phi(f^{-1}(V) \cap U),\bR)\\
-			\implies &(g \circ f)|_{f^{-1}(V) \cap U} = h \circ \Psi \circ f \circ \Phi^{-1} \circ \Phi \in F_M(f^{-1}(V) \cap U, \bR)
-		\end{align*}
-		Picking different charts $\Phi_i : U_i \to \bR^n$ whose domains cover $f^{-1}(V)$ gives $g \circ f \in F_M(f^{-1}(V))$ as desired.
-	\end{enumerate}
+	To make our construction easier to understand, we first investigate some properties of $TM$. If $(x, U \subseteqop M)$ is a chart, our construction provides an equivalence $x_* : TU \to T(x(U))$, with inverse $(x_*)^{-1} = (x^{-1})_* =: x_*^{-1}$. Since $TU$ should be equivalent to $(TM)|_U$, and $T(x(U))$ should be equivalent to $x(U) \times \bR^n$, $x_*$ should take each point $q \in \pi^{-1}(p)$ to some $(x(p),v)$, where $v \in \bR^n$. Since each $x_*$ should provide an isomorphism $\pi^{-1}(p) \cong \lr{p} \times \bR^n$, every vector $v$ should occur. If $(y,V)$ is another chart, we would similarly have $y_*(q) = (y(p),w)$ for some $w \in \bR^n$.
+	
+	We can figure out how $v$ and $w$ are related: $(x(p), v)$ is taken to $(y(p), w)$ by
+	\begin{align*}
+		y_* \circ x_*^{-1} = (y \circ x^{-1})_* : T\bR^n \to T\bR^n.
+	\end{align*} 
+	On $T\bR^n$, $f \to f_*$ is supposed to correspond to taking the differential, so
+	\begin{align*}
+		w = D(y \circ x^{-1})(x(p))(v)
+	\end{align*}
+	This is the clue that enables us to define the tangent bundle.
+	\newpar
+	If $(x, U)$ and $(y, V)$ are charts whose domains contain $p$, and $v,w \in \bR^n$, we define
+	\begin{align*}
+		(x,v) \sim_p (y,w) \Leftrightarrow w = D(y \circ x^{-1})(x(p))(v)
+	\end{align*}
+	Using the chain rule, it's not too hard to see that $\sim_p$ is an equivalence relation. We denote the euivalence class of $(x,v)$ by $[x,v]_p$. We call $T_pM := \lr{[x,v]_p, v \in \bR^n}$ the set of tangent vectors at $p$, and let $TM = \lr{T_pM \mid p \in M}$. We define $\pi$ to be the base point map $[x,v]_p \to p$, and define a vector space structure on each fibre $\pi^{-1}(p)$ via the intuitively obvious formulas
+	\begin{align*}
+		[x,v]_p + [x,w]_p &= [x, v+w]_p\\
+		\lambda \cdot [x,v]_p &= [x, \lambda \cdot v]_p.
+	\end{align*}
+	Since each $D(y \circ x^{-1})(x(p)$ is an automorphism of $\bR^n$, this definition is independent of chart choice. 
+	\newpar
+	Next, we need the right topology on the base space $TM$.
+	Our definition provides bijections
+	\begin{align*}
+		\phi_x : \pi^{-1}(U) &\to U \times \bR^n\\
+		[x,v]_q \mapsto (q,v),
+	\end{align*}
+	which we want to be our homomorphisms.
+	We will skip the details, but roughly speaking, this can be arranged by taking the initial topology provided by these bijections on each $\pi^{-1}(U)$, and then gluing these together into a topology on $TM$.
+	\newpar
+	We now have a vector bundle $\pi : TM \to M$. All that's left to do is to turn it into a proper tangent bundle. Given a map $f : M \to N$ and charts $(x, U \subseteqop M)$, $(y, V \subseteqop N)$, we define
+	\begin{align*}
+		f_*([x,v]_p) = [y, D(y \circ f \circ x^{-1})(x(p))(v)]_{f(p)}
+	\end{align*}
 \end{proof}
-Another concept that manifolds inherit from vector spaces is orientation:
-\begin{importantdefinition}{}{}
-	Let $M$ be an $n$-manifold. Then an atlas $A$ which is maximal with regards to the property that, for any pair of charts $\Phi, \Psi$ in the atlas, the Jacobian of the coordinate change function $\Phi\Psi^{-1}$ has positive determinant at all points in its domain, is called an \tib{orientation} of $M$. An $n$-manifold having such an atlas is called \tib{orientable}.
-\end{importantdefinition}
-\begin{theorem}
-	Every orientable manifold has at least two orientations.
-\end{theorem}
+
+\clearpage
+
+\section{Differentials of Curves}
+\begin{importanttheorem}{Tangent vectors are curves with shared derivatives}{}
+	Define a bundle $T^cM$ on $M$ as follows:
+	\begin{enumerate}
+		\item Elements of $T^cM$ are equivalence classes $[\gamma]_p^c$ of curves $\gamma : \mathring I \to M$ defined on an open interval around $\gamma(0) = p$ under the relation
+		\begin{align*}
+			\gamma_1 \approx_p \gamma_2 \Leftrightarrow D(x \circ \gamma_1)(0) = D(x \circ \gamma_2),
+		\end{align*}
+		where $(x,U)$ is any chart around $p$.
+		\item For $f : M \to N$, we define
+		\begin{align*}
+			f_* : T^cM \to T^cN\\
+			[\gamma]^c_p &\mapsto [f \circ \gamma]_{f(p)}^c
+		\end{align*}
+	\end{enumerate}
+	Then $T^cM$ is another tangent bundle on $M$.
+\end{importanttheorem}
 \begin{proofsketch}
-	Given an orientation of $M$, we can pick one coordinate of each chart and reverse the sign, leading to a new orientation.
+	Given a curve $\gamma : \mathring I \to \bR^n$ with $c'(0) = v$, we get an equivalence of bundles via
+	\begin{align*}
+		[x,v]_p \cong [x^{-1} \circ \gamma]_{p}
+	\end{align*}
+	and check that all desired properties are preserved under this equivalence. In particular, one such curve is given by $t \mapsto x(p) + tv$, giving us
+	\begin{align*}
+		[x,v]_p \cong [x^{-1}(x(p) + tv)]_{p}
+	\end{align*}
 \end{proofsketch}
-\begin{theorem}
-	Every connected manifold has at most two orientations.
-\end{theorem}
-\begin{proof}
-	Since charts are bijective, their Jacobians never have determinant zero.
-	\newpar
-	Now, $\cA$ and $\cB$ be two orientations. Define a map
-	$s(p) : M \to \lr{1,-1}$ by setting $s(p) = 1$ if all coordinate change functions $\Phi\Psi^{-1}$ involving one chart from each orientation have positive determinant (in which case all of them have positive determinant, since $\Phi\psi^{-1} = \Phi\Psi^{-1}\Psi\psi^{-1}$), and $s(p) = -1$ otherwise. Since Jacobian determinants vary continuously, $s(p)$ is locally constant. Since $M$ is connected, $s(p)$ must be constant, leaving two options:
+
+\clearpage
+
+\section{Derivations}
+\begin{importanttheorem}{Tangent vectors are derivations}{}
+	Define a bundle $T^\del M$ on $M$ as follows:
 	\begin{enumerate}
-		\item If $s(p) = 1$, then $\cA$ and $\cB$ are compatible, and must thus already contain each others charts, since orientations are maximal.
-		\item If $s(p) = -1$, let $\cC$ be another orientation for which the analogously defined function $s_C$ comparing $\cC$ to $\cA$ is negative. Then, given charts $\Phi_A, \Phi_B, \Phi_C$ from each orientation whose domains match, we get
+		\item $T^\del M$ is the set of \tib{derivations on $M$ at $p$}, i.e. the set of all $\bR$-linear maps $\del : C^\infty(M) \to \bR$ fulfilling the Leibniz product rule
 		\begin{align*}
-			\Phi_B \Phi_C^{-1} = (\Phi_B \Phi_A^{-1}) \circ (\Phi_A \Phi_C^{-1})
+			\del(f \cdot g) = f(p) \cdot \del g + g(p) \cdot \del f
 		\end{align*}
-		since the Jacobians of $(\Phi_B \Phi_A^{-1})$ and $(\Phi_A \Phi_C^{-1})$ have negative signs, the Jacobian of their composition must have positive sign, so $\cB$ and $\cC$ must be compatible, and thus identical.
-	\end{enumerate}
-\end{proof}
-\begin{definition}
-	As with topological manifolds, smooth manifolds with boundary are defined by taking smooth manifolds and replacing the domain of our charts with the upper half-space $\bH^n := \lr{x \in \bR^n \mid x_n \geq 0}$.
-\end{definition}
-\section{Induced Functional Structures}
-\begin{example}
-	Consider the torus $T^2$ defined as the quotient space of $\bR^2$ under the equivalence relation identifying points whose coordinates differ by integer amounts (this is fundamentally the same definition as taking the unit square $[0,1]^2$ with opposite sides identified). Let $q : \bR^2 \to T^2$ be the corresponding quotient map.
-	\newpar
-	Finding an atlas on $T^2$ isnt too complicated: For any open set $U \subseteq \bR^2$ with diameter at most one, $q : U \subseteq \bR^2 \to q(U) \subseteq T^2$ is a homeomorphism whose inverse we can take as a chart. Since these small diameter sets $U$ still collectively cover $\bR^2$, our charts domains $q(U)$ cover $T^2$. 
-	\newpar
-	If $\Phi = (q|_U)^{-1} : q(U) \to U \subseteq \bR^n$ and $\Psi = (q|_V)^{-1} : q(V) \to V \subseteq \bR^n$ are two charts defined in this way, then we have
-	\begin{align*}
-		\Phi\Psi^{-1} : \Psi(q(U) \cap q(V)) \to \Phi(q(U) \cap q(V))
-	\end{align*}
-	Since charts are injective, they respect intersection, giving us
-	\begin{align*}
-		\Phi(q(U) \cap q(V)) &= \Phi(q(U)) \cap \Phi(q(V)) = U \cap \Phi(q(V))\\
-		\Psi(q(U) \cap q(V)) &= \Psi(q(U)) \cap \Psi(q(V)) = \Psi(q(U)) \cap V
-	\end{align*}
-	Thus, $\Phi^{-1}$ takes the set $U \cap \Phi(q(V)) \subseteq U \subseteq \bR^2$ to its quotient $q(U) \cap q(V)$ in $T^2$ and then $\Psi$ takes that quotient to the set $\Psi(q(U)) \cap V$. By construction, out original set and our image set must be equivalent, and must thus be translated copies of each other. This tells us that our coordinate change function $\Phi\Psi^{-1}$ are simply translations, and thus smooth.
-	\newpar
-	TODO: Sketch
-\end{example}
-To find a sensible functional structure on $T^2$, we can take the following natural definition:
-\begin{definition}
-	Let $F_X$ be a functional structure on a topological space $X$. Let $\Phi : X \to Y$ be continuous. Then the \tib{induced functional structure} on $Y$ is given by the finest functional structure such that $\Phi$ is a morphism:
-	\begin{align*}
-		F_Y(V) = \lr{f \in C^0(V, \bR) \mid f \circ \Phi \in F_X(\Phi^{-1}[V])}
-	\end{align*}
-\end{definition}
-Note that this is fundamentally the same idea as the definition of the final topology induced by a continuous function $\Phi$. 
-\newpar
-We cannot expect this definition to always give a smooth structure on $Y$ - for example, if $Y$ isnt even a *topological* manifold, then any such attempt will obviously fail immediately. For now, we won't concern ourselves with attempts to show when exactly this does end up working out, and instead prove it separately in each application.
-\newpar
-In our current example, we want to take the structure induced by $q$ and show that $q|_U : U \subseteq \bR^2 \to q[U] \subseteq T^2$ is an isomorphism of functionally structured spaces for sufficiently small open $U$.
-\newpar
-Each $q|_U$ is already a morphism by definition of the induced functional structure, so all we need is a local inverse of $q|_U$.
-\newpar
-It suffices to simply take the actual inverse $q|_U^{-1}$, since
-\begin{align*}
-	\tau : q^{-1}[q[U]] &\to U\\
-	x &\mapsto q|_U^{-1}(q(x))
-\end{align*}
-corresponds to the map collapsing the set $q^{-1}[q[U]]$ of translated copies of $U$ back to the set $U$ itself. Since this map acts as a translation, and thus smoothly, on every connected component of $q^{-1}[q[U]]$, we have $\tau \in C^\infty(q^{-1}[q[U]], U)$. 
-\newpar
-Thus, for every $f \in C^\infty(U, \bR)$, we have
-\begin{align*}
-	(f \circ q|_U^{-1}) \circ q = f \circ \tau \in C^\infty(q^{-1}[q[U]], \bR),
-\end{align*}
-confirming that $f \circ q|_U^{-1} \in F_{T^2}(q[U])$$^*$\marginnote{$^*$Note that $q[U] = (q|_U^{-1})^{-1}[U]$}, and thus that $q|_U^{-1}$ is a morphism.
-\section{Tangent Spaces}
-\begin{importantdefinition}{Tangent Vectors}{}
-	Let $M$ be a smooth manifold. Let $\gamma : (-\eps, \eps) \to M$ be smooth with $\gamma(0) = p$. Then the directional derivative operator $D_\gamma$ assigning to each chart $\kappa : U \to \bR^n$ on an open neighbourhood $U$ of $p$ its directional derivative
-	\begin{align*}
-		D_\gamma(\kappa) = \ddt|_{t = 0} \kappa \circ \gamma
-	\end{align*}
-	along $\gamma$ at $p$ is also known as the \tib{tangent vector to $\gamma$ at $p$}. The set of all tangent vectors to $M$ at a point $p$ is denoted $T_pM$.
-\end{importantdefinition}
-\begin{theorem}
-	Let $M$ be a smooth $n$-manifold, let $p \in U \in \cO(M)$, and let $\kappa : U \to V \subseteq \bR^n$ be a chart. Then the evaluation function
-	\begin{align*}
-		D_p \kappa : T_pM &\to \bR^n\\
-		D_\gamma &\mapsto D_\gamma(\kappa) = \ddtz (\kappa(\gamma(t)))
-	\end{align*}
-	is bijective.
-\end{theorem}
-\begin{proof}
-	\begin{enumerate}
-		\item Injectivity follows from the chain rule - if two tangent vectors agree on one chart, they must agree on every chart:
+		\item For each $f : M \to N$, we define $f_* : T^\del M \to T^\del N$ via:
 		\begin{align*}
-			D_{\gamma_1}(\kappa_1) &= D_{\gamma_2}(\kappa_1)\\
-			\implies \ddtz \kappa_1 \circ \gamma_1 &= \ddtz \kappa_1 \circ \gamma_2\\
-			\implies \ddtz \kappa_2 \circ \gamma_1 
-			&=  D_{\kappa_1(p)}(\kappa_2 \circ \kappa_1^{-1}) \circ \ddtz \kappa_1 \circ \gamma_1\\
-			&=  D_{\kappa_1(p)}(\kappa_2 \circ \kappa_1^{-1}) \circ \ddtz \kappa_1 \circ \gamma_2\\
-			&=  \ddtz \kappa_2 \circ \gamma_2
+			f_*(\del)(g) = \del(g \circ f)
 		\end{align*}
-		\item Surjectivity follow
 	\end{enumerate}
-\end{proof}
+\end{importanttheorem}
+\begin{proofsketch}
+	If $(x, U)$ is a coordinate system around $p$, $T^\del M$ is spanned by the partial derivative operators
+	\begin{align*}
+		\pd{}{x^i}\bigmid_p : (f : M \to N) \mapsto \lr(\pd{f}{x^i}\bigmid_p := \del_i(f \circ x^{-1})(x(p))).
+	\end{align*}
+	Our equivalence is now given by
+	\begin{align*}
+		[x,v]_p \cong \sum_{i = 1}^n v^i \pd{}{x^i}\bigmid_p
+	\end{align*}
+\end{proofsketch}
+\begin{summary}
+	Given a chart $(x,U)$, we have a series of correspondences
+	\begin{align*}
+		TM &\cong T^cM \cong T^\del M\\
+		[x,v]_p &\cong [x^{-1}(x(p) + tv)]^c_p \cong \sum_{i = 1}^n v^i \pd{}{x^i}\bigmid_p 
+	\end{align*}
+\end{summary}
+
+\clearpage
+
+\section{All Tangent Bundles are Equivalent}

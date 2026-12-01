@@ -162,6 +162,122 @@ Thus, we can globalize the Newton method by setting
 	x_{n+1} := x_n - \alpha(x_n)Df(x_n)^\top f(x_n),
 \end{align*}
 where $\alpha(x_n) \in (0,1]$. Under mild assumptions on $f$, this globalized Newton method converges to a stationary point of the merit function $V$, which may be a root of $f$ but which can also be any other point where $Df(x)$ is singular.
+
+\clearpage
+
+\chapter{Nonlinear Programming}
+\begin{definition}
+	A \tib{nonlinear program} (NLP) is an optimization problem problem of the form
+	\begin{mini*}
+		{w \in \bR^n}{f(w)}{}{}
+		\addConstraint{g(w)}{= 0}
+		\addConstraint{h(w)}{\leq 0},
+	\end{mini*}
+	with twice differentiable functions:
+	\begin{enumerate}
+		\item $f \in C^2(\bR^n, \bR)$, which is called the \tib{objective function},
+		\item $g : C^2(\bR^n, \bR^{n_g})$, which is called the \tib{equality constraint function},
+		\item and $h \in C^2(\bR^n, \bR^{n_h})$, which is called the \tib{inequality constraint function}.
+	\end{enumerate}
+\end{definition}
+\begin{definition}
+	The \tib{feasible set} of an optimization problem is the set $\Omega$ of all $w \in \bR^n$ fulfilling all constraints.
+\end{definition}
+\begin{definition}
+	An inequality constraint $h_i(w) \leq 0$ is called \tib{active at $w \in \Omega$} if $h_i(w) = 0$. The set
+	\begin{align*}
+		\cA(w) : \lr{i \in \lr{1, \hdots, n_h \mid h_i(w) = 0}}
+	\end{align*}
+	is called the \tib{active set at $w$}.
+\end{definition}
+
+In many cases, $f,g$ and $h$ have some exploitable structure that allows easier solution of the given problem:
+
+\begin{definition}
+	A \tib{linear program} (LP) is an optimization problem of the form
+	\begin{mini*}{w \in \bR^n}{f(w) := c^\top w}{}{}
+		\addConstraint{Aw - b}{= 0}
+		\addConstraint{Cw - d}{\leq 0}
+	\end{mini*}
+	where $A \in \Hom(\bR^n, \bR^{n_g})$ and $C \in \Hom(\bR^n, \bR^{n_h})$ are matrices and $c \in \bR^n, b \in \bR^{n_g}$ and $d \in \bR^{n_h}$ are vectors.
+\end{definition}
+\begin{theorem}
+	The feasible set of a linear program is a (possibly unbounded) polytope. If the feasible set is unbounded, one of its vertices is always a globally optimal solution.
+\end{theorem}
+\begin{definition}
+	A \tib{quadratic program (QP)} is an optimization problem of the form
+	\begin{mini*}{w \in \bR^n}{f(w) := c^\top w + \frac{1}{2}w^\top B w}{}{}
+		\addConstraint{Aw - b}{= 0}
+		\addConstraint{Cw - d}{\leq 0},
+	\end{mini*}
+	where $A \in \Hom(\bR^n, \bR^{n_g})$ and $C \in \Hom(\bR^n, \bR^{n_h})$ are matrices, $B \in \Hom(\bR^n, \bR^n)$ is a symmetric matrix, and $c \in \bR^n, b \in \bR^{n_g}$ and $d \in \bR^{n_h}$ are vectors.
+\end{definition}
+Recall that even in the case where $B$ isn't symmetric, we still have $w^\top B w = w^\top B_S w$, where $B_S = \frac{B + B^\top}{2}$ is the symmetric part of $B$. Thus, restricting our attention to symmetric matrices doesn't reduce generality in any way.
+
+Also note that with a symmetric $B$, we get $\nabla^2 f(w) = B$, so $B$ is the Hessian matrix of $f$.
+\begin{definition}
+	An optimization problem with convex feasible set $\Omega$ and convex objective function $f : \Omega \to \bR$ is called a \tib{convex optimization problem}.
+\end{definition}
+\begin{theorem}
+	Every local minimum of a convex optimization problem is a global minimum.
+\end{theorem}
+\begin{theorem}
+	Let $\Omega$ be convex and open. Then $f \in C^2(\Omega, \bR)$ is convex if and only if the Hessian of $f$ is positive semi-definite, i.e:
+	\begin{align*}
+		\forall x \in \Omega : \nabla^2 f(x) \succeq 0
+	\end{align*}
+\end{theorem}
+In particular, a quadratic program is convex if and only if its quadratic part $B$ is positive semi-definite.
+
+\clearpage
+
+\section{First Order Optimality Conditions}
+
+\begin{definition}
+	Given an NLP with constraint functions $g,h$, we say that a point $w \in \Omega$ fulfills the \tib{linear independence constraint qualification} (LICQ) iff. the constraint gradients
+	\begin{align*}
+		\nabla g_i(w) : i \in [1..n_g]\\
+		\nabla h_i(w) : i \in \cA(w)
+	\end{align*}
+	are linearly independent.
+\end{definition}
+Note that this is equivalent to the Jacobian of the "full active constraint function"
+\begin{align*}
+	\tilde g(w) = 
+	\begin{pmatrix}
+		g(w)\\
+		h|_{i \in \cA(w)}(w)
+	\end{pmatrix}
+\end{align*}
+being invertible.
+\begin{theorem}
+	Let $w^* \in \Omega$ be a local minimizer of an NLP given by $f,g,h$. Then there exist multiplier vectors $\lambda^* \in \bR^{n_g}$ and $\mu^* \in \bR^{n_k}$ such that:
+	\begin{enumerate}
+		\item $Df(w^*)^\top + Dg(w^*)^\top \lambda^* + Dh(w^*)^\top\mu^* = 0$,
+		\item $g(w^*) = 0$,
+		\item $h(w^*) \leq 0$,
+		\item $\mu^* \geq$,
+		\item $\mu_i^*h_i(w^*) = 0$ for all $i \in [1..n_h]$.
+	\end{enumerate}
+	These properties are known as the \tib{KKT conditions} (Karush-Kuhn-Tucker conditions)
+\end{theorem}
+\begin{theorem}
+	Given a convex NLP and a point $w \in \Omega$ fulfilling the linear independence constraint qualifications, $w$ is a global minimizer if and only if the KKT conditions hold at that point.
+\end{theorem}
+\begin{definition}
+	Given an NLP in $f,g,h$, the associated \tib{Lagrangian function} is given by
+	\begin{align*}
+		\cL : \bR^n \times \bR^{n_g} \times \bR^{n_h} &\to \bR\\
+		(w,\lambda,\mu) &\mapsto f(w) + \lambda^\top g(w) + \mu^\top h(w).
+	\end{align*}
+\end{definition}
+In the absence of inequality constraints, the KKT conditions simplify to
+\begin{align*}
+	D\cL(\cdot, \lambda)(w) &= 0\\
+	g(w) &= 0
+\end{align*}
+\clearpage
+
 \chapter{Numerical Optimal Control}
 \begin{definition}
 	A \tib{controlled dynamic system in continuous time} can be described by an ordinary differential equation

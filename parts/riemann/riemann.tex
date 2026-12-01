@@ -1,0 +1,100 @@
+\part{Riemannian Geometry}
+
+\chapter{Riemannian Metrics}
+\chapter{Connections and Covariant Derivatives}
+
+Given a manifold $M$ and two vector fields $X,Y \in \fX(M)$, a connection is a generalization of the directional derivative of $Y$ by $X$:
+\begin{importantdefinition}{Konszul Connections}{}
+	A \tib{Koszul connection}, also known as a \tib{linear connection}, \tib{affine connection} on a $C^\infty$-manifold $M$ is a function
+	\begin{align*}
+		\nabla : \fX(M) \times \fX(M) \to \fX(M)
+	\end{align*}
+	Such that:
+	\begin{enumerate}
+		\item $\nabla$ is $C^\infty(M,\bR)$-linear in the first argument:
+		\begin{align*}
+			\nabla_{f \cdot X_1 + g \cdot X_2} Y = f \cdot \nabla_{X_1} Y + g \cdot \nabla_{X_2} Y
+		\end{align*}
+		\item $\nabla$ is $\bR$-linear in the second argument:
+		\begin{align*}
+			\nabla_X (\alpha Y_1 + \beta Y_2) = \alpha \nabla_X Y_1 + \beta \nabla_X Y_2
+		\end{align*}
+		\item $\nabla_X(\cdot)$ is an $X$-derivation:
+		\begin{align*}
+			\nabla_X(f \cdot Y) = \underbrace{X(f)} \cdot Y + f \cdot \nabla_X(Y)
+		\end{align*} 
+	\end{enumerate}
+\end{importantdefinition}
+(Recall that $X(f)$ intuitively corresponds to a generalization of the directional derivative $\nabla_X f$).
+
+\clearpage
+
+Alternatively, instead of taking directional derivatives by the entire vector field $X$, we can get an equivalent definition by only defining directional derivatives by individual tangent vectors $X(p)$:
+\begin{importantcorollary}{Connections evaluated at Tangent Vectors}{}
+	Take a function
+	\begin{align*}
+		\nabla : T_pM \times \fX(M) \to T_pM
+	\end{align*}
+	which is $\bR$-linear in the first argument, $C^\infty(M, \bR)$-linear in the second, and for which fulfills the Leibniz rule
+	\begin{align*}
+		\nabla_{X(p)} (f \cdot Y) = f(p) \cdot \nabla_{X(p)} Y + X(p)(f) \cdot Y(p).
+	\end{align*}
+	We get a definition equivalent to the Koszul connection via
+	\begin{align*}
+		\nabla_X Y(p) :=: \nabla_{X(p)} Y
+	\end{align*}
+\end{importantcorollary}
+\begin{proofsketch}
+	The given equation is obtained by evaluating a Koszul connection at $p$, and the Koszul equation follows from the fact the given equations hold at every $p$.
+\end{proofsketch}
+\begin{importantdefinition}{Covariant Derivative}{}
+	Given a vector field $Y \in \fX(M)$, the map
+	\begin{align*}
+		\nabla Y : TM &\to \fX(M)\\
+				v & \mapsto \nabla_v Y
+	\end{align*}
+	is known as the \tib{covariant derivative of $Y$}.
+\end{importantdefinition}
+
+\begin{definition}
+	Let $c : \ol I \to M$ be a curve on a $C^\infty$-manifold $M$. Let $X : \ol I \to TM$ be a map. Then:
+	\begin{enumerate}
+		\item We call $X$ a \tib{vector field along $c$} if $X(t) \in T_{c(t)}M$ holds for all $t \in \ol I$.
+		\item We call $X$ a \tib{$C^\infty$-vector field along $c$} if the components of $X$ are smooth.
+	\end{enumerate}
+\end{definition}
+
+\clearpage
+
+\section{Covariant Derivatives of Curves}
+\begin{importantdefinition}{Covariant Derivative along a Curve}{}
+	Let $c : \ol I \to M$ be a curve. Let $X$ be a smooth vector field on a neighbourhood of $c[\ol I]$. Then the map
+	\begin{align*}
+		\nabla_c X : \ol I &\to TM\\
+		t &\mapsto \nabla_{\dot c(t)} X
+	\end{align*}
+	is a $C^\infty$ vector field along $c$, known as the \tib{covariant derivative of $X$ along $c$.}
+\end{importantdefinition}
+We would like to generalize to arbitrary vector fields along $c$.
+\begin{importanttheorem}{}{}
+	There exists precisely one map
+	\begin{align*}
+		\nabla_c : \fX(\ol I) &\to \fX(\ol I)\\
+			X &\mapsto \nabla_c X
+	\end{align*}
+	defined on all $C^\infty$ vector fields along $c$, such that:
+	\begin{enumerate}
+		\item If $X(t) = Y(c(t))$ holds for some $C^\infty$ vector field $Y$ defined in a neighbourhood of $c(t)$, we have
+		\begin{align*}
+			\nabla_c X(t) = \nabla_{\dot c(t)} Y
+		\end{align*}
+		\item If $\dot c(t) = 0$, we have
+		\begin{align*}
+			\nabla_c X(t) = 0.
+		\end{align*}
+	\end{enumerate}
+\end{importanttheorem}
+\begin{proofsketch}
+	If $\ol c(t) = 0$, we define $\nabla_c X(t) = 0$ and check that the first condition still holds.
+	If $\ol c(t) \neq 0$, $c$ is an embedding, which lets us define the desired smooth extension $Y(c(t)) = X(t)$ of $X$.
+\end{proofsketch}

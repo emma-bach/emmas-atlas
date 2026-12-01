@@ -89,6 +89,9 @@
 \usepackage[osf, helvratio=.9]{newpxtext} % text font
 \usepackage{newpxmath} % math font
 
+% typesetting optimization
+\usepackage{optidef}
+
 
 %--- RENEWED COMMANDS ---
 
@@ -186,6 +189,7 @@
 
 \newcommand{\opensub}[2]{\underset{\subseteqop #2}{#1}}
 \newcommand{\opensubil}[2]{{#1}_{\subseteqop #2}}
+\newcommand{\pd}{\partialderivative}
 
 %--- STUFF IN FANCY BRACKETS ---
 \newcommand{\stack}[2]{\begin{array}{c} #1\\#2\end{array}}
@@ -241,6 +245,7 @@
 
 %mathfrac
 \newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fX}{\mathfrak{X}}
 
 
 % real numbers in fancy costumes
@@ -389,7 +394,7 @@
 \newtheorem{definition}[lemma]{Definition}
 \newtheorem{example}[lemma]{Example}
 \newtheorem{counterexample}[lemma]{Counterexample}
-\newtheorem{anmerkung}[lemma]{Comment}
+\newtheorem{summary}[lemma]{Summary}
 
 % --- CUSTOM ENVIRONMENTS ---
 

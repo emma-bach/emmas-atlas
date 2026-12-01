@@ -167,3 +167,346 @@ Note that:
 		\int_{\gamma_R(z_0)} f(z) ~dz = 0
 	\end{align*}
 \end{corollary}
+\begin{theorem}[\tbf{Cardinal Sine Integral}]
+	\begin{align*}
+		\int_0^\infty \frac{\sin x}{x} ~dx = \frac{\pi}{2}
+	\end{align*}
+\end{theorem}
+\begin{theorem}[\tbf{Fresnel Integral}]
+	\begin{align*}
+		\int_0^\infty \cos(x^2) ~dx = \sqrt{\frac{\pi}{8}}
+	\end{align*}
+\end{theorem}
+
+\clearpage
+
+\section{Homotopic Curves}
+\begin{importantdefinition}{}{}
+	Let $X,Y$ be topological spaces. Let $f,g : X \to Y$ be continuous. Then $f$ is called \tib{homotopic} to $g$ via a map $h$ iff. $h$ is a "continuous interpolation between $f$ and $g$", i.e:
+	\begin{enumerate}
+		\item $h$ is a continous map $X \times [0,1] \to Y$,
+		\item For all $x \in X$, we have $h(x,0) = f(x)$,
+		\item For all $x \in X$, we have $h(x,1) = g(x)$.
+	\end{enumerate}
+	We call $h$ a \tib{free homotopy}, or simply a \tib{homotopy}, between $f$ and $g$. We write $f \simeq_h g$ if $f$ is a homotopy between $f$ and $g$. We write $f \simeq g$ if there exists a homotopy between $f$ and $g$.
+\end{importantdefinition}
+\begin{definition}
+	If a function is homotopic to a constant function, we call that function \tib{null-homotopic.}
+\end{definition}
+\begin{definition}
+	We say that $f$ and $g$ are \tib{homotopic relative to a subset $A \subseteq X$} and write $f \simeq g \rel A$ iff:
+	\begin{enumerate}
+		\item $f \simeq_h g$,
+		\item For all $t \in [0,1]$, we have $h(\cdot, t)|_A = f|_A = g|_A$, i.e. $f,g$ and $h$ are equal for every point in $A$.
+	\end{enumerate}
+\end{definition}
+Homotopy is one of the most fundamental concepts in algebraic topology. However, for now, we just want to do complex analysis, so we restrict ourselves to the special case of curves and loops and leave generality for later.
+\begin{importantdefinition}{Homotopy of Curves and Loops}{}
+	Let $U \subseteq \bC$ be open. Let $\gamma_1, \gamma_2 : [a,b] \to U$ be continuous. Then:
+	\begin{enumerate}
+		\item If $\gamma_1$ and $\gamma_2$ share their end points, we care about homotopy relative to $\lr{a,b}$, i.e. the homotopy should leave the end points fixed:
+		\begin{align*}
+			\forall &s \in [a,b], t \in [0,1]:\\
+			&h(s,0) = \gamma_1(s)\\
+			&h(s,1) = \gamma_2(s)\\
+			&h(a,t) = \gamma_1(a) = \gamma_2(a)\\
+			&h(b,t) = \gamma_1(b) = \gamma_2 (b)
+		\end{align*}
+		\item If $\gamma_1$ and $\gamma_2$ are closed curves (that may or may not share end points), we interpret $\gamma_1$ and $\gamma_2$ as maps $S^1 \to U$, and accordingly care about free homotopy as maps $S^1 \to U$. This encodes the addtional assumption that the interpolating curves should remain closed:
+		\begin{align*}
+			\forall &s \in [a,b], t \in [0,1]:\\
+			&h(s,0) = \gamma_1(s)\\
+			&h(s,1) = \gamma_2(s)\\
+			&h(a,t) = h(b,t)
+		\end{align*}
+	\end{enumerate}
+\end{importantdefinition}
+\begin{definition}
+	A closed curve $\gamma \in C^0([a,b], U)$ is called \tib{null homotopic} if it is freely homotopic to a constant curve. A connected open set $U \subseteq \bC$ is called \tib{simply connected} if every curve in $U$ is null homotopic. 
+\end{definition}
+
+\begin{lemma}[\tbf{Covering lemma for uniformly continous maps}]
+	Let $U \subseteq \bC$ be open. Let $K \subseteq \bR^n$ compact. let $H : K \to U$ be continuous. Then there exist $r, \delta \in \bR_{> 0}$ such that every subset $A \subseteq K$ with diameter $\diam(A) < \delta$ fulfills
+	\begin{align*}
+		\forall x \in A : H(A) \subseteq B_r(H(x)) \subseteq U
+	\end{align*}
+\end{lemma}
+
+\begin{definition}
+	Given points $z_0, \hdots, z_n \in \bC$, we write
+	\begin{align*}
+		[z_0, \hdots, z_n] := \gamma_{z_0, z_1} * \hdots * \gamma_{z_{n-1}, z_n}
+	\end{align*}
+	to denote the concatenation of straight paths between them.
+\end{definition}
+\begin{definition}
+	Let $U \subseteq \bC$ be open. let $\gamma \in C^0([a,b], U)$. Then a decomposition $Z$ of $[a,b]$ into
+	\begin{align*}
+		a = t_0 < \hdots < t_n = b
+	\end{align*}
+	is \tib{permissible} if there exist open unit balls $B_1, \hdots, B_n \subseteq U$ such that
+	\begin{align*}
+		\forall k \in [1..n] : \gamma([t_{k-1}, t_k]) \subseteq B_k.
+	\end{align*}
+	If a decomposition is permissible, we call the polygonal connection
+	\begin{align*}
+		\sigma_Z := [\gamma(t_0),  \hdots, \gamma(t_n)]
+	\end{align*}
+	the \tib{chord polygon of $\gamma$ by $Z$}.
+\end{definition}
+By the previous lemma, every decomposition of $[a,b]$ into pieces smaller than $\delta$ is permissible.
+\begin{theorem}
+	Let $U \subseteq \bC$ be open. Let $f : U \to \bC$ be holomorphic. Let $\gamma \in C^0([a,b], U)$. Then:
+	\begin{enumerate}
+		\item If $Z$ is a permissible decomposition of $\gamma$ with associated open balls $B_1, \hdots, B_n$, we have
+		\begin{align*}
+			\int_{\sigma_Z} f(z) ~dz =
+			\sum_{k = 1}^n F_k(\gamma(t_k)) - F_k(\gamma(t_{k-1})).
+		\end{align*}
+		\item Given any pair of permissible decompositions $Z$ and $Z'$ of $\gamma$, we have
+		\begin{align*}
+			\int_{\sigma_Z} f(z) ~dz = \int_{\sigma_{Z'}} f(z) ~dz
+		\end{align*}
+		\item If $\gamma$ is piecewise $C^1$, every permissible decomposition $Z$ of $\gamma$ fulfills
+		\begin{align*}
+			\int_\gamma f(z) ~dz = \int_{\sigma_Z} f(z) ~dz.
+		\end{align*}
+	\end{enumerate}
+\end{theorem}
+\begin{definition}
+	If $\gamma$ is simply $C^0$, but not piecewise $C^1$, the previous theorem tells us it is natural to define
+	\begin{align*}
+		\int_\gamma f(z) ~dz := \int_{\sigma_Z} f(z) ~dz.
+	\end{align*}
+	for any permissible decomposition $Z$ of $\gamma$.
+\end{definition}
+Note that this only makes sense for holomorphic functions - if $f$ is merely continuous, the value of this integral can depend on the choice of $Z$.
+\begin{importanttheorem}{Cauchy's Integral Theorem for Homotopic Curves}{}
+	Let $U \subseteq \bC$ be open, $f : U \to \bC$ holomorphic, and $\gamma_0, \gamma_1 \in C^0([a,b], U)$ piecewise $C^1$. Then if $\gamma_0$ and $\gamma_1$ are either relatively homotopic or loop homotopic in $U$, we have
+	\begin{align*}
+		\int_{\gamma_0} f(z) ~dz = \int_{\gamma_1} f(z) ~dz
+	\end{align*}
+\end{importanttheorem}
+\begin{corollary}
+	If $\gamma$ is null-homotopic in $U$, we have
+	\begin{align*}
+		\int_\gamma f(z) ~dz = 0
+	\end{align*}
+\end{corollary}
+\begin{corollary}
+	Let $U \subseteq \bC$ be connected, simply connected and open. Let $f : U \to \bC$. Then $f$ has an antiderivative on $U$.
+\end{corollary}
+Notably, these corollaries give us a down-to-earth way of testing whether a set $U \subseteq \bC$ is simply connected - for example, we can immediately tell that $C^*$ is not simply connected, since
+\begin{align*}
+	\int_{\gamma_r(0)} \frac{1}{z} ~dz \neq 0.
+\end{align*}
+
+\chapter{Cauchy's Integral Formula}
+
+\section{Smoothness of Holomorphic Functions}
+\begin{importanttheorem}{Cauchy's Integral Formula}{}
+	Let $U \subseteq \bC$ be open with $\ol{B_r(z_0)} \subseteq U$.
+	Let $f : U \to \bC$ be holomorphic. Then for every $z \in B_r(z_0)$, we have
+	\begin{align*}
+		f(z) = \frac{1}{2\pi i} \int_{\gamma_r(z_0)} \frac{f(t)}{t - z} ~dt
+	\end{align*}
+\end{importanttheorem}
+\begin{corollary}[\tbf{A kind of complex Mean Value Theorem}]
+	Let $f$ be holomorphic on an open set $U \subseteqop \bC$. Let $\ol{B_r(z_0)} \subseteqcl U$. Then $f(z_0)$ is the mean value $f$ takes on the circle $\gamma_r(z_0)$:
+	\begin{align*}
+		f(z_0) = \frac{1}{2\pi} \int_0^{2\pi} f(z_0 + re^{it}) ~dt
+	\end{align*}
+\end{corollary}
+\begin{corollary}[\tbf{A weak maximum principle}]
+	Let $U \subseteqop \bC$ be open. Let $f : U \to \bC$ be holomorphic on $U$. Then $\abs{f}$ doesn't have any strict local maxima in $U$, i.e. for every $z_0 \in U$ and every neighbourhood $V \subseteq U$ of $z_0$, there exists $z \in V \setminus \lr{z_0}$ with $\abs{f(z)} \geq \abs{f(z_0)}$.
+\end{corollary}
+\begin{corollary}
+	We have
+	\begin{align*}
+		\int_\bR \frac{1}{1+x^2} ~dx = \pi
+	\end{align*}
+\end{corollary}
+\begin{corollary}
+	We have
+	\begin{align*}
+		\int_\bR \frac{\cos(x)}{1 + x^2} ~dx = \frac{\pi}{e}
+	\end{align*}
+\end{corollary}
+\begin{importanttheorem}{Holomorphic Functions are Smooth}{}
+	Let $U \subseteqop \bC$ be open, let $z_0 \in U$, and let $f$ be holomorphic on $U$. Let
+	\begin{align*}
+		d := \sup\lr{r > 0 \mid B_r(z_0) \subseteq U}
+	\end{align*}
+	be the Radius of the largest open disc around $z_0$ contained in $U$. Then $f$ can be uniquely expressed as a power series
+	\begin{align*}
+		f(z) = p(z) = \sum_{n = 0}^\infty a_n(z - z_0)^n
+	\end{align*}
+	on $B_d(z_0)$, although the convergence radius $\rho$ may be larger than $d$. Furthermore, the coefficients are given by the Cauchy coefficient formula
+	\begin{align*}
+		a_n = \frac{1}{2\pi i} \int_{\gamma_r(z_0)} \frac{f(t)}{(t - z_0)} ~dt
+	\end{align*}
+\end{importanttheorem}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be open, let $f$ be holomorphic on $U$, let $z_0, z \in U$, and let $d := \sup\lr{r > 0 \mid B_r(z_0) \subseteq U}$, as above. Then we have
+	\begin{align*}
+		f^{(n)}(z) = \frac{n!}{2\pi i} \int_{\gamma_r(z_0)} \frac{f(t)}{(t - z)^{n+1}} ~dt
+	\end{align*}
+\end{corollary}
+\begin{corollary}[\tbf{Morera's Theorem}]
+	Let $U \subseteqop \bC$ be open. Let $f : U \to \bC$ continuous. Then if 
+	\begin{align*}
+		\int_\gamma f(z) ~dz = 0
+	\end{align*}
+	holds for the boundary curve $\gamma$ of any closed triangle contained in $U$, $f$ is holomorphic on $U$.
+\end{corollary}
+\begin{corollary}[\tbf{Liouville's Theorem}]
+	Every bounded function holomorphic on $\bC$ is constant.
+\end{corollary}
+\begin{corollary}[\tbf{Fundamental Theorem of Algebra}]
+	Every non-constant complex polynomial has a complex root.
+\end{corollary}
+\begin{summary}
+	Let $U \subseteqop \bC$ be open. Let $f : U \to \bC$. Then the following are equivalent:
+	\begin{enumerate}
+		\item $f$ is holomorphic on $U$.
+		\item $f$ is $\bR^2$-differentiable and fulfills the Cauchy-Riemann equations.
+		\item $f$ is continuous and fulfills
+		\begin{align*}
+			\int_\gamma f(z) ~dz = 0
+		\end{align*}
+		for the boundary curve $\gamma$ of any triangle contained in $U$.
+		\item $f$ has local antiderivatives.
+		\item $f$ is locally analytic on $U$.
+	\end{enumerate}
+\end{summary}
+
+\clearpage
+
+\section{Sequences of Holomorphic Functions}
+\begin{importantdefinition}{Compact and Normal Convergence}{}
+	Let $U \subseteq \bC$. Let $(f_n : U \to \bC)_{n \in \bN}$ be a sequence of functions. 
+	\begin{enumerate}
+		\item We say that $f_n$ \tib{converges compactly} in $U$ if there exists $f : U \to \bC$ such that $f_n|_K$ converges uniformly to $f$ on each compact subset $K \subseteqcl U$.
+		\item We say that the series $\sum_{n = 1}^\infty f_n$ \tib{converges normally} in $U$ if
+		\begin{align*}
+			\sum_{n = 1}^\infty \norm{f_n|_K}_\infty < \infty
+		\end{align*}
+		for each compact subset $K \subseteqcl U$.
+	\end{enumerate}
+\end{importantdefinition}
+\begin{theorem}
+	Let $U \subseteq \bC$ open. Then a sequence $f_n : \bN \to (U \to \bC)$ is locally uniformly convergent on $U$ if and only if it is compactly convergent on $U$.
+\end{theorem}
+\begin{theorem}
+	If a series $\sum_{n = 1}^\infty f_n$ is normally convergent on $U \subseteq \bC$, it is compactly convergent on $U$ and absolutely convergent at every $z \in U$.
+\end{theorem}
+\begin{proposition}
+	Every power series converges normally in its convergence radius.
+\end{proposition}
+\begin{importanttheorem}{Weierstraß Convergence Theorem}{}
+	Let $U \subseteqop \bC$ be open. Let $(f_n : U \to \bC)_{n \in \bN}$ be a sequence of holomorphic functions converging uniformly on $U$. Then:
+	\begin{enumerate}
+		\item The limit function $f$ is holomorphic on $U$.
+		\item For every $k \in \bN$, the sequence $f^{(k)}_n$ converges compactly to $f^{(k)}$ on $U$.
+	\end{enumerate}
+\end{importanttheorem}
+\begin{corollary}
+	A compactly convergent series has a holomorphic limit and can be differentiated componentwise.
+\end{corollary}
+\begin{importantdefinition}{Locally Bounded Sequence of Functions}{}
+	Let $U \subseteq \bC$. We call a sequence $(f_n : U \to \bC)_{n \in \bN}$ of functions \tib{locally bounded} on $U$ if every point $z \in U$ has a neighbourhood $V$ in $U$ such that
+	\begin{align*}
+		\sup_{n \in \bN} \lr{\norm{f_n|_V}_\infty} < \infty.
+	\end{align*}
+\end{importantdefinition}
+\begin{theorem}
+	If $U \subseteqop \bC$ is open, a sequence of functions is locally bounded on $U$ if and only if
+	\begin{align*}
+		\sup_{n \in \bN} \lr{\norm{f_n|_K}_\infty} < \infty.
+	\end{align*}
+	holds for every compact $K \subseteqcl U$.
+\end{theorem}
+\begin{theorem}
+	If a sequence of continuous functions converges compactly on an open set $U \subseteqop \bC$, it is locally bounded.
+\end{theorem}
+
+\begin{theorem}[\tbf{Uniform Lipschitz Convergence}]
+	Let $U \subseteqop \bC$ be open. Let $z_0 \in U$, and let $r > 0$ with $\ol{B_{2r}(z_0)} \subseteq U$. Let $(f_n : U \to \bC)_{n \in \bN}$ be a sequence of holomorphic functions bounded on $\ol{B_{2r}(z_0)}$ by
+	\begin{align*}
+		M := \sup_{n \in \bN} \norm{f_n}_{\ol{B_{2r}(z_0)}} < \infty.
+	\end{align*}
+	\begin{enumerate}
+		\item Derivatives of sequence terms are also bounded on $\ol{B_{2r}(z_0)}$, fulfilling
+		\begin{align*}
+			\abs{f'_n(z)} \leq \frac{M}{r}
+		\end{align*}
+		for each $n \in \bN, z \in \ol{B_{2r}(z_0)}$.
+		\item Sequence terms are Lipschitz continuous, fulfilling
+		\begin{align*}
+			\abs{f_n(z) - f_n(w)} \leq \frac{M}{r} \abs{z-w}
+		\end{align*}
+		for each $n \in \bN, z,w \in \ol{B_{2r}(z_0)}$.
+	\end{enumerate}
+\end{theorem}
+\begin{theorem}
+	Let $U \subseteqop \bC$ be open. Let $(f_n : U \to \bC)_{n \in \bN}$ be a locally bounded sequence of holomorphic functions. Assume that $f_n$ converges on a dense subset $D \subseteq U$. Then $f_n$ converges compactly on $U$.
+\end{theorem}
+\begin{theorem}[\tbf{Montel's Theorem}]
+	Let $U \subseteqop \bC$ be open. Let $(f_n : U \to \bC)_{n \in \bN}$ be a locally bounded sequence of holomorphic functions. Then there exists a subsequence of $f_n$ which converges compactly on $U$.
+\end{theorem}
+\begin{theorem}
+	Let $U \subseteqop \bC$ be open. Let $(f_n : U \to \bC)_{n \in \bN}$ be a locally bounded sequence of holomorphic functions. Assume there exists a function $f : U \to \bC$ which is the limit of ever compactly convergent subsequence of $f_n$. Then $f_n$ converges compactly to $f$.
+\end{theorem}
+
+\clearpage
+
+\section{Roots of Holomorphic Functions}
+\begin{importantdefinition}{Root Multiplicity}{}
+	Let $U \subseteqop \bC$ be open. Let $f : U \to \bC$ be holomorphic. Let $f(z) = 0$ for $z \in U$. 
+	
+	The \tib{multiplicity} of $z$ as a root of $f$ is
+	\begin{align*}
+		\ord_z(f) := \inf \lr{k \in \bN \mid f^{(k)}(z) \neq 0}.
+	\end{align*}
+	Roots of multiplicity one are also known as \tib{simple roots}.
+\end{importantdefinition}
+\begin{definition}
+	Let $f(z) = w$. Then we call $z$ a \tib{$w$-point}, and define the \tib{multiplicity of $z$ as a $w$-point} to be the multiplicity of $z$ as a root of $f - w$.
+\end{definition}
+\begin{exercise}
+	The multiplicity of a root $z$ of a holomorphic function $f$ is the index of the first nonvanishing coefficient of the power series of $f$ developed at $z$.
+\end{exercise}
+\begin{exercise}
+	Holomorphic functions are locally biholomorphic and locally conformal at any simple root or $w$-point.
+\end{exercise}
+Analycity of holomorphic functions tells us that roots behave a lot like roots of polynomials:
+\begin{theorem}
+	If a holomorphic function $f$ has a root $w$ with finite multiplicity, there exists a neighbourhood of $w$ on which it is the only root of $f$.
+\end{theorem}
+\begin{importanttheorem}{Seperating Roots of Holomorphic Functions}{}
+	Let $U \subseteqop \bC$ be open. Let $f : U \to \bC$ be holomorphic. Let $w \in U$, and let
+	\begin{align*}
+		d := \sup \lr{r > 0 \mid B_r(w) \subseteq U}.
+	\end{align*} 
+	Then:
+	\begin{enumerate}
+		\item $w$ has multiplicity $m \in \bN$ as a root of $f$ if and only if there exists a holomorphic function $h : U \to \bC$ such that $h(w) \neq 0$ and
+		\begin{align*}
+			f(z) = (z - w)^mh(z).
+		\end{align*}
+		If such an $h$ exists, it is unique.
+		\item $w$ has multiplicity $\infty$ if and only if $f = 0$ holds on a neighbourhood of $w$. In this case, we have $f = 0$ on $B_d(w)$.
+	\end{enumerate} 
+\end{importanttheorem}
+\begin{corollary}
+	\begin{enumerate}
+		\item The multiplicity of a root of a product is the sum of its multiplicities in the factors:
+		\begin{align*}
+			\ord_w(fg) = \ord_w(f) + \ord_w(g)
+		\end{align*}
+		\item If $\ord_w(f) > 1$, we have
+		\begin{align*}
+			\ord_w(f') = \ord_w(f) - 1
+		\end{align*}
+	\end{enumerate}
+\end{corollary}
