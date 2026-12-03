@@ -8,11 +8,11 @@
 \section{Cardinality of $\bR$}
 \chapter{The Concept of Distance}
 \section{Metric Spaces}
-A metric space is a set, alongside with a \tib{distance function}, more commonly known as a \tib{metric}, $d$ which takes two points and outputs a distance between the points. Naturally, we want this "distance" to actually give us some usable structure on the set.
+A metric space is a set $M$ equipped with a \tib{distance function} on $M \times M$, more commonly known as a \tib{metric}, $d$ which takes two points and outputs a distance between the points. 
 \newpar
-Now, what pieces of geometric intuition should we bake into our notion of distance? I would argue that the most fundamenal use of "distance" is to be able to \tib{compare distances between any two pairs of points}. Therefore, our metric should have as its output a \tib{totally ordered set}.
+Now, what should such a function look like? What pieces of geometric intuition should we bake into our notion of distance? I would argue that the most fundametnal use of "distance" is \tib{comparing distances between any two pairs of points}. Therefore, the output of our metric should be \tit{totally ordered}.
 \newpar
-We also want to be able to add distances together as a way of comparing them - logically, the distance between two points $x$ and $y$ plus the distance between $y$ and $z$ gives us an upper bound to the distance between $x$ and $z$, since we can always take this path to get from $x$ to $z$, but there might be a shorter path we haven't found yet. As a formula, this is the \tib{triangle inequality}
+We also want the ability to add distances together as a way of comparing them - logically, the distance between two points $x$ and $y$ plus the distance between $y$ and $z$ gives us an upper bound to the distance between $x$ and $z$, since we can always take this path to get from $x$ to $z$, but there might be a shorter path we haven't found yet. As a formula, this is the \tib{triangle inequality}
 \begin{align*}
 	d(x,z) \leq d(x,y) + d(y,z)
 \end{align*}
@@ -34,7 +34,7 @@ This leaves $\bR_{\geq 0}$ as the obvious candidate for the domain of our distan
 	\label{th:euclideanmetric}
 	Let $M^n := \prod_{i = 1}^n M$ be a finite cartesian product of metric spaces. Then the \tib{Euclidean distance function}
 	\begin{align*}
-		d_2(x,y) := \sqrt{\sum_{i = 1}^n (x_i - y_i)^2}
+		d_2(x,y) := \sqrt{\sum_{i = 1}^n d(x_i, y_i)^2}
 	\end{align*}
 	gives a metric on $M^n$.
 \end{theorem}
@@ -42,7 +42,7 @@ This leaves $\bR_{\geq 0}$ as the obvious candidate for the domain of our distan
 	\label{th:chebyshevmetric}
 	Let $M^n := \prod_{i = 1}^n M$ be a finite cartesian product of metric spaces. Then the \tib{Chebyshev distance function}
 	\begin{align*}
-		d_\infty(x,y) := \max_{i \in [1..n]} d(x_i - y_i)
+		d_\infty(x,y) := \max_{i \in [1..n]} d(x_i, y_i)
 	\end{align*}
 	gives a metric on $M^n$.
 \end{theorem}
