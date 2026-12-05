@@ -523,6 +523,88 @@ The important takeaway here is that directional differentiability only guarantee
 \clearpage
 
 \section{Differential Operators}
+\begin{importantdefinition}{Divergence of a Vector Field}{}
+	Let 
+	\begin{align*}
+		f : U_{\subseteq \bR^n} &\to \bR^n\\
+		x &\mapsto (f_1(x), \hdots, f_n(x))
+	\end{align*} be continuously differentiable. Then the \tbf{divergence} of $f$ is defined to be
+	\begin{align*}
+		\div f = \tr Df
+	\end{align*}
+\end{importantdefinition}
+\begin{corollary}
+	If we assume the standard basis on $\bR^n$, we have:
+	\begin{align*}
+		\div f = \tr(Df) =  \sum_{i = 1}^n \frac{\partial}{\partial x_i} f_i(x)
+	\end{align*}
+\end{corollary}
+For the rest of the text, we will always assume the standard basis on $\bR^n$, and thus use this expression liberally.
+$\div f$ is sometimes written as $\nabla \cdot f$, which is horrendous notation that I will stay far away from.
+\newpar
+$\div f$ has a nice physical interpretation: Imagine $f$ as a physical vector field describing the flow of a fluid. Take a neighborhood around a point $x$, measure the amount of fluid flowing out of that neighborhood, and subtract the amount of fluid flowing into that neighborhood. Then $(\div f)(x)$ is the limiting value of this operation as we let our neighborhoods converge to the point $x$ itself.
+\newpar
+This means that $x$ is a \tit{source} iff $(\div f)(x) > 0$, and a \tit{sink} iff $(\div f)(x) < 0$.
+\begin{corollary}
+	We have
+	\begin{align*}
+		\div(\id_{\bR^n}) = n
+	\end{align*}
+\end{corollary}
+\begin{importanttheorem}{Linearity of Divergence}{}
+	Let $X,Y : \bR^n \to \bR^n$. Let $\lambda, \mu \in \bR$. Then we have:
+	\begin{align*}
+		\div (\lambda.X + \mu.Y)
+		=  \lambda.\div(X) + \mu.\div(Y)
+	\end{align*}
+\end{importanttheorem}
+\begin{proof}
+	\begin{align*}
+		~ \div (\lambda.X + \mu.Y))
+		=&~ \sum_{i = 1}^n \pdv{x_i} (\lambda.X + \mu.Y)\\
+		=&~ \sum_{i = 1}^n \lambda.\pdv{x_i} X + \mu.\pdv{x_i}Y\\
+		=&~ \lambda.\lr(\sum_{i = 1}^n \pdv{x_i} X) + \mu.\lr(\sum_{i = 1}^n \pdv{x_i}Y)\\
+		=&~ \lambda.\div(X) + \mu.\div(Y)
+	\end{align*}
+\end{proof}
+\begin{importanttheorem}{Product Rule for Divergence}{}
+	Let $f : \bR^n \to \bR$. Let $X : \bR^n \to \bR^n$. Then we have:
+	\begin{align*}
+		\div(f \cdot X)
+		=
+		f \cdot \div(X)
+		+
+		\scalar{\grad f}{X}
+	\end{align*}
+\end{importanttheorem}
+\begin{proof}
+	This follows from the standard product rule of differentiation:
+	\begin{align*}
+		\div(f \cdot X)
+		&= \sum_{i = 1}^n \pdv{x_i} f \cdot X_i\\
+		&= \sum_{i = 1}^n f \cdot \pdv{x_i} X_i + X_i \cdot \pdv{x_i} f\\
+		&= \lr(\sum_{i = 1}^n f \cdot \pdv{x_i} X_i) + \lr(\sum_{i = 1}^n X_i \cdot \pdv{x_i} f)\\
+		&= f \cdot \lr(\sum_{i = 1}^n \pdv{x_i} X_i) + \lr(\sum_{i = 1}^n X_i \cdot \pdv{x_i} f)\\
+		&= f \cdot \div(X) + \scalar{\grad f}{X}
+	\end{align*}
+\end{proof}
+
+\begin{importantdefinition}{Laplacian}{}
+	Let 
+	\begin{align*}
+		f : U_{\subseteqop \bR^m} &\to \bR^n\\
+		x &\mapsto (f_1(x), \hdots, f_n(x))
+	\end{align*} be continuously differentiable. Then the \tbf{laplacian} of $f$ is defined to be
+	\begin{align*}
+		\Delta f = \div (\nabla f)
+	\end{align*}
+\end{importantdefinition}
+\begin{corollary}
+	Once again, assuming the standard base on $\bR^n$, we simply have:
+	\begin{align*}
+		\Delta f = \div (\nabla f) = \sum_{i = 1}^n \frac{\partial^2}{\partial x_i^2} f_i(x)
+	\end{align*}
+\end{corollary}
 \chapter{The Two Queens of Multivariable Calculus}
 \section{The Inverse Function Theorem}
 \begin{importanttheorem}{Inverse Function Theorem}{}

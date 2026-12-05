@@ -2,10 +2,114 @@
 \parttoc
 \chapter{The Real Numbers $\bR$}
 \section{Ordered Algebraic Structures}
+\begin{importantdefinition}{Ordered Commutative Ring}{}
+	An \tbf{ordered commutative Ring} $(R, \leq)$ is a commutative Ring $R$ equipped with an \tbf{ordering relation} $\leq$, such that for all $a,b,c \in R$, we have:
+	\begin{enumerate}
+		\item $\leq$ defines a \tit{total order} on $F$. i.e:
+		\begin{enumerate}
+			\item $a \leq a$ (the order is \tit{reflexive}),
+			\item $a \leq b \wedge b \leq c \implies a \leq c$ (the order is \tit{transitive}),
+			\item $a \leq b \wedge b \leq a \implies a = b$ (the order is \tit{antisymmetric}),
+			\item $a \leq b \vee b \leq a$ (the order is \tit{strongly connected})
+		\end{enumerate}
+		\item $a \leq b \implies a + c \leq b + c$
+		\item $0 \leq a \wedge 0 \leq b \implies 0 \leq ab$
+	\end{enumerate}
+\end{importantdefinition}
+\begin{lemma}
+	For every ordered commutative Ring $(R, \leq)$ and $a \in R$, we have $-a \leq 0 \leq a$ or $a \leq 0 \leq -a$.
+\end{lemma}
+\begin{proof}
+	Since the order $\leq$ is strongly connected, we have $a \leq 0$ or $0 \leq a$.
+	\begin{enumerate}
+		\item If $a \leq 0$, then we have $-a + a \leq 0 + -a$, i.e. $a \leq 0 \leq -a$,
+		\item if $0 \leq a$, then we have $-a + 0 \leq -a + a$, i.e. $-a \leq 0 \leq a$
+	\end{enumerate}
+\end{proof}
+\begin{lemma}
+	Let $a \in (R, \leq)$. Then $0 \leq a^2$.
+\end{lemma}
+\begin{proof}
+	Since the order $\leq$ is strongly connected, we have $a \leq 0$ or $0 \leq a$.
+	\begin{enumerate}
+		\item If $0 \leq a$, then we have $0 \leq a \cdot a = a^2$,
+		\item if $a \leq 0$, then $0 \leq -a$ and we have $0 \leq -a \cdot (-a) = a^2$.
+	\end{enumerate}
+	
+\end{proof}
+\begin{lemma}
+	Every ordered field has characteristic $0$.
+\end{lemma}
+\begin{proof}
+	Assume that $F$ is a field of characteristic $p$. Then an ordering relation would need to fulfill:
+	\begin{align*}
+		1 \leq 1 + 1 \leq \sum_{i = 1}^p 1 = 0 \leq 1
+	\end{align*}
+	Which implies $0 = 1$. However, by the definition of a field, we have $0 \neq 1$.
+\end{proof}
+\begin{lemma}
+	Let $a \leq b$ and $c \geq 0$. Then $ac \leq bc$.
+\end{lemma}
+\begin{proof}
+	Since $a \leq b$, we have $0 = a - a \leq b - a$. Therefore, we also have $0 \leq (b-a)c = bc - ac$. Adding $ac$ to both sides, we get $ac \leq bc$.
+\end{proof}
+\begin{corollary}
+	Let $a \leq b$. Then $a^{-1} \geq b^{-1}$.
+\end{corollary}
+\begin{proof}
+	\begin{align*}
+		a &\leq b\\
+		\implies 1 = aa^{-1} &\leq ba^{-1}\\
+		\implies b^{-1} &\leq b^{-1}ba^{-1} = a^{-1}
+	\end{align*}
+\end{proof}
+\begin{importantdefinition}{The Archimedean Property}{}
+	Let $F$ be an ordered field. Then we say that $F$ is \tbf{archimedean} if for every $x,y \in F_{> 0}$, there exists a natural number $n$ such that
+	\begin{align*}
+		nx  > y
+	\end{align*}
+\end{importantdefinition}
+It follows immediately that if $F$ is non-archimedean, there exists $x,y \in F$ such that  for all natural numbers $n$, we have
+\begin{align*}
+	nx < y
+\end{align*}
+which immediately implies
+\begin{align*}
+	n_F = \sum_{k = 1}^n 1_F = \sum_{k = 1}^n x x^{-1} = x^{-1} nx < x^{-1}y := y'
+\end{align*}
+Therefore, there exists an element $y'$ that is "infinitely large", i.e. it is greater than the image of the embedding of any natural number into the field. It immediately follows that $\frac{1}{y'} < \frac{1}{n_F}$ for all $n \in \bN$, meaning that $F$ also contains "infinitely small" elements.
 \section{Rational Sequences}
 \section{Dedekind Cuts}
 \section{Uniqueness of $\bR$}
+\begin{theorem}
+	Let $F$ be an archimedean ordered field. Then $F$ is isomorphic to a subfield of the real numbers $\bR$.
+\end{theorem}
+This means that $\bR$ can be viewed as a "maximal archimedean ordered field". Later we will prove that $\bR$ is also unique up to isomorphism, meaning that it is \tit{the} maximal archimedean ordered field.
+\begin{definition}
+	Let $F$ be an ordered field. We say that $F$ has the \tib{least upper bound property}, or alternatively that $F$ is \tib{Dedekind complete}, if every subset of $F$ that has an upper bound in $F$ has a least upper bound in $F$.
+\end{definition}
+\begin{theorem}
+	$F$ has the least upper bound property if and only if it has the equivalent "greatest lower bound property", i.e. every subset of $F$ that has a lower bound in $F$ has a greatest lower bound in $F$.
+\end{theorem}
+\begin{theorem}
+	Let $F$ be a non-archimedean ordered field. Then $F$ does not have the least-upper-bound property.
+\end{theorem}
+\begin{proof}
+	Since $F$ is an ordered field, it must have characteristic $0$. Let $N_F$ be the infinite set
+	\begin{align*}
+		N_F : \lr{\sum_{k = 0}^n 1_F : n \in \bN}
+	\end{align*}
+	Since $F$ is non-archimedean, there exists an element $x$ such that for all $n \in N_F$, we have $n < x$. However, for any upper bound $b$ of $N_F$, we have that for all $n \in N_F$, $b > n+1 \in N_F$. Therefore, $b-1$ is also an upper bound, meaning that no least upper bound exists.
+\end{proof}
+Importantly, this immediately implies that Cauchy-completeness of an ordered field is \tit{not} equivalent to Dedekind-completeness!
+\begin{corollary}
+	Let $F$ be an ordered field. Then $F$ has the least-upper-bound property if and only if it is archimedean and Cauchy complete.
+\end{corollary}
+\begin{theorem}
+	Every ordered field with the least upper bound property is isomorphic. Therefore the real numbers $\bR$ are, up to isomorphism, the only ordered field with the least upper bound property.
+\end{theorem}
 \section{Cardinality of $\bR$}
+\section{The Complex Numbers $\bC$}
 \chapter{The Concept of Distance}
 \section{Metric Spaces}
 A metric space is a set $M$ equipped with a \tib{distance function} on $M \times M$, more commonly known as a \tib{metric}, $d$ which takes two points and outputs a distance between the points. 
@@ -315,6 +419,168 @@ Intuitively, the interior is the largest open subset of $A$, and the exterior is
 \clearpage
 
 \section{Continuity}
+The notion of continuity is central to analysis (and of key importance to mathematics and general), and one could argue the most important reason why the field of topology is of interest in the first place is because it gives us the most general setting in which we can define a notion of a continuous function. There are many different definitions of continuity in various levels of generality.
+\begin{importantdefinition}{Continuous function}{}
+	Let $f : X \to Y$ be a function between topological spaces. We call $f$ \tbf{continuous} if the preimage $f^{-1}(U)$ of any open set $U$ is again an open set.
+\end{importantdefinition}
+If the two extremal topologies are involved, continuity of a function is often trivial to verify:
+\begin{theorem}
+	\label{theorem:trivialcontinuity}
+	Let $f : X \to Y$ be a function between topological spaces. Assume $Y$ has the trivial topology. Then $f$ is continuous.
+\end{theorem}
+\begin{proof}
+	By definition of the trivial topology, the only open sets in $Y$ are $Y$ itself and the empty set. We have $f^{-1}(Y) = X$, which is open, and $f^{-1}(\emptyset) = \emptyset$, which is also open.
+\end{proof}
+\begin{theorem}
+	\label{theorem:discretecontinuity}
+	Let $f : X \to Y$ be a function between topological spaces. Assume $X$ has the discrete topology. Then $f$ is continuous.
+\end{theorem}
+\begin{proof}
+	Every subset of $X$ is open, therefore the preimage $f^{-1}$ of any set must be open.
+\end{proof}
+\begin{definition}
+	Let $f: X \to Y$ be a function between topological spaces. Let $x \in X$. We call $f$ \tbf{continuous at $x$} if, for any neighborhood $V \subset Y$ of $f(x)$, there exists a neighborhood $U \subset X$ of $x$ such that $f(U) \subset V$.
+\end{definition}
+\begin{lemma}
+	$f: X \to Y$ is continuous at $x \in X$ if and only if, for every neighborhood $V \subset Y$ of $f(x)$, we have that $f^{-1}(V)$ is a neighborhood of $x$.
+\end{lemma}
+\begin{proof}
+	\phantom{}
+	\begin{itemize}
+		\item[$\Longrightarrow:$] If $f(U) \subset V$, then by the definition of preimages we have $U \subset f^{-1}(V)$. Therefore, since $U$ is a neighborhood of $x$, the superset $f^{-1}(V)$ must be a neighborhood of $x$ as well.
+		\item[$\Longleftarrow:$] If $f^{-1}(V)$ is a neighborhood of $x$, then $U = f^{-1}(V)$ already fulfills our definition.
+	\end{itemize}
+\end{proof}
+\begin{theorem}
+	$f : X \to Y$ is continuous if and only if it is continuous at every point $x \in X$.
+\end{theorem}
+\begin{proof}
+	\phantom{}
+	\begin{itemize}
+		\item[$\Longrightarrow$:] Let $f$ be continuous and let $x \in X$. Then if $V$ is a neighborhood of $f(x)$, there must exist an open set $U$ such that contains $f(x) \in U \subset V$. Then $f^{-1}(U) \subset f^{-1}(V)$ is an open set containing $x$, meaning that $f^{-1}(V)$ is a neigborhood of $x$. Therefore $f$ is continuous at every $x$
+		\item[$\Longleftarrow$:] Let $V \subset X$ be open. Then $f^{-1}(V)$ is a neighborhood every $x \in f^{-1}(V)$. Therefore, $f^{-1}(V)$ is open.
+	\end{itemize}
+\end{proof}
+\begin{importantdefinition}{Sequentially continuous functions}{}
+	Let $f : X \to Y$ be a function between topological spaces. We call $f$ \tbf{sequentially continuous at a point $x$} if, for every sequence $x_n$ such that $\lim_{n \to \infty} x_n = x$, we have
+	$\lim_{n \to \infty} f(x_n) = f(x)$. We say the function is \tbf{sequentially continuous} if this condition holds for every point $x \in X$.
+\end{importantdefinition}
+This definition most directly captures the intuitive idea that a function is continuous if $f(x)$ gets arbitrarily close to $f(y)$ whenever $x$ gets arbitrarily close to $y$.
+\begin{theorem}
+	Every continuous function is sequentially continuous.
+\end{theorem}
+\begin{theorem}
+	If $X$ is first-countable (and we assume the axiom of choice), then any sequentially continuous function is continuous.
+\end{theorem}
+\begin{importantcorollary}{}{}
+	A function $f : X \to Y$ from a first-countable space $X$ into any topological space $Y$ is continuous if and only if it is sequentially continuous.
+\end{importantcorollary}
+In particular, continuity and sequential continuity are equivalent for functions between metric spaces.
+\begin{importanttheorem}{Epsilon-Delta-Criterion}{}
+	Let $f : M \to N$ be a function between metric spaces. Then $f$ is continuous at a point $x \in M$ if and only if for every $\epsilon \in \bR_{> 0}$, there exists a $\delta \in \bR_{> 0}$ such that for all $y \in M$, we have that
+	\begin{align*}
+		d_M(x,y) < \delta \implies d_N(f(x),f(y)) < \epsilon
+	\end{align*}
+\end{importanttheorem}
+This is the standard definition of continuity used in most introductory courses in real analysis, since it can be easily defined for $f : \bR \to \bR$ even if topological spaces and metric spaces haven't been introduced yet. Since it is only defined for functions between metric spaces, it is less general than most of our other definitions, but it has the advantage of often leading to simpler proofs.
+\begin{proof}
+	\begin{itemize}
+		\item[$\Rightarrow$:] Assume that $f$ is sequentially continuous at a point $x$, but that the given condition doesn't hold. Then there exists an $\epsilon \in \bR_{> 0}$ such that for every $\delta \in \bR_{> 0}$, there exists an $x_\delta \in M$ such that
+		\begin{align*}
+			d_M(x,x_\delta) \leq \delta, \textnormal{ but } d_N(f(x), f(x_\delta)) \geq \epsilon
+		\end{align*}
+		Therefore, if we define $\delta_n := \frac{1}{n}$, then the sequence $x_{\delta_n}$ converges to $x$, but the sequence $f(x_{\delta_n})$ doesn't converge to $f(x)$, since $d_N(f(x), f(x_\delta)) \geq \epsilon > 0$.
+		\item[$\Leftarrow$:] Let $x_n$ be a sequence with $\lim_{n \to \infty} = x$ which fulfills our condition. We need to show $\lim_{n \to \infty} f(x_n) = f(x)$, meaning that for every $\epsilon \in \bR_{> 0}$, we need to find an $N \in \bN$, such that for all $n \geq N$, we have
+		\begin{align*}
+			d_N(f(x_n) - f(x)) < \epsilon
+		\end{align*}
+		by our epsilon-delta condition, this holds for every $x_n$ such that $d(x_n, x) < \delta$. Since $\lim_{n \to \infty} x_n = x$, we can find an $N$ such that this condition is fulfilled for all $n > N$. Therefore does $f(x_n)$ indeed converge to $f(x)$.
+	\end{itemize}
+\end{proof}
+\begin{theorem}
+	$X$ be a topological space and let $A \subset X$. Then, assuming the discrete topology on $\lr{0,1}$, the indicator function $\boldone_A : X \to \lr{0,1}$ is continuous at a point $x \in X$ if and only if $x \in \tn{int}(A)$ or $x \in \tn{int}(X \setminus A)$.
+\end{theorem}
+\begin{proof}
+	\begin{enumerate}
+		\item Let $x \in \tn{int}(A)$. Then by definition of the interior of a set there exists an open set $U \subset A$ that contains $x$. Since $U \subset A$, we have $f(U) = \lr{1}$. Therefore, if $V$ is a neighborhood around $f(x) = 1$, then $f^{-1}(V)$ must contain $U$, making it a neighborhood of $x$.
+		\item Let $x \in \tn{int}(X \setminus A)$. Then the same argument as before applies, except we have a $U \subset X \setminus A$ with $f(U) = \lr{0}$.
+		
+		\item Let $x \in \partial A$ with $x \in A$. Then $V = \lr{1}$ is an open neighborhood of $f(x)$, but $f^{-1}(V) \subset A$. However, since $x$ is on the boundary of $A$, every open set containing $x$ must contain points in $X \setminus A$. Therefore $f^{-1}(V)$ cannot be a neighborhood of $x$.
+		
+		\item Let $x \in \partial A$ with $x \in X \setminus A$. Then the same argument applies to $V = \lr{0}$, since $f^{-1}(V)$ cannot contain points in $A$.
+	\end{enumerate}
+\end{proof}
+We have to assume the discrete topology on $\lr{0,1}$, since if $\lr{0}$ is not open, then the function ends up continuous at points $x \in \partial A \setminus A$, and if $\lr{1}$ is not open, then the function ends up continuous at points $x \in \partial A \cap A$.
+\begin{corollary}
+	The characteristic function of the rational numbers (also known as the \tbf{Dirichlet function}) is nowhere continuous.
+\end{corollary}
+\begin{proof}
+	Assuming the standard topology on $\bR$, the interiors of both $\bQ$ and $\bR \setminus \bQ$ are empty.
+\end{proof}
+\begin{importanttheorem}{A function continuous at exactly one point}{} The function $f : \bR \to \bR$ with
+	\begin{align*}
+		f(x) = x \cdot \boldone_{\bQ}(x) = \begin{cases}
+			x & x \in \bQ\\
+			0 & x \notin \bQ
+		\end{cases}
+	\end{align*}
+	is continuous at $0$ and discontinuous at every other point.
+\end{importanttheorem}
+\begin{proof}
+	\begin{enumerate}
+		\item Let $V$ be a neighborhood of $f(0) = 0$. Then by definition, there must be an $\epsilon > 0$ such that $(-\epsilon,\epsilon) \in V$. Then since $f(x) \leq x$, we have $f^{-1}(y) \geq y$, implying that
+		\begin{align*}
+			(-\epsilon,\epsilon) \subset f^{-1}((-\epsilon,\epsilon)) \subset f^{-1}(V)
+		\end{align*}
+		and therefore $f^{-1}(V)$ is a neighborhood of $0$.
+		\item Let $x \in \bQ \setminus \lr{0}$. Then, since all irrationals get mapped to zero, the preimage of $(\frac{1}{2}x, \frac{3}{2}x)$ only contains rational numbers and therefore cannot be a neighborhood of $x$.
+		\item Let $x \notin \bQ$. Then the preimage of $(-\frac{1}{2}x, \frac{1}{2}x)$ contains $x$, but not any rationals between $x$ and $\frac{1}{2}x$, and therefore cannot be a neighborhood of $x$.
+	\end{enumerate}
+\end{proof}
+\begin{importanttheorem}{A function only continuous at the irrationals}{} 
+	Thomae's function $T : \bR \to \bR$, defined as
+	\begin{align*}
+		T(x) =
+		\begin{cases}
+			\frac{1}{q} & x \in \bQ, x = \frac{p}{q}, \tn{$p$, $q$ have no common divisors}\\
+			0 & x \notin \bQ
+		\end{cases},
+	\end{align*}
+	is discontinuous at every rational number and continuous at every irrational number.
+\end{importanttheorem}
+Thomae's function has many other names - it is also known the \tit{modified Dirichlet function}, the \tit{Riemann function}, or under more whimsical names such as the \tit{popcorn function}, \tit{raindrop function}, \tit{countable cloud function}, or the \tit{Stars over Babylon}.
+\newpar
+Recall that we call a set $F_\sigma$ if it is a countable union of closed sets, and that we call a set $G_\delta$ if it is a countable intersetion of open sets.
+\begin{importanttheorem}{A function discontinuous at an arbitrary $F_\sigma$-set}{}
+	Let $F = \bigcup_{n \in \bN} F_n$ be a countable union of closed sets $F_n$. For any point $x \in F$, let $n(x)$ be the smallest natural number such that $x \in F_{n(x)}$. Then the function $f_F : \bR \to \bR$ defined by
+	\begin{align*}
+		f_F(x) =
+		\begin{cases}
+			\frac{1}{n(x)} & x \in F, x \in \bQ\\
+			-\frac{1}{n(x)} & x \in F, x \notin \bQ\\
+			0 & x \notin F
+		\end{cases}
+	\end{align*}
+	is continuous at every $x \in X \notin F$ and discontinuous at every $x \in F$
+\end{importanttheorem}
+\begin{corollary}
+	\theoremname{Functions continuous at an arbitrary $G_\delta$-set}
+	Since the complement of a $G_\delta$-set is $F_\sigma$, we can use the same construction to construct a function that is continuous at an arbitrary $G_\delta$-subset of $\bR$. 
+\end{corollary}
+\begin{proposition}
+	Let $f$ be a function between complete metric spaces. Then the set of continuities of $f$ is $G_\delta$ and the set of discontinuities of $f$ is $F_\sigma$.
+\end{proposition}
+\begin{corollary}
+	There is no function $f : \bR \to \bR$ that is only continuous at the rationals.
+\end{corollary}
+\begin{proof}
+	The irrationals are uncountable and the rationals are dense in the reals.
+	Any countable union of closed sets either only contains singleton sets, in which case it is countable, or contains at least one non-singleton interval, in which case it contains rational numbers. Therefore the irrationals are not $F_\sigma$ and the rationals are not $G_\delta$.
+\end{proof}
+
+\clearpage
+
+\section{Continuity's Cousins}
 \begin{definition}
 	Let $f : M \to N$ be a function between metric spaces. Then we call $f$ \tib{uniformly continuous} if it is continuous and fulfills the additional requirement that, given an $\epsilon$, we can pick the same $\delta$ for all points $x \in M$, i.e:
 	\begin{align*}
@@ -581,8 +847,122 @@ Note that is simply a direct generalization of the Chebyshev metric \ref{th:cheb
 	\end{enumerate}
 \end{proofsketch}
 \clearpage
-\chapter{Infinite Series}
-\section{Achilles and the Turtle}
+\chapter{Achilles and the Turtle}
+\section{Infinite Series}
+\begin{definition}
+	Let $(a_k)_{k \in \bN}$ be a sequence in a field $\bk$. Then the elements of the sequence 
+	\begin{align*}
+		\lr(\sum_{k = 0}^n a_k)_{n \in \bN}
+	\end{align*}
+	are known as, \tib{partial sums}, and their limit
+	\begin{align*}
+		\sum_{k = 0}^\infty a_k := \lim_{n \to \infty} \sum_{k = 0}^n a_k
+	\end{align*}
+	is known as an \tib{infinite series}. If this limit exists, we say that the series \tib{converges}, otherwise we say it \tib{diverges}. Elements of $(a_k)_{k \in \bN}$ are also known as the \tib{terms} of this infinite series.
+\end{definition}
+
+Naturally, we are primarily interested in $\bk = \bR$, and secondarily in $\bk = \bC$. Which other fields could we include? 
+
+In order for limits to be defined in the first place, $\bk$ needs to be equipped with a topology. However, for now we can dodge the question of how arbitrary fields behave when equipped with a topology - to arrive at a well-behaved theory of infinite series, we make a few demands:
+\begin{enumerate}
+	\item Limits should be unique, so our topology should be Hausdorff.
+	\item We want non-trivial convergence behaviour - a sequence should be able to converge to a value by just having its terms get closer to that value, without having to actually take on the exact value.
+	\item We want our field to be complete, so that all Cauchy sequences actually converge.
+	\item We want our field to be archimedean, i.e. there shouldn't be infinitesimally small elements.
+\end{enumerate}
+It turns out that $\bR$ and $\bC$ are actually \tit{the only fields fulfilling all of these demands}!
+Sadly, we do need to stay somewhat on-track with our studies of analysis, so we won't have the time to prove this until later. The core ideas are contained in Ostrowski's theorem on valued fields, which we show at the start of the chapter on field theory, and Frobenius' theorem on real division algebras, which we show in the later sections of the linear algebra chapter.
+\newpar
+For those who are curious, there \tit{are} in fact higher level applications, primarily in number theory, where we do care about nonarchimedean fields! Going down this road leads primarily to the so-called \tib{$p$-adic numbers $\bQ_p$}.
+\newpar
+Since $\bR$ is a subset of $\bC$ anyways, I'll stick to only explicitly naming $\bC$ in all theorems that hold for both fields.
+
+\begin{theorem}
+	An infinite series can only converge if it terms form a zero sequence.
+\end{theorem}
+\begin{proof}
+	Intuitively, this should hopefully be clear - if we don't slowly dial down the amount that each term in the sequence changes the sum, it'll never settle down and properly converge. A formal proof isn't very difficult either:
+	Let
+	\begin{align*}
+		b := \lim_{k \to \infty} a_k.
+	\end{align*}
+	Then, by definition of limits, for every $\eps \in \bR_{> 0}$, there needs to be an $n_0 \in \bN$ such that
+	\begin{align*}
+		\forall n &\geq n_0 : \\
+		&\abs{b - \sum_{k = 0}^n a_k} < \eps
+	\end{align*}
+	but then, since we can recover each term $a_n$ of the series by subtracting the $n-1$st partial sum from the $n$th partial sum, we can use the triangle inequality to get
+	\begin{align*}
+		\forall n &\geq n_0 + 1:\\
+		\abs{a_n}
+		&= \abs{\sum_{k = 0}^n a_k - \sum_{k = 0}^{n-1} a_k}\\
+		&= \abs{\sum_{k = 0}^n a_k - b} + \abs{b - \sum_{k = 0}^{n-1} a_k}\\
+		&< 2\eps
+	\end{align*}
+\end{proof}
+By far the most important infinite series is the \tib{geometric series}, given by
+\begin{align*}
+	\sum_{k = 0}^\infty q^k
+\end{align*}
+for some constant $q \in \bC$.
+\begin{lemma}
+	For $q \neq 1$, the partial sums of the geometric series are given by
+	\begin{align*}
+		\sum_{k = 0}^n q^k = \frac{q^{n+1} - 1}{q - 1}
+	\end{align*}
+\end{lemma}
+\begin{proof}
+	We make use of the so-called \tib{telescoping sum trick}, where we collapse the inner terms of a sum like an adjustable telescope - notice that
+	\begin{align*}
+		(q - 1) \cdot \sum_{k = 0}^n q^k 
+		&=
+		\sum_{k = 0}^n q^{k+1} - q^k\\
+		&=
+		\sum_{k = 0}^n q^{k+1} - \sum_{k = 0}^n q^k\\
+		&=
+		\sum_{k = 1}^{n+1} q^k - \sum_{k = 0}^n q^k\\
+		&=
+		q^{n+1} + 
+		\sum_{k = 1}^n q^k - \sum_{k = 1}^n q^k - q^0\\
+		&=
+		q^{n+1} - q^0\\
+		&=
+		q^{n+1} - 1
+	\end{align*}
+	Since $q \neq 1$, we can divide both sides by $(q-1)$ to get our desired result.
+\end{proof}
+\begin{importantcorollary}{Limit of the geometric series}{}
+	The limit of the geometric series is given by
+	\begin{align*}
+		\sum_{k = 0}^\infty q^k 
+		=
+		\begin{cases}
+			\frac{1}{1-q} & \abs{q} < 1\\
+			\tn{divergent} & \abs{q} \geq 1
+		\end{cases}
+	\end{align*}
+\end{importantcorollary}
+\begin{proof}
+	\begin{enumerate}
+		\item If $\abs{q} \geq 1$, we have $\abs{q^k} \geq 1$ for all $k \in \bN$, so our sequence doesn't converge to zero, preventing our series from converging.
+		\item If $\abs{q} < 1$, we can apply our formula for the partial sums of our series to get:
+		\begin{align*}
+			\sum_{k = 0}^\infty q^k 
+			&=
+			\lim_{n \to \infty}
+			\sum_{k = 0}^n q^k\\
+			&=
+			\lim_{n \to \infty}
+			\lr(\frac{q^{n+1} - 1}{q - 1})\\
+			&=
+			\frac{\displaystyle \lim_{n \to \infty} \lr(q^{n+1}) - 1}{q - 1}\\
+			&=
+			\frac{0 - 1}{q - 1}\\
+			&=
+			\frac{1}{1 - q}\\
+		\end{align*}
+	\end{enumerate}
+\end{proof}
 \section{Convergence Tests}
 \section{Power Series}
 \begin{definition}
@@ -648,13 +1028,9 @@ Note that is simply a direct generalization of the Chebyshev metric \ref{th:cheb
 		which means that for every $N \in \bN$, there exists $k > N$ with $r < \abs{a_k}^\frac{1}{k}$. But then $\abs{a_k}^\frac{1}{k}$ can't converge to $0$, so our series must diverge, giving us $r > \rho$, and thus $L \geq \rho$.
 	\end{enumerate}
 \end{proof}
+\chapter{Geometry of the Plane}
 \section{Euler's Number $e$}
 \section{The Exponential Function}
-\chapter{Euclidean Geometry}
-\section{The Complex Numbers $\bC$}
-\begin{theorem}
-	Complex exponential function
-\end{theorem}
 \section{Circles, Angles and Trigonometry}
 \begin{theorem}
 	The complex exponential function gives a continuous surjection
@@ -687,7 +1063,6 @@ This means that the complex exponential function gives a parametrization of the 
 		\cos(x + \pi/2) = -\sin(x)
 	\end{align*}
 \end{theorem}
-\begin{theorem}
-	$e^{ix}$ is $\pi$-antiperiodic
-\end{theorem}
-Note that this also means that $e^{ix}$ is $2\pi$-periodic.
+\begin{corollary}
+	$e^{ix}$ is $2\pi$-periodic. In addition, $e^{ix}$ is $\pi$-antiperiodic.
+\end{corollary}
