@@ -383,26 +383,71 @@ Notably, these corollaries give us a down-to-earth way of testing whether a set 
 \clearpage
 
 \section{Sequences of Holomorphic Functions}
-\begin{importantdefinition}{Compact and Normal Convergence}{}
-	Let $U \subseteq \bC$. Let $(f_n : U \to \bC)_{n \in \bN}$ be a sequence of functions. 
-	\begin{enumerate}
-		\item We say that $f_n$ \tib{converges compactly} in $U$ if there exists $f : U \to \bC$ such that $f_n|_K$ converges uniformly to $f$ on each compact subset $K \subseteqcl U$.
-		\item We say that the series $\sum_{n = 1}^\infty f_n$ \tib{converges normally} in $U$ if
-		\begin{align*}
-			\sum_{n = 1}^\infty \norm{f_n|_K}_\infty < \infty
-		\end{align*}
-		for each compact subset $K \subseteqcl U$.
-	\end{enumerate}
+Recall that we say a sequence of functions \tbf{converges uniformly} if it converges in the supremum norm $\norm{\cdot}_\infty$, see \ref{th:uniformconvergence}.
+\begin{importantdefinition}{Compact Convergence}{}
+	Let $U \subseteq \bC$. Let $(f_n : U \to \bC)_{n \in \bN}$ be a sequence of functions. We say that $f_n$ \tib{converges compactly} in $U$ if there exists $f : U \to \bC$ such that $f_n|_K$ converges uniformly to $f$ on each compact subset $K \subseteqcl U$, i.e.
+	\begin{align*}
+		\lim_{n \to \infty} \norm{(f - f_n)|_K}_\infty = 0
+	\end{align*}
 \end{importantdefinition}
 \begin{theorem}
-	Let $U \subseteq \bC$ open. Then a sequence $f_n : \bN \to (U \to \bC)$ is locally uniformly convergent on $U$ if and only if it is compactly convergent on $U$.
+	Let $U \subseteq \bC$ open. Then a sequence $f_n : \bN \to (U \to \bC)$ is compactly convergent on $U$ if and only if it is locally uniformly convergent on $U$.
 \end{theorem}
+\begin{theorem}
+	\begin{enumerate}
+		\item[$\Rightarrow:$] Assume that $f_n$ converges compactly. Let $z \in U$. Since $U$ is open and $\bC$ is locally compact, there exists $\eps \in \bR_{> 0}$ such that $\ol {B_\eps(z)} \subset U$. By compact convergence, $f_n$ converges uniformly on $\ol {B_\eps(z)} \subset U$.
+		\item[$\Leftarrow:$]
+		Assume that $f_n$ is locally uniformly convergent. Let $K \subseteqcl U$ be compact. Then any $z \in K$ has a neighbourhood $V_z$ on which $f_n$ is uniformly convergent. Since $K$ is compact, $K$ is covered by finitely many such sets $(V_{z_i})_{i \in [1..k]}$. We get
+		\begin{align*}
+			\norm{(f_n - f)|_K}_{\infty} \leq \max_{i \in [1..k]} \norm{(f_n - f)|_{V_{x_i}}} \to 0
+		\end{align*}
+		
+	\end{enumerate}
+\end{theorem}
+\begin{importantdefinition}{Normal Convergence}{}
+	Let $U \subseteq \bC$. Let $(f_n : U \to \bC)_{n \in \bN}$ be a sequence of functions. We say that the series $\sum_{n = 1}^\infty f_n$ \tib{converges normally} in $U$ if
+	\begin{align*}
+		\sum_{n = 1}^\infty \norm{f_n|_K}_\infty < \infty
+	\end{align*}
+	for every compact subset $K \subseteqcl U$.
+\end{importantdefinition}
 \begin{theorem}
 	If a series $\sum_{n = 1}^\infty f_n$ is normally convergent on $U \subseteq \bC$, it is compactly convergent on $U$ and absolutely convergent at every $z \in U$.
 \end{theorem}
+\begin{proof}
+	Let $K \subseteqcl U$ be compact. Then $\sum_{n = 1}^\infty f_n(z)$ converges absolutely for every $z \in K$, since
+	\begin{align*}
+		\sum_{n = 1}^\infty |f_n(z)| \leq \sum_{n = 1}^\infty \norm{f_n|_K}_\infty < \infty.
+	\end{align*}
+	The sequence also converges compactly, since
+	\begin{align*}
+		\lim_{m \to \infty} \norm{f|_K - \sum_{n = 1}^m f_n|_K}_\infty
+		&=
+		\lim_{m \to \infty} \norm{\sum_{n = m+1}^\infty f_n|_K}_\infty\\
+		&\leq
+		\lim_{m \to \infty} \sum_{n = m+1}^\infty \norm{f_n|_K}_\infty\\
+		&=
+		\sum_{n = 1}^\infty \norm{f_n|_K}_\infty - \lim_{m \to \infty} \sum_{n = 1}^m \norm{f_n|_K}_\infty\\
+		&=
+		0
+	\end{align*}
+\end{proof}
 \begin{proposition}
-	Every power series converges normally in its convergence radius.
+	Every power series converges normally within its convergence radius.
 \end{proposition}
+\begin{proof}
+	Let $K \subseteq B_\rho(z_0)$ be compact and nonempty. Since the function $z \mapsto \abs{z - z_0}$ is continuous, it takes a maximum $r$ on $K$. Since $K \subseteq B_\rho(z_0)$, we have $r < \rho$. But then we have
+	\begin{align*}
+		\norm{a_n(z - z_0)^n}_{L^\infty(K)} 
+		&= \sup_{z \in K} \abs{a_n(z - z_0)^n}\\
+		&= \abs{a_n} \cdot (\sup_{z \in K} \abs{z - z_0})^n\\
+		&= \abs{a_n} r^n
+	\end{align*}
+	Since $r < \rho$, the power series $\sum_{n = 0}^{\infty} \abs{a_n}r^n$ converges. Thus, we get normal convergence via
+	\begin{align*}
+		\sum_{n = 0}^\infty \norm{a_n(z - z_0)^n}_{L^\infty(K)} = \sum_{n = 0}^{\infty} \abs{a_n}r^n < \infty
+	\end{align*}
+\end{proof}
 \begin{importanttheorem}{Weierstraß Convergence Theorem}{}
 	Let $U \subseteqop \bC$ be open. Let $(f_n : U \to \bC)_{n \in \bN}$ be a sequence of holomorphic functions converging uniformly on $U$. Then:
 	\begin{enumerate}
@@ -470,9 +515,13 @@ Notably, these corollaries give us a down-to-earth way of testing whether a set 
 	\end{align*}
 	Roots of multiplicity one are also known as \tib{simple roots}.
 \end{importantdefinition}
-\begin{definition}
-	Let $f(z) = w$. Then we call $z$ a \tib{$w$-point}, and define the \tib{multiplicity of $z$ as a $w$-point} to be the multiplicity of $z$ as a root of $f - w$.
-\end{definition}
+\begin{importantdefinition}{$w$-points}{}
+	Let $f(z) = w$. Then we call $z$ a \tib{$w$-point}, and define the \tib{multiplicity of $z$ as a $w$-point} to be the multiplicity
+	\begin{align*}
+		\ord_z(f,w) := \ord_z(f - w)
+	\end{align*}
+	 of $z$ as a root of $f - w$.
+\end{importantdefinition}
 \begin{exercise}
 	The multiplicity of a root $z$ of a holomorphic function $f$ is the index of the first nonvanishing coefficient of the power series of $f$ developed at $z$.
 \end{exercise}
@@ -499,6 +548,7 @@ Analycity of holomorphic functions tells us that roots behave a lot like roots o
 	\end{enumerate} 
 \end{importanttheorem}
 \begin{corollary}
+	\phantom{}
 	\begin{enumerate}
 		\item The multiplicity of a root of a product is the sum of its multiplicities in the factors:
 		\begin{align*}
@@ -510,3 +560,104 @@ Analycity of holomorphic functions tells us that roots behave a lot like roots o
 		\end{align*}
 	\end{enumerate}
 \end{corollary}
+\begin{importanttheorem}{Holomorphic logarithms and $n$th roots}{}
+	Let $U \subseteqop \bC$ be star-shaped. Let $h : U \to \bC$ be holomorphic without any roots. Then there exist:
+	\begin{enumerate}
+		\item A holomorphic function $L : U \to \bC$ such that $e^{L(z)} = h(z)$.
+		\item For every $m \in \bN$, a holomorphic function $q : U \to \bC$ such that $q(z)^n = h(z)$.
+	\end{enumerate} 
+\end{importanttheorem}
+
+We can now show that, locally, holomorphic functions are just biholomorphic coordinate changes composed with a power function:
+\begin{importanttheorem}{A local normal form for holomorphic functions}{}
+	Let $f : \opensubil{U}{\bC} \to \bC$ be holomorphic. Let $z_0$ be a $w_0$ point of $f$ with finite multiplicity $m$. Then, for every open neighbourhood $N \subseteqop U$ of $z_0$, there exists an open neighbourhood $V \subseteq N$ of $z_0$, an $r \in \bR_{> 0}$, and a biholomorphic map $\phi : V \to B_r(0)$ such that $\phi(z_0) = 0$ and
+	\begin{align*}
+		f(z) = w_0 + \phi(z)^m
+	\end{align*}
+\end{importanttheorem}
+It's not too hard to see that $\phi$ can't be unique - if $\zeta_m$ is an $m$th root of unity, the function $\zeta_m\phi$ will accomplish our task just as well.
+
+Since every complex number $z \in \bC^*$ has exactly $m$ different $m$th roots, this normal form lets us make a similar statement about arbitrary holomorphic maps:
+
+\begin{importanttheorem}{Sheet Numbers}{}
+	Let $f : \opensubil{U}{\bC} \to \bC$ be holomorphic. Let $z_0$ be a $w_0$-point of $f$ of finite multiplicity $m$. Then, for every open neighbourhood $N \subseteqop U$ of $z_0$, there exists an open neighbourhood $V \subseteq N$ of $z_0$ and an $r \in \bR_{> 0}$ such that:
+	\begin{enumerate}
+		\item $f[V] = B_{r}(w_0)$,
+		\item $z_0$ is the only $w_0$-point of $f$ contained in $V$,
+		\item every $w \in B_r(w_0) \setminus \lr{w_0}$ has exactly $m$ distinct preimages in $V$, all of which are simple $w$-points of $f$.
+		\item We have $f'(z) \neq 0$ for all $z \in V \setminus \lr{z_0}$.
+	\end{enumerate}
+	Under these circumstances, we say that the \tib{sheet number of $f$ at $z_0$} is $m$. If $m > 1$, we call $z_0$ a \tib{branching point of $f$}.
+\end{importanttheorem}
+
+\begin{corollary}
+	Let $f : \opensubil{U}{\bC} \to \bC$ be holomorphic. Let $z \in U$. Then the following are equivalent:
+	\begin{enumerate}
+		\item $f'(z) \neq 0$,
+		\item $f$ is locally biholomorphic at $z$,
+		\item $f$ is locally injective at $z$.
+	\end{enumerate}
+\end{corollary}
+\begin{importantcorollary}{}{}
+	Holomorphic injections are biholomorphic onto their image.
+\end{importantcorollary}
+\begin{corollary}
+	Holomorphic functions cannot be conformal at their branching points.
+\end{corollary}
+\begin{importanttheorem}{Identity Theorem for Holomorphic Functions}{}
+	Let $U \subseteqop \bC$ be open and connected. Let $f$ and $g$ be holomorphic on $U$. Then the following are equivalent:
+	\begin{enumerate}
+		\item $f = g$ on $U$.
+		\item $f = g$ on a nonempty open subset of $U$.
+		\item The set
+		\begin{align*}
+			\lr{z \in U \mid f(z) = g(z)}
+		\end{align*}
+		has a limit point in $U$.
+		\item There exists a point $z \in U$ such that $f^{(k)}(z) = g^{(k)}(z)$ for all $k \in \bN$.
+	\end{enumerate}
+\end{importanttheorem}
+\begin{importantcorollary}{}{}
+	Every real function has at most one holomorphic continuation onto any open, connected subset of $\bC$.
+\end{importantcorollary}
+\begin{importantcorollary}{Root Count of Holomorphic Functions}{}
+	Let $U \subseteqop \bC$ be open and connected. Let $f : U \to \bC$ be holomorphic and not constantly zero. Then:
+	\begin{enumerate}
+		\item Every root of $f$ has finite order,
+		\item The number of roots of $f$ is locally finite.
+		\item Every compact subset of $U$ contains at most finitely many roots of $f$.
+		\item $f$ has at most countably many roots.
+	\end{enumerate}
+\end{importantcorollary}
+\begin{importantcorollary}{}{}
+	Let $U \subseteqop \bC$ be open and connected. Then any non-constant holomorphic function $f : U \to \bC$ is open.
+\end{importantcorollary}
+\begin{corollary}
+	Any holomorphic function whose image isn't open is constant. In particular, $f$ is constant if $\Re(f), \Im(f)$, or $\abs{f}$ are constant.
+\end{corollary}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be open and connected. Let $f : U \to \bC$ be holomorphic. Then if $\abs{f}$ has a local maximum, $f$ is constant.
+\end{corollary}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be open, connected and bounded. Let $f : \ol U \to \bC$ be holomorphic on $U$ and continuous. Then $\ol{f}$ is maximal on a boundery point of $U$.
+\end{corollary}
+
+\clearpage
+
+\section{Schwarz's Lemma and Möbius Geometry}
+\begin{importantlemma}{Schwarz's Lemma}
+	Let $f : B_1(0) \to B_1(0)$ be holomorphic. let $f(0) = 0$. Then, for every $z \in B_1(0)$, we have:
+	\begin{enumerate}
+		\item $\abs{f'(0)} \leq 1$,
+		\item $\abs{f(z)} \leq \abs{z}$.
+	\end{enumerate}
+	If we additionally have either $\abs{f(z_0)} = \abs{z_0}$ for some $z_0 \neq 0$ or $\abs{f'(0)} = 1$, we have $f(z) = e^{it}z$ for some $t \in \bR$ and every $z \in B_1(0)$.
+\end{importantlemma}
+\begin{definition}
+	The automorphism group $\Aut(U)$ consists of all biholomorphisms $U \to U$.
+\end{definition}
+(Categorically, biholomorphisms are automorphisms in the category of complex manifolds).
+\begin{lemma}
+	Conjugation with a biholomorphism $\psi : U \to V$ is a group isomorphism $\Aut(U) \to \Aut(V)$.
+\end{lemma}
+Thus, biholomorphic sets have isomorphic automorphism groups.

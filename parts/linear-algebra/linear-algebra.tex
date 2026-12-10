@@ -1498,6 +1498,9 @@ Note that this only works for complex numbers, not for reals:
 	Let $(V,g)$ and $(W,h)$ be finite-dimensional real or complex vector spaces with scalar products. Let $F : V \to W$ be linear. Then there exist orthonormal bases of $V$ and $W$ in which $F$ is represented by a diagonal matrix with uniquely determined real entries $a_n$ such that $a_1 \geq a_2 \geq \hdots$ and $a_n = 0$ if $n \geq \tn{rk}~F$. These entries are known as the \tib{singular values} of $F$.
 \end{importantcorollary}
 Singular value decomposition is fundamental to the JPG compression algorithm, which represents an image by a matrix, then calculates the singular value decomposition of that matrix, and then sets all of the singular values below a given threshold to zero, leading to less data needing to be stored while still maintaining the singular values that 'noticably contribute' to the resulting image.
+
+\clearpage
+
 \section{Linear Isometries}
 \begin{importantcorollary}{Normal Form for Real Isometries}{}
 	Let $(V,g)$ be a finite-dimensional real vector space with scalar product $g$. Let $F : V \to V$ be a linear isometry. Then there exists an orthonormal basis of $(V,g)$ in which $F$ is represented by a block diagonal matrix consisting of $1 \times 1$ blocks and $2 \times 2$ blocks of the form
@@ -1518,6 +1521,9 @@ Singular value decomposition is fundamental to the JPG compression algorithm, wh
 \begin{exercise}
 	A linear isometry is orientation-preserving if and only if the number of invariant subspaces on which it acts as a reflection is even.
 \end{exercise}
+
+\clearpage
+
 \section{Affine Isometries}
 \begin{theorem}
 	Let $(A, \vA, s))$, $(B, \vB, g)$ be finite-dimensional normed affine spaces of the same dimension over vector spaces with scalar products. Then there exists an affine isometry $F : A \to B$.
@@ -1539,71 +1545,46 @@ Singular value decomposition is fundamental to the JPG compression algorithm, wh
 \end{definition}
 Our theorem thus states that any affine isometry can be represented as a linear map composed with a translation along the axis set of $F$. 
 
-\iffalse
-\chapter{A more bottom-up approach*}
-This chapter will focus on exploring why our various constructions (scalar products, orthogonal endomorphisms, etc.) are the "correct" objects to match our geometric intuition. This chapter follows the script "Lineare Algebra II", by Prof. Dr. Wolfgang Soergel.
-\begin{definition}
-	Let $V$ be a real vector space. Then a \tib{ray} is a subset of the form
-	\begin{align*}
-		[v\rangle := \lr{\lambda.v \mid \lambda \in \bR_{\geq} 0}.
-	\end{align*}
-\end{definition}
-\begin{importantdefinition}{Linear Congruence Group}{}
-	Let $E$ be a two-dimensional real vector space. Then we call a subgroup $C \subseteq \GL(E)$ a \tib{linear congruence group on $Z$} if for any pair of rays $A,B \subseteq E$, there are exactly two elements $k,h \in C$ mapping $A$ to $B$.
+\chapter{Multilinear Algebra}
+\section{Concrete Tensors}
+\begin{importantdefinition}{Tensors}{}
+	Let $V$ be a vector space over a field $\bk$. Then a (covariant) \tib{$k$-tensor} is a multilinear map $\prod_{i = 1}^k V \to \bR$, i.e. a map that is linear in each of its components. We denote that space of all $k$-tensors on $V$ by $\cT^k(V)$.
 \end{importantdefinition}
-\begin{importanttheorem}{Orthogonal maps are linear congruences}{}
-	Given a two-dimensional real vector space with scalar product $(E,s)$, the orthogonal group $O(E,s)$ is a linear congruence group.
+Notice that $\cT^1(V)$ is just $V^*$.
+\begin{importantdefinition}{Products of Tensors}{}
+	Let $T \in \cT^k(V)$ and $S \in \cT^l(V)$. Then the tensor product $T \tensor S \in \cT^{k+l}$ is the tensor
+	\begin{align*}
+		T \tensor S(v_1, \hdots, v_k, v_{k+1}, \hdots v_{k+l}) = T(v_1, \hdots, v_k) \cdot S(v_{k+1}, \hdots, v_{k+l})
+	\end{align*}
+	which plugs the first $k$ arguments into $T$ and the last $l$ arguments into $S$, and then multiplies the results.
+\end{importantdefinition}
+\begin{exercise}
+	The tensor product operator $(T,S) \mapsto T \tensor S$ is:
+	\begin{enumerate}
+		\item associative,
+		\item bilinear,
+		\item and generally not commutative.
+	\end{enumerate}
+\end{exercise}
+\begin{importanttheorem}{Basis Tensors}{}
+	Let $v_1, \hdots, v_n$ be a basis of $V$. Let $v_1^*, \hdots, v_n^*$ be the corresponding dual basis. Then the set of all $k$-fold tensor products 
+	\begin{align*}
+		v_{i_1}^* \tensor \hdots \tensor v_{i_k}^* \qquad i_1, \hdots, i_k \in [1..n]
+	\end{align*}
+	of dual basis vectors with each other forms a basis for $\cT^k(V)$.
 \end{importanttheorem}
-\begin{proof}
-	Given two rays $A,B \subseteq E$, choose normalized vectors $v_a \in A, v_b \in B$. Now, we can add vectors $w_a, w_b$ that are orthogonal to $v_a$ and $v_b$ to form bases of $E$. Since orthogonal maps preserve lengths, an orthogonal map taking $A$ to $B$ must map $v_a$ to $v_b$, and since they also preserve orthogonality, the only remaining options are to map $w_a$ to either $w_b$ or $-w_b$.
-\end{proof}
-The rest of this chapter will be devoted to showing that $O(E,s)$ is the \tit{only} linear congruence group on $E$.
-\begin{definition}
-	Let $E$ be a two-dimensional real vector space.
-	We call an element $r \in \GL(E)$ a \tib{reflection} if its set of fixed points is a line and its square is the identity.
-\end{definition}
-\begin{proposition}
-	Given a two-dimensional real vector space with linear congruence group $(E,C)$, $C$ contains all reflections of $E$.
-\end{proposition}
-\begin{lemma}
-	\label{lemma:orientationreflection}
-	The orientation-reversing elements of a linear congruence group are exactly the reflections.
-\end{lemma}
-For the following lemmas, let $(E,C)$ be a two-dimensional real vector space with congruence group.
-\begin{lemma}
-	For any two rays $A,B \subseteq E$, there exists exactly one reflection in $C$ mapping each one to the other.
-\end{lemma}
-\begin{proof}
-	Let $c$ be a congruence mapping $A$ to $B$. Let $r_B$ the the reflection at $B$. Then clearly $r_Bc \neq c$, so $r_Bc$ and $c$ must be the two congruences mapping $A$ to $B$. Since $r_B$ has determinant $-1$, either $r_Bc$ or $c$ must be orientation-reversing, and must thus be a reflection by \ref{lemma:orientationreflection}. Since the square of a reflection is the identity, $r$ is self-inverse, and must thus not only map $A$ to $B$, but also $B$ to $A$.
-\end{proof}
-\begin{lemma}
-	Every element of $C$ is either a reflection or the composition of two reflections in $C$.
-\end{lemma}
-\begin{proof}
-	As before, either $r_Bc$ or $c = r_B(r_Bc)$ must be a reflection.
-\end{proof}
-\begin{lemma}
-	Every element of $C$ has determinant $\pm 1$.
-\end{lemma}
-\begin{proof}
-	Since reflections are self-inverse, they must have $\pm 1$ as their eigenvalues, and thus have determinant $\pm 1$. Since they generate $C$, the same holds for the entire group.
-\end{proof}
-\begin{lemma}
-	The elements of $C$ with determinant $1$ form a subgroup $C^+$.
-\end{lemma}
-\begin{lemma}
-	For every reflection $r \in C$ and every $c \in C^+$, we have $rcr = c^{-1}$.
-\end{lemma}
-\begin{lemma}
-	$C^+$ is abelian.
-\end{lemma}
-\begin{lemma}
-	We have $-\id_E \in C$.
-\end{lemma}
-\begin{lemma}
-	There are exactly two elements $r \in C$ such that $r^2 = -\id_E$.
-\end{lemma}
-\fi
+\begin{corollary}
+	\begin{align*}
+		\dim \cT^k(V) = \dim(V)^k.
+	\end{align*}
+\end{corollary}
+\clearpage
+
+\section{Alternating Tensors}
+
+\clearpage
+
+\section{Tensor Products, Universally}
 \chapter{Revisiting Synthetic Geometry}
 \section{Incidence Geometries}
 \begin{importantdefinition}{Incidence Geometries}{}
