@@ -95,6 +95,9 @@
 
 %--- RENEWED COMMANDS ---
 
+% Evaluation Map
+\renewcommand{\eval}{\tn{eval}}
+
 % Variant Greek Letters
 \renewcommand\epsilon{\varepsilon}
 \renewcommand\phi{\varphi}
@@ -371,6 +374,7 @@
 \renewcommand{\Vec}{\ttt{Vec}}
 
 \newcommand{\Aut}{\tn{Aut}}
+\newcommand{\Alt}{\tn{Alt}}
 \newcommand{\Eig}{\tn{Eig}}
 \newcommand{\Ens}{\tn{Ens}}
 \newcommand{\End}{\tn{End}}
@@ -405,3 +409,38 @@
 
 % align with exactly one number for labeling
 \NewDocumentEnvironment{nalign}{}{\equation\aligned}{\endaligned\endequation}
+
+% part images?
+\makeatletter
+% Start with \@theimagepart undefined
+\let\@theimagepart\@undefined
+
+% Set the image for the next \part only, then call \part
+\newcommand{\imagepart}[1]{%
+	\def\@theimagepart{#1}%
+	\part
+}
+
+\def\@endpart{%
+	\@ifundefined{@theimagepart}{}{%
+		\par\medskip
+		\hrule
+		\begin{center}
+			\includegraphics[width=\textwidth]{\@theimagepart}%
+		\end{center}%
+		% Reset so later \part commands do not reuse this image
+		\let\@theimagepart\@undefined
+	}%
+	\vfil\newpage
+	\if@twoside
+	\if@openright
+	\null
+	\thispagestyle{empty}%
+	\newpage
+	\fi
+	\fi
+	\if@tempswa
+	\twocolumn
+	\fi
+}
+\makeatother

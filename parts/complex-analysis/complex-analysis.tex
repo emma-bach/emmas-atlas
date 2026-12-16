@@ -1,4 +1,4 @@
-\part{Complex Analysis}
+\imagepart{images/circlelimit1}{Complex Analysis}
 \chapter{Complex Differentiability}
 \section{Complex Derivatives}
 \begin{definition}
@@ -645,7 +645,7 @@ Since every complex number $z \in \bC^*$ has exactly $m$ different $m$th roots, 
 \clearpage
 
 \section{Schwarz's Lemma and Möbius Geometry}
-\begin{importantlemma}{Schwarz's Lemma}
+\begin{importantlemma}{Schwarz's Lemma}{}
 	Let $f : B_1(0) \to B_1(0)$ be holomorphic. let $f(0) = 0$. Then, for every $z \in B_1(0)$, we have:
 	\begin{enumerate}
 		\item $\abs{f'(0)} \leq 1$,
@@ -660,4 +660,236 @@ Since every complex number $z \in \bC^*$ has exactly $m$ different $m$th roots, 
 \begin{lemma}
 	Conjugation with a biholomorphism $\psi : U \to V$ is a group isomorphism $\Aut(U) \to \Aut(V)$.
 \end{lemma}
-Thus, biholomorphic sets have isomorphic automorphism groups.
+Thus, biholomorphic sets have isomorphic automorphism groups. We now derive a biholomorphism $\bH \cong B_1(0)$, which then lets us obtain the automorphism group of the upper half-plane $\bH$ from the more easily describable automorphism group of $B_1(0)$.
+\begin{definition}
+	Let $M \in \GL(\bC^2)$ be given by
+	\begin{align*}
+		M = \begin{pmatrix}
+			a & b\\
+			c & d
+		\end{pmatrix},
+	\end{align*}
+	with $c,d$ not both zero. Then we can assign to $M$ a rational function
+	\begin{align*}
+		\phi_M : \bC \setminus \lr{-c^{-1}d} &\to \bC\\
+		\phi_M(z) = \frac{az + b}{cz + d},
+	\end{align*}
+	called a \tib{Möbius transformation.}
+\end{definition}
+The correspondence between $M$ and $\phi_M$ comes from letting $M$ act on the complex projective plane $\bP^1\bC$, which induces the operation $\phi_M$ on $\bC$ via the bijection $\bP^1\bC \cong \hat \bC$ given by taking the intersection of each line with the plane $(z,1) \subseteq \bC^2$.
+\begin{lemma}
+	Every Möbius transformation is injective.
+\end{lemma}
+\begin{lemma}
+	We have
+	\begin{align*}
+		\phi_M = \id \Leftrightarrow \exists c \in \bC^* : M = c \cdot I_2
+	\end{align*}
+\end{lemma}
+\begin{lemma}
+	We have
+	\begin{align*}
+		\phi_A \cdot \phi_B = \phi_{AB}
+	\end{align*}
+\end{lemma}
+\begin{corollary}
+	Every Möbius transformation $\phi_M : \bC \setminus \lr{-c^{-1}d} \to \bC \setminus \lr{ac^{-1}}$ is biholomorphic with inverse $\phi_{M^{-1}}$.
+\end{corollary}
+\begin{importanttheorem}{$\bH \cong B_1(0)$}{}
+	$\bH$ and $B_1(0)$ are biholomorphic, with a biholomorphism given by the \tib{Cayley map}
+	\begin{align*}
+		\phi_C : \bH &\to B_1(0)\\
+		z &\mapsto \frac{z-i}{z+1}
+	\end{align*}
+\end{importanttheorem}
+\begin{theorem}{}{}
+	For $a \in B_1(0)$, let
+	\begin{align*}
+		M_a := \begin{pmatrix}
+			1 & -a\\
+			-\ol a & 1
+		\end{pmatrix},
+	\end{align*}
+	with accompanying Möbius transformation
+	\begin{align*}
+		\phi_a : B_1(0) &\to B_1(0)\\
+		z &\mapsto \frac{z - a}{1 - \ol a z}
+	\end{align*}
+	Then $\phi_a$ is an automorphism of $B_1(0)$ with inverse $\phi_a^{-1} = \phi_{-a}$, and we have
+	\begin{align*}
+		\phi_a(a) &= 0\\
+		\phi_a(0) &= a\\
+		\phi'_a(a) &= \frac{1}{1 - \abs{a}^2}\\
+		\phi'_a(0) &= 1 - \abs{a}^2
+	\end{align*}
+\end{theorem}
+\begin{proof}
+	Since $\det M_a = 1 - \abs{a^2} > 0$ for all $a \in B_1(0)$, $M_a$ is invertible and $\phi_a$ is a Möbius transformation. It is defined on $\bC$ for $a = 0$ and on $\bC \setminus \lr{1/\ol a}$ for $a \neq 0$. Since $1/\ol{ a} \notin B_1(0)$ for $a \in B_1(0)$, $\phi_a$ is defined and holomorphic on all of $B_1(0)$.
+\end{proof}
+\begin{theorem}
+	The automorphism group of the open unit disk is
+	\begin{align*}
+		\Aut(B_1(0)) = \lr{z \mapsto e^{it} \frac{z - a}{1 - \ol a z} \mid t \in \bR, a \in B_1(0)}
+	\end{align*}
+\end{theorem}
+\begin{importantcorollary}{}{}
+	The automorphism group of the open unit disk is
+	\begin{align*}
+		\Aut(B_1(0)) =
+		\lr{
+			\phi_B : z \mapsto \frac{\alpha z + \beta}{\ol \beta z + \ol \alpha}
+			\mid \alpha, \beta \in \bC, \abs{\alpha}^2 - \abs{\beta}^2 = 1
+		}
+	\end{align*}
+	we have $\phi_A = \phi_B$ if and only if $B = \pm A$.
+\end{importantcorollary}
+\begin{corollary}
+	$\Aut(B_1(0))$ acts transitively on $B_1(0)$.
+\end{corollary}
+\begin{corollary}
+	The isotropy group of $0$ under the action of $\Aut(B_1(0))$ consists of all rotations.
+\end{corollary}
+Möbius transformations also let us generalize Schwarz's Lemma to functions not necessarily fulfilling $f(0) = 0$:
+\begin{importantlemma}{Schwarz-Pick}{}
+	Let $f : B_1(0) \to B_1(0)$ be holomorphic. Then, for every $z \in B_1(0)$, we have:
+	\begin{enumerate}
+		\item $\abs{f'(0)} \leq 1$,
+		\item $\abs{f(z)} \leq \abs{z}$.
+	\end{enumerate}
+	If we additionally have either $\abs{f(z_0)} = \abs{z_0}$ for some $z_0 \neq 0$ or $\abs{f'(0)} = 1$, we have $f(z) = e^{it}z$ for some $t \in \bR$ and every $z \in B_1(0)$.
+\end{importantlemma}
+\begin{importantcorollary}{Automorphism Group of $\bH$}{}
+	The automorphism group of the upper half plane is
+	\begin{align*}
+		\Aut(\bH) = \lr{\phi_A \mid A \in \SL(\bR^2)} = \lr{z \mapsto \frac{az + b}{cz + d} \mid a,b,c,d \in \bR, ad - bc = 1}.
+	\end{align*}
+	We have $\phi_A = \phi_B$ if and only if $B = \pm A$.
+\end{importantcorollary}
+
+\chapter{Singularities}
+\section{Isolated Singularities and Meromorphic Functions}
+
+\begin{definition}
+	The \tib{pointed open disc around $z_0$ of radius $r$} is given by
+	\begin{align*}
+		B_r^*(z_0) := B_r(z_0) \setminus \lr{z_0}
+	\end{align*}
+\end{definition}
+
+\begin{importantdefinition}{Isolated Singularities}{}
+	Let $U \subseteqop \bC$ be open. Let $z_0 \in U$. Let $f : U \setminus \lr{z_0} \to \bC$ be holomorphic. Then we call $z_0$ an \tib{isolated singularity of $f$}. We distinguish the following types of isolated singularities:
+	\begin{enumerate}
+		\item $z_0$ is a \tib{removable singularity} of $f$ if there exists a holomorphic extension $g : U \to \bC$ of $f$.
+		\item $z_0$ is a \tib{pole} or \tib{nonessential singularity} if $z_0$ is not removable, but there exists an $m \in \bN$ such that $z_0$ is a removable singularity of
+		\begin{align*}
+			g : z \mapsto (z-z_0)^mf(z).
+		\end{align*}
+		\item $z_0$ is an \tib{essential singularity} if it is neither removable nor a pole.
+	\end{enumerate} 
+	We denote the set of poles of $f$ by $P(f)$.
+\end{importantdefinition}
+\begin{proposition}
+	The function $z \mapsto e^{1/z}$ has an essential singularity at $z_0 = 0$
+\end{proposition}
+\begin{proposition}
+	The function $z \mapsto 1/\sin(1/z)$ has a non-isolated singularity at $0$, since every open neighbourhood of $0$ contains infinitely many other singularities.
+\end{proposition}
+\begin{theorem}[\tbf{Riemann Extension Theorem}]
+	Let $U \subseteqop \bC$ be open. Let $z_0 \in U$. Let $f : U \setminus \lr{z_0} \to \bC$ be holomorphic with
+	\begin{align*}
+		\lim_{z \to z_0} (z - z_0)f(z) = 0.
+	\end{align*}
+	Then $z_0$ is a removable singularity of $f$.
+\end{theorem}
+\begin{importantcorollary}{Riemann Removability Theorem}{}
+	Let $U \subseteqop \bC$ be open, let $z_0 \in U$, and let $f : U \setminus \lr{z_0}$ be holomorphic. Then the following are equivalent:
+	\begin{enumerate}
+		\item $z_0$ is a removable singularity of $f$.
+		\item There exists a $B_r(z_0) \subseteqop U$ such that $f$ is bounded on $B_r^*(z_0)$.
+		\item We have $\lim_{z \to z_0} (z - z_0)f(z) = 0$.
+	\end{enumerate}
+\end{importantcorollary}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be open, let $z_0 \in U$, let $f : U \setminus \lr{z_0} \to \bC$, and let $m \in \bN$. Then the following are equivalent:
+	\begin{enumerate}
+		\item $z_0$ is a pole of $f$ of order $m$.
+		\item There exists a holomorphic function $g : U \to \bC$ such that $g(z_0) \neq 0$ and
+		\begin{align*}
+			f(z) = \frac{g(z)}{(z - z_0)^m}.
+		\end{align*}
+		\item There exist $B_r(z_0) \subseteqop U$ and constants $0 < c \leq C < \infty$ such that
+		\begin{align*}
+			\forall& z \in B_r^*(z_0):\\
+			& \frac{c}{\abs{z - z_0}^m} \leq \abs{f(z)} \leq \frac{C}{\abs{z - z_0}^m}
+		\end{align*} 
+	\end{enumerate}
+\end{corollary}
+\begin{importanttheorem}{Casorati-Weierstraß}{}
+	Let $U \subseteqop \bC$ be open, let $z_0 \in U$, and let $f : U \setminus \lr{z_0} \to \bC$ be holomorphic. Then $z_0$ is an essential singularity if $f$ if and only if $f(B_r^*(z_0))$ is dense in $\bC$ for every $B_r(z_0) \subseteq U$.
+\end{importanttheorem}
+\begin{definition}
+	We call a subset $D \subseteq X$ of a topological space \tib{discrete in $X$} if its subspace topology is discrete.
+\end{definition}
+\begin{exercise}
+	Show that $D \subseteq X$ is discrete if and only if every point is isolated.
+\end{exercise}
+\begin{exercise}
+	Show that $D \subseteq U \subseteqop \bC$ is closed and discrete if and only if it has no limit points in $U$.
+\end{exercise}
+
+\begin{importantdefinition}{Meromorphic Functions}{}
+	Let $U \subseteqop \bC$ be open. A holomorphic function $f : U \setminus P \to \bC$ is called \tib{meromorphic on $U$} if $P \subseteqcl U$ is closed and discrete in $U$ and every point $z_0 \in P$ is a pole of $f$.
+\end{importantdefinition}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be connected. Let $f,g$ be meromorphic on $U$. Then $f + g$ and $f \cdot g$ are meromorphic on $U$, and $P(f + g)$ and $P(f \cdot g)$ are subsets of $P(f) \cup P(g)$.
+\end{corollary}
+\begin{corollary}
+	Let $U \subseteqop \bC$ be connected. Let $f$ be meromorphic on $U$. Then $1/f$ is meromorphic on $U$ with $P(1/f) = Z(f)$ and $Z(1/f) = P(f)$.
+\end{corollary}
+\begin{importantcorollary}{Identity Theorem for Meromorphic Functions}{}
+	Let $U \subseteqop \bC$ be connected. Let $f,g$ be meromorphic on $U$. Then if
+	\begin{align*}
+		A = \lr{z \in U \setminus (P(f) \cup P(g)) \mid f(z) = g(z)}
+	\end{align*}
+	has a limit point in $U$, we have $f = g$.
+\end{importantcorollary}
+\begin{importantcorollary}{$\cM(U)$ is a field}{}
+	The set $\cM(U)$ of meromorphic functions on a connected open set $U \subseteqop \bC$ forms a field under pointwise addition and multiplication.
+\end{importantcorollary}
+Meromorphic functions are locally quotients of holomorphic functions, and vice versa:
+\begin{theorem}
+	Let $U \subseteqop \bC$, let $f$ be meromorphic on $U$, and let $z_0 \in P(f)$ be a pole of order $m$. Then there exists $B_r(z_0) \subseteqop U$ with $B_r(z_0) \cap P(f) = \lr{z_0}$ and holomorphic functions $g,h : B_r(z_0) \to \bC$ such that:
+	\begin{enumerate}
+		\item $g(z) \neq 0$.
+		\item $z_0$ is the only root of $h$, and has order $m$.
+		\item $$f(z) = \frac{g(z)}{h(z)}$$ for all $z \in B_r^*(z_0)$, which we can always normalize to obtain a nicer form
+		\begin{align*}
+			f(z) = \frac{1}{\tilde h(z)} \quad \tn{ or } \quad f(z) = \frac{\tilde g(z)}{(z - z_0)^m}
+		\end{align*}
+	\end{enumerate}
+\end{theorem}
+\begin{theorem}
+	Let $U \subseteqop \bC$ be connected. Let $g,h : U \to \bC$ be holomorphic with $h$ not constant zero. Then the zero set $Z(h)$ is closed and discrete in $U$, and the function 
+	\begin{align*}
+		f(z) = \frac{g(z)}{h(z)} \quad z \in U \setminus Z(h)
+	\end{align*}
+	is meromorphic on $U$.
+\end{theorem}
+
+\clearpage
+
+\section{Laurent Series}
+Holomorphic functions have local power series representations, but these may fail around isolated singularities. One natural idea is to generalize to power series where negative exponents are allowed.
+\begin{importantdefinition}{Laurent Series}
+	A \tib{Laurent series} around $z_0 \in \bC$ is a complex series of the form
+	\begin{align*}
+		\sum_{n \in \bZ} a_n(z - z_0)^n
+	\end{align*}
+	The negative part $\sum_{n = 1}^\infty a_{-n}(z - z_0)^{-n}$ of a Laurent series is called its \tib{principal part}.
+\end{importantdefinition}
+\begin{definition}
+	We denote the \tib{open annulus} around $z_0$ with inner radius $r$ and outer radius $R$ by
+	\begin{align*}
+		A_{r,R}(z_0) := \lr{z \in \bC \mid r < \abs{z - z_0} < R}.
+	\end{align*}
+\end{definition}

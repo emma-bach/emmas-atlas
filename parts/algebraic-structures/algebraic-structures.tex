@@ -99,7 +99,9 @@ If $(M, *)$ is a monoid and $*$ is commutative, we can emphasize this fact by ca
 \end{proof}
 
 \section{Cyclic Groups}
-
+\begin{theorem}
+	For every group $G$ and every Element $g \in G$, there exists exactly one group homomorphism $\phi_g : \bZ \to G$ fulfilling $\phi_g(1) = g$.
+\end{theorem}
 \begin{theorem}
 	Let $g \in G$. and $k \in \bZ$. Then if $\ord g = \infty$, we have $\ord g^k = \infty$, and otherwise we have
 	\begin{align*}
@@ -271,5 +273,195 @@ We can also define the isotropy groups of points:
 \end{definition}
 
 \chapter{$(\bZ, +, -, \cdot)$ is a Ring}
+\section{Rings and Ring Homomorphisms}
+\begin{importantdefinition}{Rings}{}
+	A \tib{ring} is a structure $(R, +, \cdot)$, consisting of a set $R$ and two operations $+, \cdot : R \times R \to R$, such that:
+	\begin{enumerate}
+		\item $(R, +)$ is a commutative group with neutral element $0_R$ and inverses $r + (-r) = 0_R$.
+		\item $(R, \cdot)$ is a monoid with neutral element $1_R$.
+		\item $\cdot$ distributes over $+$
+	\end{enumerate}
+\end{importantdefinition}
+\begin{proposition}
+	There exists exactly one ring $R$ with $0_R = 1_R$, that being the trivial ring $R = \lr{0_R}$ consisting of only one element.
+\end{proposition}
+\begin{proposition}
+	Given a commutative group $G$, the endomorphisms $G \to G$ form a ring
+	\begin{align*}
+		(\End(G), +, \circ),
+	\end{align*}
+	with pointwise addition as the addition and function composition as the "multiplication". We call this ring the \tib{endomorphism ring of $G$}.
+\end{proposition}
+\begin{importantdefinition}{Ring Homomorphisms}{}
+	A \tib{ring homomorphism} is a structure-preserving map $\phi : R \to S$ between rings, i.e. a map fulfilling
+	\begin{enumerate}
+		\item $\phi(0_R) = 0_S$,
+		\item $\phi(1_R) = 1_S$,
+		\item $\phi(a + b) = \phi(a) + \phi(b)$,
+		\item $\phi(a \cdot b) = \phi(a) \cdot \phi(b)$.
+	\end{enumerate}
+\end{importantdefinition}
+\begin{exercise}
+	Show that $\phi(0_R) = 0_S$ follows from the other conditions, and can thus technically be skipped in the definition.
+\end{exercise}
+\begin{theorem}
+	For every ring $R$, there exists exactly one ring homomorphism $\phi_R : \bZ \to R$, which is given by
+	\begin{align*}
+		\phi_R(n) = n \cdot 1_R := \sum_{i = 1}^n 1_R = \underbrace{1_R + \hdots + 1_R}_{n \tn{ times}}
+	\end{align*}
+\end{theorem}
+In general, given structured objects with structure-preserving maps defined between them, we call an object with this property the \tib{initial object} of that structure. In this case, we say that $\bZ$ is the \tib{initial object in the category of rings.}
 
+\begin{importantdefinition}{}{}
+	Given $m \in \bZ$, we set
+	\begin{align*}
+		\bZ/m\bZ := \lr{S \subseteq \bZ \mid \exists n \in \bZ : L = n + m\bZ}
+	\end{align*}
+\end{importantdefinition}
+For example, $\bZ/2\bZ$ consists of the set $2\bZ$ of even numbers, and the set $1 + 2\bZ$ of odd numbers.
+
+\begin{definition}
+	Given a ring $R$ and elements $a,b \in R$, we say that \tib{$a$ divides $b$} and write $a|b$ if there exists $d \in R$ such that $ad = b$ or $da = b$. If our ring isn't commutative, we distinguish between \tib{left divisors} $ad = b$ and \tib{right divisors} $da = b$.
+\end{definition}
+
+\begin{definition}
+	Given an element $r \in R$ of a ring, we say that $r$ is \tib{left cancellative} if $ra = rb$ implies $a = b$. Analogously, we say that $r$ is \tib{right cancellative} if $ar = br$ implies $a = b$. We say that $r$ is \tib{cancellative} if it is cancellative from both sides.
+\end{definition}
+
+\begin{definition}
+	A ring $R$ in which every element is cancellative is called an \tib{integral ring} or \tib{integral domain}.
+\end{definition}
+
+\begin{definition}
+	We call an element $a \in R$ of a ring a \tib{unit} if there exists a multiplicative inverse $a^{-1} \in R$ fulfilling $a \cdot a^{-1} = a^{-1} \cdot a = 1_R$.
+\end{definition}
+
+\begin{proposition}
+	The set of units of a ring $R$ forms a group $R^\times$ under multiplication.
+\end{proposition}
+\begin{exercise}
+	What are the sets $\bZ^\times$ and $\bQ^\times$?
+\end{exercise}
+\begin{theorem}
+	An element $r \in \bR$ of a \ul{finite} ring is a unit if and only if it is cancellative.
+\end{theorem}
+
+\begin{importantdefinition}{}{}
+	The \tib{characteristic} of a ring $R$ is the smallest number of times you need to add $1_R$ together to get $0_R$. If adding $1_R$ to itself never ends up giving $0_R$, we define the charcateristic to be $0$.
+\end{importantdefinition}
+
+\begin{importanttheorem}{Fröbenius Homomorphism}{}
+	Let $R$ be a commutative ring whose characteristic is a prime number $p$. Then the map
+	\begin{align*}
+		\phi_F : R &\to R\\
+				r &\mapsto r^p
+	\end{align*}
+	is a homomorphism, which is known as the \tib{Fröbenius homomorphism}.
+\end{importanttheorem}
+
+\clearpage
+
+\section{Polynomials}
+\begin{importanttheorem}{Polynomials}{}
+	Given a commutative ring $R$, the set $R[X]$ of all polynomials over $R$, i.e. of all maps $R \to R$ of the form
+	\begin{align*}
+		x \mapsto \sum_{k = 0}^n a_k x^k
+	\end{align*}
+	with $a_k \in R$, forms a ring, which we call the \tib{polynomial ring over $R$} (in one variable).
+\end{importanttheorem}
+Note that if commutativity wasn't assumed in the definition, we'd need to distinguish between "left polynomials" $x \mapsto \sum_{k = 0}^n a_k x^k$, "right polynomials" $x \mapsto \sum_{k = 0}^n x^k b_k$, and "two-sided polynomials" $x \mapsto \sum_{k = 0}^n a_k x^k b_k$, which isn't what we want.
+\newpar
+There exists a natural embedding $\iota_{R[X]} : R \inj R[x]$, obtained by simply taking each $r \in R$ to the constant map $x \mapsto r$.
+\begin{theorem}
+	Given a commutative ring $R$ and an element $r \in R$, the \tib{evaluation map at $r$}
+	\begin{align*}
+		\eval_r : R[X] &\to R\\
+		p &\mapsto p(r),
+	\end{align*}
+	which takes a polynomial $p \in R[x]$ and evaluates it at $r$, is not only a ring homomorphism, but also the only ring homomorphism fulfilling $\eval_r(x) = r$ and $\eval_r \circ \iota_{R[X]} = \id_R$.
+\end{theorem}
+
+\begin{importantdefinition}{Degree of a Polynomial}{}
+	Let $R$ be a commutative ring. We define the degree of a polynomial
+	\begin{align*}
+		p(x) = \sum_{k = 0}^n a_k x^k
+	\end{align*}
+	to be the largest $n \in \bN$ with a nonzero coefficient $a_n \neq 0_R \in R$:
+	\begin{align*}
+		\deg p = \max \lr{k \in \bN \mid a_k \neq 0_R}.
+	\end{align*}
+\end{importantdefinition}
+Note that $\max \emptyset = -\infty$, so the degree of the zero polynomial $x \mapsto 0_R$ is $-\infty$.
+\begin{definition}
+	We call a polynomial \tib{normalized} if its leading coefficient $a_{\deg P}$ is $1_R$.
+\end{definition}
+\begin{theorem}
+	The degree of a product of polynomials is the sum of their degrees:
+	\begin{align*}
+		\deg pq = \deg p + \deg q
+	\end{align*}
+\end{theorem}
+\begin{theorem}
+	The polynomial $R[X]$ over an integral domain $R$ is itself an integral domain.
+\end{theorem}
+\begin{importanttheorem}{Polynomial Division}{}
+	Let $R$ be a ring. Let $p,q \in R[X]$. Let $q$ be normalized. Then there exist unique polynomials $a,b \in R[X]$ such that
+	\begin{align*}
+		p = aq + b
+	\end{align*}
+	and $\deg b < \deg Q$.
+\end{importanttheorem}
+\begin{definition}
+	A \tib{root} of a polynomial $p \in R[X]$ is an element $r \in R$ fulfilling $p(r) = 0$.
+\end{definition}
+\begin{importantcorollary}{Linear Factors}{}
+	Let $R$ be a commutative ring. Let $p \in R[X]$ be a polynomial. Then $\lambda \in R$ is a root of $p$ if and only if the polynomial $(x - \lambda)$ is a divisor of $p$. In such a scenario, we call $(x - \lambda)$ a \tib{linear factor} of $p$.
+\end{importantcorollary}
+\begin{importantcorollary}{Linear Factor Decomposition}{}
+	Let $R$ be an integral domain. Then every nonzero polynomial $p \in R[X] \setminus \lr{0}$ can be represented as a product
+	\begin{align*}
+		p(x) = (x - \lambda_1) \cdot \hdots \cdot (x - \lambda_r) q(x),
+	\end{align*}
+	where $q(x)$ has no roots in $R$. This representation is unique up to permutation of the linear factors.
+\end{importantcorollary}
 \chapter{$(\bQ, +, -, \cdot, ^{-1})$ is a Field}
+\section{Fields and Field Homomorphisms}
+\section{Fraction Fields of Rings}
+\begin{importanttheorem}{Fraction Fields}{}
+	Given any commutative integral domain $R$, we can construct a field $\Frac R$, called the \tib{fraction field of $R$}, by taking the equivalence clases of $R \times (R \setminus \lr{0_R})$ under the equivalence relation
+	\begin{align*}
+		(a, s) \sim (b,t) \Leftrightarrow at = bs.
+	\end{align*}
+	We write the equivalence class $(a,s)$ in the more familiar notation $\frac{a}{s}$.
+\end{importanttheorem}
+Note that $\bQ$ is (isomorphic to) the fraction field of $\bZ$ - in fact, this is exactly how $\bQ$ is formally defined when working upwards from the basic axioms of set theory.
+\begin{proposition}
+	The canonical embedding $\iota_{\Frac R} : R \inj \Frac R$ given by $\iota(r) = \frac{r}{1}$ is an injective ring homomorphism.
+\end{proposition}
+As with all canonical embeddings, we often abbreviate $\iota_{\Frac R}$ by $\iota$.
+\begin{importanttheorem}{Universal Property of Fraction Fields}{}
+	Let $R$ be a commutative integral domain. If $\phi : R \to S$ is a ring homomorphism taking each nonzero element of $R$ to a unit in $S$, then $\phi$ factors uniquely over $\Frac R$, i.e. there exists a unique ring homomorphism $\tilde \phi : \Frac R \to S$ with $\phi = \tilde \phi \circ \iota$.
+	\[\begin{tikzcd}
+		R && {\Frac R} \\
+		\\
+		&& S
+		\arrow["\iota"', from=1-1, to=1-3]
+		\arrow["\phi", from=1-1, to=3-3]
+		\arrow["{\tilde \phi}"', from=1-3, to=3-3]
+	\end{tikzcd}\]
+\end{importanttheorem}
+\begin{importanttheorem}{Partial Fraction Decomposition}{}
+	Given an algebraically closed field $K$, every rational function $f \in \Frac K[X]$ can be written as a weighted sum
+	\begin{align*}
+		f = \sum_{k = 0}^n \alpha_k g_k,
+	\end{align*}
+	where $\alpha_k \in K$, and every $g_k$ is either:
+	\begin{enumerate}
+		\item a monomial $x^m$, or
+		\item a rational function of the form
+		\begin{align*}
+			\frac{1}{(x - a)^m}
+		\end{align*}.
+	\end{enumerate}
+	Note that we allow $m = 0$, i.e. constants are included.
+\end{importanttheorem}

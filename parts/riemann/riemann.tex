@@ -2,7 +2,8 @@
 
 \chapter{Riemannian Metrics}
 \chapter{Connections and Covariant Derivatives}
-
+\section{$\nabla$}
+\subsection{Covariant Derivatives of Vector Fields}
 Given a manifold $M$ and two vector fields $X,Y \in \fX(M)$, a connection is a generalization of the directional derivative of $Y$ by $X$:
 \begin{importantdefinition}{Konszul Connections}{}
 	A \tib{Koszul connection}, also known as a \tib{linear connection}, \tib{affine connection} on a $C^\infty$-manifold $M$ is a function
@@ -21,13 +22,11 @@ Given a manifold $M$ and two vector fields $X,Y \in \fX(M)$, a connection is a g
 		\end{align*}
 		\item $\nabla_X(\cdot)$ is an $X$-derivation:
 		\begin{align*}
-			\nabla_X(f \cdot Y) = \underbrace{X(f)} \cdot Y + f \cdot \nabla_X(Y)
+			\nabla_X(f \cdot Y) = X(f) \cdot Y + f \cdot \nabla_X(Y)
 		\end{align*} 
 	\end{enumerate}
 \end{importantdefinition}
-(Recall that $X(f)$ intuitively corresponds to a generalization of the directional derivative $\nabla_X f$).
-
-\clearpage
+(Recall that $X(f)$ intuitively corresponds to a generalization of the directional derivative $\nabla_X f$).´
 
 Alternatively, instead of taking directional derivatives by the entire vector field $X$, we can get an equivalent definition by only defining directional derivatives by individual tangent vectors $X(p)$:
 \begin{importantcorollary}{Connections evaluated at Tangent Vectors}{}
@@ -35,7 +34,7 @@ Alternatively, instead of taking directional derivatives by the entire vector fi
 	\begin{align*}
 		\nabla : T_pM \times \fX(M) \to T_pM
 	\end{align*}
-	which is $\bR$-linear in the first argument, $C^\infty(M, \bR)$-linear in the second, and for which fulfills the Leibniz rule
+	which is $\bR$-linear in the first argument, $C^\infty(M, \bR)$-linear in the second, and which fulfills the Leibniz rule
 	\begin{align*}
 		\nabla_{X(p)} (f \cdot Y) = f(p) \cdot \nabla_{X(p)} Y + X(p)(f) \cdot Y(p).
 	\end{align*}
@@ -45,7 +44,7 @@ Alternatively, instead of taking directional derivatives by the entire vector fi
 	\end{align*}
 \end{importantcorollary}
 \begin{proofsketch}
-	The given equation is obtained by evaluating a Koszul connection at $p$, and the Koszul equation follows from the fact the given equations hold at every $p$.
+	The given equation is obtained by evaluating a Koszul connection at $p$, and since the equations hold at every $p$ we can recover the original argument-free variants.
 \end{proofsketch}
 \begin{importantdefinition}{Covariant Derivative}{}
 	Given a vector field $Y \in \fX(M)$, the map
@@ -55,7 +54,29 @@ Alternatively, instead of taking directional derivatives by the entire vector fi
 	\end{align*}
 	is known as the \tib{covariant derivative of $Y$}.
 \end{importantdefinition}
-
+\subsection{Covariant Derivatives of Tensor Fields}
+\begin{importanttheorem}{Covariant Derivatives of Tensor Fields}{}
+	Let $X$ be a $C^\infty$ vector field on a $C^\infty$ manifold $M$ with a Koszul connection $\nabla$. Then there exists a unique operator
+	\begin{align*}
+		\nabla_X : \omega \mapsto \nabla_X \omega,
+	\end{align*}
+	taking smooth tensor fields of arbitrary type to the smooth tensor fields of the same type, such that:
+	\begin{enumerate}
+		\item $\nabla_X f = X(f)$ for all $0$-tensor fields $f : M \to \bR$,
+		\item Given a vector field $Y$, $\nabla_X Y$ is the vector field already given by $\nabla$,
+		\item $\nabla_X$ is $\bR$-linear,
+		\item $\nabla_X(A \tensor B) = (\nabla_X A) \tensor B + A \tensor (\nabla_X B)$,
+		\item $\nabla_X$ commutes with contractions, i.e. $\nabla_X \circ C = C \circ \nabla_X$.
+		\item Each $\nabla_X \omega$ is $C^\infty(M)$-linear in the argument $X$.
+	\end{enumerate}
+\end{importanttheorem}
+\begin{corollary}
+	For any $(k,l)$-tensor field $\omega$, we obtain a $(k+1,l)$-tensor $\nabla \omega$ via
+	\begin{align*}
+		\nabla \omega(p)(v_1, \hdots, v_k, w) = \nabla_w A(v_1, \hdots, v_k)
+	\end{align*}
+\end{corollary}
+\subsection{Covariant Derivatives along Curves}
 \begin{definition}
 	Let $c : \ol I \to M$ be a curve on a $C^\infty$-manifold $M$. Let $X : \ol I \to TM$ be a map. Then:
 	\begin{enumerate}
@@ -64,9 +85,6 @@ Alternatively, instead of taking directional derivatives by the entire vector fi
 	\end{enumerate}
 \end{definition}
 
-\clearpage
-
-\section{Covariant Derivatives of Curves}
 \begin{importantdefinition}{Covariant Derivative along a Curve}{}
 	Let $c : \ol I \to M$ be a curve. Let $X$ be a smooth vector field on a neighbourhood of $c[\ol I]$. Then the map
 	\begin{align*}

@@ -1,4 +1,4 @@
-\part{Multivariable Calculus}
+\imagepart{images/stokes}{Multivariable Calculus}
 \chapter{Differentiation in $\bR^n$}
 \section{Differentials and Partial Derivatives}
 \begin{importantdefinition}{Fréchet Derivative}{}
@@ -716,4 +716,108 @@ By Lemma \ref{th:parameterintegral}, all involved functions are continuous, and 
 	\end{align*}
 \end{proof}
 \chapter{Integration of Differential Forms}
+\section{Tangent Space of $\bR^n$}
+\begin{importantdefinition}{}{}
+	The \tib{tangent space of $\bR^n$ at a point $p \in \bR^n$} is
+	\begin{align*}
+		\bR^n_p := \lr{v_p := (p,v) \mid v \in \bR^n}.
+	\end{align*}
+\end{importantdefinition}
+\section{Differential Forms}
+Recall the definitions of tensors and alternating forms given in the chapter on linear algebra.
+\begin{importantdefinition}{Differential Form}{}
+	A function $\omega : \bR^n_p \mapsto \Lambda^k(\bR^n_p)$ is called a \tib{differential $k$-form}.
+\end{importantdefinition}
+Unless stated otherwise, we will assume that any given differential form is smooth.
+Since a scalar $c \in \bR$ is in a sense a zero-argument function into $\bR$, functions $f : \bR^n_p \to \bR$ are sometimes interpreted as differential $0$-forms, which allows the notation $f \wedge \omega := f \cdot \omega$.
+\begin{definition}
+	Let $f : \bR^n \to \bR$ be smooth. Then $Df(p)$ is a column vector, so we have $Df(p) \in \bR^n* = \Lambda^1(\bR^n)$. We obtain a $1$-form $df$ via
+	\begin{align*}
+		df(p)(v_p) = Df(p)(v)
+	\end{align*}
+\end{definition}
+\begin{proposition}
+	The notation $dx^i$ for the dual basis vectors matches this new definition if we denote by $x^i$ the coordinate projection functions $\pi^i$.
+\end{proposition}
+\begin{importanttheorem}{}{}
+	If $dx^1(p), \hdots, dx^n(p)$ is the dual of the standard basis of $\bR^n_p$, then every differential $k$-form on $\bR^n_p$ can be written as
+	\begin{align*}
+		\omega(p) = \sum_{i_1 < \hdots i_k} w_{i_1, \hdots, i_k}(p) \cdot (dx^{i_1}(p) \wedge \hdots \wedge d^{i_k}(p))
+	\end{align*}
+	for some functions $w_{i_1, \hdots, i_k} : \bR^n_p \to \bR$, or
+	\begin{align*}
+		\omega = \sum_{i_1 < \hdots i_k} w_{i_1, \hdots, i_k} \cdot dx^{i_1} \wedge \hdots \wedge dx^{i_k}
+	\end{align*}
+	for short.
+\end{importanttheorem}
+\begin{theorem}
+	Let $f : \bR^n \to \bR$ be differentiable. Then
+	\begin{align*}
+		df = \sum_{i = 1}^n \del_i f dx^i.
+	\end{align*}
+\end{theorem}
+\begin{importantdefinition}{Tangent Map}{}
+	The \tib{tangent map} of a smooth function $f : \bR^n \to \bR^m$ is the linear transformation $f_* : \bR^n_p \to \bR^m_{f(p)}$ given by
+	\begin{align*}
+		f_*(v_p) = (Df(p)(v))_{f(p)}
+	\end{align*}
+\end{importantdefinition}
+We can now use our earlier definition of the pullback of a tensor by a linear map to get:
+\begin{importantdefinition}{Pullback of Differential Forms}{}
+	The \tib{pullback} of a $k$-form $\omega$ on $\bR^m$ by a function $f : \bR^n \to \bR^m$ is the $k$-form $f^*\omega$ on $\bR^n$ given by
+	\begin{align*}
+		(f^*\omega)(p) = f_*^*(\omega(f(p)))
+	\end{align*}
+\end{importantdefinition}
+Keep in mind that our actual tensor is $\omega(f(p))$, not $\omega$ itself. Applying arguments unrolls our definition into
+\begin{align*}
+	(f^*\omega)(p)(v_1, \hdots, v_k)
+	&=
+	f_*^*(\omega(f(p)))(v_1, \hdots, v_k)\\
+	&= \omega(f(p))(f_*(v_1), \hdots, f_*(v_k))\\
+	&= \omega(f(p))(Df(p)(v_1), \hdots, Df(p)(v_k))_{f(p)}
+\end{align*}
+\begin{importanttheorem}{Properties of the Pullback}{}
+	Let $f : \bR^n \to \bR^m$ be differentiable. Then:
+	\begin{enumerate}
+		\item $f^*(dx^i) = \sum_{j = 1}^n (\del_j f^i) \cdot dx^j$
+		\item $f^*(\omega_1 + \omega_2) = f^*\omega_1 + f^*\omega_2$
+		\item $f^*(g \cdot \omega) = (g \circ f) \cdot f^*\omega$,
+		\item $f^*(\omega \wedge \eta) = f^*\omega \wedge f^*\eta$.
+	\end{enumerate}
+\end{importanttheorem}
+\begin{corollary}
+	Let $f : \bR^n \to \bR^n$ be differentiable. Then we have
+	\begin{align*}
+		f^*(h \cdot dx^1 \wedge \hdots \wedge dx^n)
+		= (h \circ f) \cdot \det Df \cdot dx^1 \wedge \hdots \wedge dx^n,
+	\end{align*}
+	or, written after going one level of function application deeper,
+	\begin{align*}
+		f^*(h \cdot dx^1 \wedge \hdots \wedge dx^n)(p)
+		= (h \circ f)(p) \cdot \det Df(p) \cdot (dx^1 \wedge \hdots \wedge dx^n)(p),
+	\end{align*}
+\end{corollary}
+The operator $d$ changes $0$-forms $f : \bR^n \to \bR$ into $1$-forms $df : \bR^n \to \Lambda^1(\bR^n)$. We want to generalize this into an operator which turns $k$-forms into $(k+1)$-forms:
+\begin{importantdefinition}{Exterior Derivative}{}
+	Let $\omega$ be a $k$-form given by
+	\begin{align*}
+		\omega = \sum_{i_1 < \hdots < i_k} w_{i_1, \hdots, i_k} \cdot dx^{i_1} \wedge \hdots \wedge dx^{i_k}.
+	\end{align*}
+	Then the \tib{exterior derivative} $d\omega$ of $\omega$ is the $(k+1)$-form
+	\begin{align*}
+		d\omega 
+		&= \sum_{i_1 < \hdots < i_k} dw_{i_1, \hdots, i_k} \wedge dx^{i_1} \wedge \hdots \wedge dx^{i_k}\\
+		&= \sum_{i_1 < \hdots < i_k} \sum_{m = 1}^n \del_m w_{i_1, \hdots, i_k} \cdot dx^\alpha \wedge dx^{i_1} \wedge \hdots \wedge dx^{i_k}\\
+	\end{align*}
+\end{importantdefinition}
+\begin{lemma}
+	$d(\omega + \eta) = d\omega + d\eta$
+\end{lemma}
+\begin{lemma}
+	If $\omega$ is a $k$-form and $\eta$ is an $l$-form, we have
+	\begin{align*}
+		d(\omega \wedge \eta) = d\omega \wedge \eta + (-1)^k\omega \wedge d\eta
+	\end{align*}
+\end{lemma}
 \chapter{Integration on Embedded Manifolds}
