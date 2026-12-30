@@ -109,7 +109,7 @@ Note that an equivalence of fibres is just a bijective bundle map.
 		where $D_*f(v,p) = (f(p), Df(p)(v))$ - thus, the tangent bundle of $\bR^n$ should be trivial, and $f_*$ should correspond to the differential of $f$.
 		\item If $U \subseteq M$ is an open submanifold, we have $TU \cong (TM)|_U$, and for each $f : M \to N$, we have $(f|_U)_* = f_*|_{TU}$
 	\end{enumerate}
-	We call $TM$ the \tib{tangent bundle of $M$}.
+	We call $TM$ the \tib{tangent bundle of $M$}, and call a map $f_*$ the \tib{pushforward of $f$}.
 \end{importanttheorem}
 \begin{proof}
 	To make our construction easier to understand, we first investigate some properties of $TM$. If $(x, U \subseteqop M)$ is a chart, our construction provides an equivalence $x_* : TU \to T(x(U))$, with inverse $(x_*)^{-1} = (x^{-1})_* =: x_*^{-1}$. Since $TU$ should be equivalent to $(TM)|_U$, and $T(x(U))$ should be equivalent to $x(U) \times \bR^n$, $x_*$ should take each point $q \in \pi^{-1}(p)$ to some $(x(p),v)$, where $v \in \bR^n$. Since each $x_*$ should provide an isomorphism $\pi^{-1}(p) \cong \lr{p} \times \bR^n$, every vector $v$ should occur. If $(y,V)$ is another chart, we would similarly have $y_*(q) = (y(p),w)$ for some $w \in \bR^n$.
@@ -144,9 +144,9 @@ Note that an equivalence of fibres is just a bijective bundle map.
 	which we want to be our homomorphisms.
 	We will skip the details, but roughly speaking, this can be arranged by taking the initial topology provided by these bijections on each $\pi^{-1}(U)$, and then gluing these together into a topology on $TM$.
 	\newpar
-	We now have a vector bundle $\pi : TM \to M$. All that's left to do is to turn it into a proper tangent bundle. Given a map $f : M \to N$ and charts $(x, U \subseteqop M)$, $(y, V \subseteqop N)$, we define
+	We now have a vector bundle $\pi : TM \to M$. All that's left to do is to turn it into a proper tangent bundle. Given a map $f : M \to N$ and charts $(x, U \subseteqop M)$, $(y, V \subseteqop N)$, we define our pushforwards by the rule
 	\begin{align*}
-		f_*([x,v]_p) = [y, D(y \circ f \circ x^{-1})(x(p))(v)]_{f(p)}
+		f_*([x,v]_p) = [y, D(y \circ f \circ x^{-1})(x(p))(v)]_{f(p)}.
 	\end{align*}
 \end{proof}
 
@@ -186,13 +186,13 @@ Note that an equivalence of fibres is just a bijective bundle map.
 \begin{importanttheorem}{Tangent vectors are derivations}{}
 	Define a bundle $T^\del M$ on $M$ as follows:
 	\begin{enumerate}
-		\item $T^\del M$ is the set of \tib{derivations on $M$ at $p$}, i.e. the set of all $\bR$-linear maps $\del : C^\infty(M) \to \bR$ fulfilling the Leibniz product rule
+		\item $T^\del M$ is the set of \tib{derivations on $M$ at $p$}, i.e. the set of all $\bR$-linear maps $\del : C^\infty(M) \to C^\infty(M)$ fulfilling the Leibniz product rule
 		\begin{align*}
-			\del(f \cdot g) = f(p) \cdot \del g + g(p) \cdot \del f
+			\del(f \cdot g) = f \cdot \del g + g \cdot \del f
 		\end{align*}
 		\item For each $f : M \to N$, we define $f_* : T^\del M \to T^\del N$ via:
 		\begin{align*}
-			f_*(\del)(g) = \del(g \circ f)
+			(f_*\del)(g) = \del(g \circ f)
 		\end{align*}
 	\end{enumerate}
 \end{importanttheorem}
@@ -213,7 +213,172 @@ Note that an equivalence of fibres is just a bijective bundle map.
 		[x,v]_p &\cong [x^{-1}(x(p) + tv)]^c_p \cong \sum_{i = 1}^n v^i \pd{}{x^i}\bigmid_p 
 	\end{align*}
 \end{summary}
+\begin{proposition}
+	All possible tangent bundle on a given manifold are equivalent to each other.
+\end{proposition}
+\clearpage
+
+\section{Vector Fields}
+\begin{definition}
+	A \tib{section} of a vector bundle $\pi : E \to B$ is a continuous function $s : B \to E$ such that $\pi \circ s = \id_B$.
+\end{definition}
+What does a smooth section of $TM$ look like? It would be a function $s : M \to TM$ such that $\pi \circ s = \id_{M}$, i.e. $\pi(s(p)) = p$, i.e. each $s(p)$ is a tangent vector with base point $p$.
+\begin{definition}
+	A smooth section of a tangent bundle $TM$ is called a \tib{vector field on $M$}. The set of all vector fields on $M$ is denoted $\fX(M)$.
+\end{definition}
+Within any chart $(x, U)$, the tangent space $T_pM$ has the partial derivative operators
+\begin{align*}
+	\pd{}{x^i}\bigmid_p : f \mapsto \pd{f}{x^i}\bigmid_p
+\end{align*}
+as a basis. Thus, for any $p \in U$, we can write.
+\begin{align*}
+	X(p) = \sum_{i = 1}^n X^i(p) \pd{}{x_i}\bigmid_p
+\end{align*}
+for some collection of smooth functions $X^i : M \to \bR$.
+\newpar
+Given any two vector fields $X,Y$, the function $X + Y$ is still a vector field. Similarly, given any $f : M \to \bR$, we can define a new vector field $fX := f \cdot X$ by pointwise multiplication:
+\begin{align*}
+	(fX)(p) := f(p)X(p)
+\end{align*}
+Now, notice that the functions
+\begin{align*}
+	\pd{}{x^i} : p \mapsto \pd{}{x^i}\bigmid_p
+\end{align*}
+are themselves vector fields! We can use this to write out a vector field without its argument applied:
+\begin{align*}
+	X = \sum_{i = 1}^n X^i \pd{}{x_i}
+\end{align*}
+Since each $X(p) \in TM$ is a derivation, we can define an action of vector fields on smooth functions by via the preexisting action of those derivations.
+\begin{importantdefinition}{Action of $\fX(M)$ on $C^\infty(M, \bR)$}{}
+	Given a smooth function $f : M \to \bR$ and a vector field $X : M \to TM$, we define a new function $\ol X(f) : M \to \bR$ via
+	\begin{align*}
+		\ol X(f)(p) := X(p)(f),
+	\end{align*}
+	i.e.
+	\begin{align*}
+		\ol X(f) = \sum_{i = 1}^n X^i \pd{f}{x_i}
+	\end{align*}
+\end{importantdefinition}
+\begin{theorem}
+	For each vector field $X \in \fX(M)$, $\ol X$ is a derivation on the ring $C^\infty(M, \bR)$ of smooth function on $M$.
+\end{theorem}
+\begin{theorem}
+	For each derivation $D$ on the ring of smooth functions on $M$, there exists a unique vector field $X \in \fX(M)$ such that $D = \ol X$.
+\end{theorem}
+\begin{proofsketch}
+	Within any chart $(x, U)$, the condition
+	\begin{align*}
+		D(f)(p) = \ol X(f)(p) = X(p)(f)
+	\end{align*}
+	holds for any point $p \in U$, uniquely determining each component $X^i$, and thus the whole vector field $X$.
+	We can then derive global uniqueness from local uniqueness using a partition of unity.
+\end{proofsketch}
 
 \clearpage
 
-\section{All Tangent Bundles are Equivalent}
+\section{Dual Bundles and Differentials}
+\begin{importantdefinition}{Dual Bundle}{}
+	Let $\xi = \pi : E \to B$ be a vector bundle. Then the \tib{dual bundle of $\xi$} is the vector bundle $\xi^* = \pi' : E' \to B$ whose total space consists of the duals of each fibre of $\xi$, i.e.
+	\begin{align*}
+		E^* = \bigcup_{p \in B} (\pi^{-1}(p))^*,
+	\end{align*}
+	whose projection $\pi' : E^* \to B$ is given by the trivial projection
+	\begin{align*}
+		(\pi^{-1}(p))^* &\mapsto p,
+	\end{align*}
+	and whose local trivializations $\iota'$ are given by taking local trivializations $\iota$ of $\xi$ and inverting their duals on each bundle:
+	\begin{align*}
+		\iota'_p = (\iota_p^*)^{-1} : (\pi^{-1}(p))^* \to \lr{p} \times (\bR^n)^*
+	\end{align*}
+\end{importantdefinition}
+\begin{proposition}
+	$\xi^*$ isnt't always equivalent to $\xi$, but $\xi^{**}$ is.
+\end{proposition}
+Even in cases where $\xi$ can be pictured geometrically, $\xi^*$ usually has no such intuition. Instead, we let $\xi^*$ operate on $\xi$: given a section $s$ of $\xi$ and a section $\sigma$ of $\xi^*$, we have $s(p) \in \pi^{-1}(p)$ and $\sigma(p) \in \pi^{-1}(p)^*$, so we can define a function $B \to \bR$ via
+\begin{align*}
+	p \mapsto \sigma(p)(s(p)).
+\end{align*}
+\begin{definition}
+	The dual bundle of a the tangent bundle $TM$ of a smooth manifold $M$ is known as its \tib{cotangent bundle $T^*M$}. Sections of $T^*M$ are known as \tib{covector fields}.
+\end{definition}
+\begin{definition}
+	Using our previous action, we can define for each covector field $\omega$ and vector field $X$ the smooth function $\omega(X) : M \to \bR$, given by
+	\begin{align*}
+		\omega(X)(p) := \omega(p)(X(p))
+	\end{align*}
+\end{definition}
+\begin{importantdefinition}{Differentials of smooth functions}{}
+	Let $f : M \to \bR$ be smooth. Then the smooth section $df$ of $T^*M$ defined by
+	\begin{align*}
+		df : M &\to T^*M\\
+		df(p)(v_p) &= v_p(f)
+	\end{align*}
+	is known as the \tib{differential of $f$.}
+\end{importantdefinition}
+As usual, this definition looks strange at first, but isn't actually any different from what we are used to in $\bR^n$ - the usual differential $df$ of a function $\bR^n$ assigns to each point $p \in \bR^n$ a linear function $\bR^n \to \bR$, i.e. an element of $(\bR^n)^* \cong (\bR^n_p)^*$. Since a vector $v_p \in T_pM$ can be interpreted as the directional derivative operator 
+\begin{align*}
+	v_p = \sum_{i = 1}^n v^i \del_{x^i},
+\end{align*}
+the equation $df(p)(v_p) = v_p(f)$ is just another way of writing the familiar formula
+\begin{align*}
+	df(p)(v) = \sum_{i = 1}^n v^i \del_i f
+\end{align*}
+\begin{importanttheorem}{}{}
+	Let $(x, U)$ be a chart of $M$ around a point $p$. Then the differentials $dx^i(p)$ of the components of $x$ evaluated at $p$ form a basis of $T_pM^*$.
+\end{importanttheorem}
+\begin{proof}
+	We have
+	\begin{align*}
+		dx^i(p) \lr(\pd{}{x^j}\bigmid_p) = x^i\lr(\pd{}{x^j}\bigmid_p) = \delta_j^i,
+	\end{align*}
+	so $dx^i(p)$ forms the dual basis to $\pd{}{x^j}\bigmid_p$.
+\end{proof}
+\begin{corollary}
+	Within a chart $(x, U)$, any covector field $\omega : M \to T^*M$ can be uniquely expressed as
+	\begin{align*}
+		\omega(p)(v_p) = \sum_{i = 1}^n \omega_i(p) \cdot dx^i(p)(v_p),
+	\end{align*}
+	for some functions $w_i : M \to \bR$. We will frequently abbreviate this to
+	\begin{align*}
+		\omega = \sum_{i = 1}^n \omega_i \cdot dx^i.
+	\end{align*}
+\end{corollary}
+Our notation now gives actual meaning to a previously nonsensical expression occasionally presented in calculus:
+\begin{theorem}
+	If $(x, U)$ is a coordinate system and $f : U \to \bR$ is smooth, then we have
+	\begin{align*}
+		df = \sum_{i = 1}^n \pd{f}{x^i} ~dx^i
+	\end{align*}
+\end{theorem} 
+\begin{proof}
+	Let a tangent vector $v_p \in T_pM$ be given by
+	\begin{align*}
+		v_p = \sum_{i = 1}^n v_p^i \pd{}{x^i}\bigmid_p.
+	\end{align*}
+	Then we have
+	\begin{align*}
+		v_p^i = v_p(x^i) = dx^i(p)(v_p),
+	\end{align*}
+	giving us
+	\begin{align*}
+		df(p)(v_p)
+		&=
+		v_p(f)\\
+		&=
+		\sum_{i = 1}^n v_p^i \pd{f}{x^i}(p)\\
+		&=
+		\sum_{i = 1}^n \pd{f}{x^i}(p) \cdot dx^i(p)(v_p),
+	\end{align*}
+	giving us the desired expression.
+\end{proof}
+Recall that, by our definition of tangent bundles, given any smooth function $f : M \to N$ between manifolds, we have a pushforward $f_* : TM \to TN$. In our preferred interpretation of tangent vectors as derivations, this was the map assigning to a derivation $\del : C^\infty(M) \to C^\infty(M)$ the derivation $(f_*\del) : C^\infty(N) \to C^\infty(N)$ given by precomposition with $f$.
+\begin{align*}
+	(f_*\del)(g) = \del(g \circ f)
+\end{align*}
+
+
+For each $p \in M$, this gives rise to a map $f_p : T_pM \to T_{f(p)}N$. Since these maps are linear, we can look at their duals
+\begin{align*}
+	f_p^* : N_{f(p)}^* \to M_p^*.
+\end{align*}
+Notice that we cannot glue these dual maps together into a bundle map $T^*N \to T^*M$, since $f$ might not be a bijection, so our fibres $N_{f(p)}^*$ might not give the entire bundle, and we might obtain contradictory information for $f(p_1) = f(p_2)$

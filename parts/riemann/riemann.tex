@@ -1,5 +1,6 @@
 \part{Riemannian Geometry}
-
+\chapter{Smooth Curves}
+\chapter{Smooth Surfaces}
 \chapter{Riemannian Metrics}
 \chapter{Connections and Covariant Derivatives}
 \section{$\nabla$}
@@ -60,14 +61,21 @@ Alternatively, instead of taking directional derivatives by the entire vector fi
 	\begin{align*}
 		\nabla_X : \omega \mapsto \nabla_X \omega,
 	\end{align*}
-	taking smooth tensor fields of arbitrary type to the smooth tensor fields of the same type, such that:
+	taking each smooth tensor fields $A$ of arbitrary type to a smooth tensor field $\nabla_XA$ of the same type, such that:
 	\begin{enumerate}
 		\item $\nabla_X f = X(f)$ for all $0$-tensor fields $f : M \to \bR$,
 		\item Given a vector field $Y$, $\nabla_X Y$ is the vector field already given by $\nabla$,
 		\item $\nabla_X$ is $\bR$-linear,
 		\item $\nabla_X(A \tensor B) = (\nabla_X A) \tensor B + A \tensor (\nabla_X B)$,
 		\item $\nabla_X$ commutes with contractions, i.e. $\nabla_X \circ C = C \circ \nabla_X$.
-		\item Each $\nabla_X \omega$ is $C^\infty(M)$-linear in the argument $X$.
+	\end{enumerate}
+	This operator then has the following additional properties:
+	\begin{enumerate}
+		\item Each $\nabla_X A$ is $C^\infty(M)$-linear in the argument $X$.
+		\item For any $1$-form $\omega$, and vector field $Y$, we have
+		\begin{align*}
+			(\nabla_X \omega)(Y) = X(\omega(Y)) - \omega(\nabla_X Y)
+		\end{align*}
 	\end{enumerate}
 \end{importanttheorem}
 \begin{corollary}
@@ -76,6 +84,9 @@ Alternatively, instead of taking directional derivatives by the entire vector fi
 		\nabla \omega(p)(v_1, \hdots, v_k, w) = \nabla_w A(v_1, \hdots, v_k)
 	\end{align*}
 \end{corollary}
+In order to assign geometric meaning to $\nabla A$, we will now introduce the concept of \tib{vector fields along curves.}
+\clearpage
+
 \subsection{Covariant Derivatives along Curves}
 \begin{definition}
 	Let $c : \ol I \to M$ be a curve on a $C^\infty$-manifold $M$. Let $X : \ol I \to TM$ be a map. Then:
@@ -93,14 +104,14 @@ Alternatively, instead of taking directional derivatives by the entire vector fi
 	\end{align*}
 	is a $C^\infty$ vector field along $c$, known as the \tib{covariant derivative of $X$ along $c$.}
 \end{importantdefinition}
-We would like to generalize to arbitrary vector fields along $c$.
+We would like to vector fields along curves that might be defined exclusively on the curves themselves:
 \begin{importanttheorem}{}{}
 	There exists precisely one map
 	\begin{align*}
 		\nabla_c : \fX(\ol I) &\to \fX(\ol I)\\
-			X &\mapsto \nabla_c X
+			X &\mapsto \nabla_c X,
 	\end{align*}
-	defined on all $C^\infty$ vector fields along $c$, such that:
+	taking $C^\infty$ vector fields along $c$ to $C^\infty$ vector fields along $c$, such that:
 	\begin{enumerate}
 		\item If $X(t) = Y(c(t))$ holds for some $C^\infty$ vector field $Y$ defined in a neighbourhood of $c(t)$, we have
 		\begin{align*}
@@ -116,3 +127,6 @@ We would like to generalize to arbitrary vector fields along $c$.
 	If $\ol c(t) = 0$, we define $\nabla_c X(t) = 0$ and check that the first condition still holds.
 	If $\ol c(t) \neq 0$, $c$ is an embedding, which lets us define the desired smooth extension $Y(c(t)) = X(t)$ of $X$.
 \end{proofsketch}
+\begin{proposition}
+	If $c$ is a constant curve $c(t) = p$, then a vector field $X$ along $c$ is just an arbitrary curve in $T_pM$, and $\nabla_c X$ is its differential.
+\end{proposition}

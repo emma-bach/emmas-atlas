@@ -192,7 +192,9 @@
 
 \newcommand{\opensub}[2]{\underset{\subseteqop #2}{#1}}
 \newcommand{\opensubil}[2]{{#1}_{\subseteqop #2}}
-\newcommand{\pd}{\partialderivative}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+
+\newcommand{\quand}{\quad\tn{and}\quad}
 
 %--- STUFF IN FANCY BRACKETS ---
 \newcommand{\stack}[2]{\begin{array}{c} #1\\#2\end{array}}
@@ -359,7 +361,8 @@
 \newcommand{\SL}{\tn{SL}}
 \newcommand{\PSL}{\tn{PSL}}
 \newcommand{\Hess}[1]{\tn{Hess}(#1)}
-\renewcommand{\div}{\tn{div}}
+\renewcommand{\curl}{\on{curl}}
+\renewcommand{\div}{\on{div}}
 
 \newcommand{\rel}{\operatorname{rel}}
 

@@ -1586,8 +1586,9 @@ We can define dual maps over tensor products as pullbacks, just like we did for 
 	Any linear map $f : V \to W$ induces a linear map
 	\begin{align*}
 		f^* : \cT^K(W) &\to \cT^k(V)\\
-		f^*T(v_1, \hdots, v_k) &= T(f(v_1), \hdots, f(v_k))
+		f^*T(v_1, \hdots, v_k) &= T(f(v_1), \hdots, f(v_k)),
 	\end{align*}
+	called the \tib{pullback by $f$}.
 \end{definition}
 \begin{lemma}
 	We have
@@ -1595,6 +1596,60 @@ We can define dual maps over tensor products as pullbacks, just like we did for 
 		f^*(S \tensor T) = f^*S \tensor f^*T
 	\end{align*}
 \end{lemma}
+
+\clearpage
+
+\section{Mixed Tensors and Contraction}
+
+\begin{definition}
+	Given a vector space $V$, we denote by $\cT_1^1(V)$ the space of all bilinear functions
+	\begin{align*}
+		V \times V^* \to \bR.
+	\end{align*}
+	We call this the space of \tib{tensors of order $(1,1)$}.
+\end{definition}
+
+\begin{theorem}
+	There is an isomorphism of vector spaces $\cT_1^1(V) \cong \End(V)$. The isomorphism assigns to each endomorphism $S : V \to V$ the $(1-1)$-tensor $\ol S : V \times V^* \to \bR$ given by
+	\begin{align*}
+		\ol S(v, \beta) = \beta(S(v)),
+	\end{align*}
+	and vice versa.
+\end{theorem}
+This is effectively just the usual way of assigning a matrix to a bilinear form $V \times V \to \bR$ via
+\begin{align*}
+	\scalar{v}{w} = v^\top A w,
+\end{align*}
+only that one component is already a covector, so no transposition is needed and we can just write
+\begin{align*}
+	\scalar{v}{\beta} := \beta A v
+\end{align*}
+We can use this isomorphism to transfer operations from $\End(V)$ to $\cT_1^1$. In particular, we can transfer the trace operation. We refer to the process of taking the trace of a $(1,1)$-tensor as \tib{contraction}:
+\begin{align*}
+	C(T) := \sum_{i = 1}^n T_i^i \in \bR
+\end{align*}
+We can now straightforwardly generalize from $(1,1)$-tensors to arbitrary $(k,l)$-tensors:
+\begin{importantdefinition}{Mixed Tensors}{}
+	Given a vector space $V$, we denote by $\cT_l^k(V)$ the space of all $(k+l)$-linear functions
+	\begin{align*}
+		\underbrace{V \times \hdots \times V}_{k \tn{ times}} \times \underbrace{V^* \times \hdots \times V^*}_{l \tn{ times}} \to \bR.
+	\end{align*}
+	We call this the space of \tib{tensors of order $(k,l)$}.
+\end{importantdefinition}
+A contraction of a mixed tensor is now any map summing over a paired upper and lower index of a mixed tensor, producing a $(k-1, l-1)$-tensor from a $(k, l)$-tensor:
+\begin{align*}
+	B_{\lambda\nu}^{jk} := C\lr(A_{\lambda\mu\nu}^{ijk}) = \sum_{m = 1}^n A_{\lambda m \nu}^{mjk}
+\end{align*}
+We can write this more generally as:
+\begin{importantdefinition}{Tensor Contraction}{}
+	A contraction operator is a map $C_m^n : \cT_l^k \to \cT_{l-1}^{k-1}$ induced by the action
+	\begin{align*}
+		v_1 \tensor \hdots \tensor v_k \tensor \beta_1 \tensor \hdots \tensor \beta_l \mapsto\\
+		\beta_m(v_n) \cdot (v_1 \tensor \hdots \tensor v_{n-1} \tensor v_{n+1} \tensor \hdots \tensor v_k \tensor\\ \beta_1 \tensor \hdots \tensor \beta_{m-1} \tensor \beta_{m+1} \tensor \hdots \tensor \beta_l)
+	\end{align*}
+\end{importantdefinition}
+Intuitively, we pick out a vector and a covector from a tensor product, apply the latter to the former, and mutiply the remaining tensor product by the result.
+
 \clearpage
 
 \section{Alternating Tensors}
@@ -1689,14 +1744,14 @@ Most importantly, $\Lambda^n(V)$ has dimension $1$. Since $\det \in \Lambda^n(V)
 		\omega(w_1, \hdots, w_n) = \det A \cdot \omega(v_1, \hdots, v_n)
 	\end{align*}
 \end{theorem}
-\begin{importanttheorem}{Volume Elements}{}
+\begin{importanttheorem}{Volume Element of a Vector Space}{}
 	Each choice of inner product $g$ and orientation $\mu$ on a vector space $V$ gives a unique alternating tensor taking each orthonormal basis to its orientation, called the \tib{volume element of $(V, g, \mu)$}. The volume element of $\bR^n$ equipped with the standard product and orientation is $\det$.
 \end{importanttheorem}
 \begin{theorem}
-	Let $f : V \to V$ be linear. Then $f^* : \Lambda^n(V) \to \Lambda^n(V)$ is given by multiplication with $\det f$.
+	Let $f : V \to V$ be linear. Then the pullback operator ´$f^* : \Lambda^n(V) \to \Lambda^n(V)$ simply multiplies the given tensor by $\det f$.
 \end{theorem}
 
-\section{Generalized Cross Product}
+\section{Cross Products and their Generalizations}
 
 \begin{importanttheorem}{Generalized Cross Product}{}
 	Let $v_1, \hdots, v_{n-1} \in \bR^n$. Then there exists a unique $z \in \bR^n$ such that

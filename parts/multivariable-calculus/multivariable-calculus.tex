@@ -635,86 +635,112 @@ In short: if a continuously differentiable function has an invertible differenti
 	\end{align*}
 \end{importanttheorem}
 In short: under mild assumptions, the level sets of a continuously differentiable function are graphs of continuously differentiable functions.
-\chapter{Integration over Cubes}
-\begin{lemma}
-	\label{th:parameterintegral}
-	Let $K \subseteq \bR^n$ be compact. Let $f : K \times [a,b] \to \bR$ be continuous. Then the function
+\chapter{Multivariable Integration}
+\section{Multidimensional Riemann Sums}
+Recall that a partition $P$ of a closed interval $[a,b]$ is a set of monotonically increasing values 
+\begin{align*}
+	a = t_0 \leq t_1 \leq \hdots \leq t_k = b,
+\end{align*}
+which divide $[a,b]$ into $k$ subintervals $[t_{i}, t_{i+1}]$.
+\begin{definition}
+	A partition of a closed cuboid $[a_1, b_1] \times \hdots \times [a_n, b_n]$ is a collection $P = (P_1, \hdots, P_n)$, where each $P_i$ is a partition of $[a_i, b_i]$.
+\end{definition}
+\begin{definition}
+	Let $C$ be a cuboid, let $f : C \to \bR$ be bounded, and let $P$ be a partition of $C$. For each subcuboid $S$ of the partition, we define
 	\begin{align*}
-		x \mapsto \int_a^b f(x,t) ~dt
+		m_S(f) &= \inf \lr{f(x) \mid x \in S}\\
+		M_S(f) &= \sup \lr{f(x) \mid x \in S}.
 	\end{align*}
-	is uniformly continuous.
+	We further denote by $v(S)$ the volume of $S$, i.e. the product of the lengths of its edges.
+\end{definition}
+\begin{importantdefinition}{Riemann Sums over Cuboids}{}
+	Let $C$ be a cuboid, let $f : C \to \bR$ be bounded, and let $P$ be a partition of $C$. Then we define the \tib{lower and upper sums of $f$ for $P$} to be
+	\begin{align*}
+		L(f,P) &= \sum_S m_S(f) \cdot v(S)\\
+		U(f,P) &= \sum_S M_S(f) \cdot v(S)
+	\end{align*}
+\end{importantdefinition}
+By definition of the infimum and supremum of a set, we always have $L(f,P) \leq U(f,P)$.
+\begin{definition}
+	We say a partition $P'$ \tib{refines} a partition $P$ if every subcuboid of $P'$ is contained in a subcuboid of $P$.
+\end{definition}
+\begin{lemma}
+	Assume $P'$ refines $P$. Then we have
+	\begin{align*}
+		L(f,P') \geq L(f, P)
+		\quand
+		U(f,P') \leq U(f, P)
+	\end{align*}
 \end{lemma}
 \begin{proof}
-	$K \times [a,b]$ is a finite product of compact sets, i.e. compact by Theorem \ref{th:metrictychonoff}. Thus, $f$ is uniformly continuous by Theorem \ref{th:compactuniformcontinuity}, which means that for every $\epsilon > 0$, there exists a $\delta > 0$ such that for any $x,y \in \bR, t \in \bR^n$
+	Let $S$ be a subcuboid of $P$.  $P'$ divides $S$ further into subcuboids $S_1, \hdots, S_\alpha$. In particular, we have
 	\begin{align*}
-		d((x,t), (y,t)) < \delta \implies d(f(x,t), f(y,t)) < \epsilon.
+		v(S) = \sum_{i = 1}^\alpha S_i.
 	\end{align*}
-	This tells us that for any $x,y \in \bR$,
+	For each $S_i$, we additionally have
 	\begin{align*}
-		d(x,y) < \delta \implies &d((x,t), (y,t)) < \epsilon\\
-		\implies &\abs{f(x,t) - f(y,t)} = d(f(x,t), f(y,t)) < \epsilon\\
-		\implies &d\lr(\int_a^b f(x,t) ~dt, \int_a^b f(y,t) ~dt)\\
-		&= \abs{\int_a^b f(x,t) ~dt - \int_a^b f(y,t) ~dt}\\
-		&\leq \int_a^b \abs{f(x,t)  -  f(y,t)} ~dt\\
-		&\leq (b-a)\epsilon,
+		m_S(f) \leq m_{S_i}(f),
 	\end{align*}
-	since $\epsilon$ was arbitrary, our function is uniformly continuous as desired.
+	since $S_i \subseteq S$, so an infimum over $S$ automatically ranges over all elements of $S_i$. Thus, we have
+	\begin{align*}
+		L(f,P)
+		&=
+		\sum_S m_S(f) \cdot v(S)\\
+		&=
+		\sum_S \sum_{i = 1}^\alpha m_S(f) \cdot v(S_i)\\
+		&\leq 
+		\sum_S \sum_{i = 1}^\alpha m_{S_i}(f) \cdot v(S_i)\\
+		&=
+		L(f,P')
+	\end{align*}
+	By the same logic, we have $M_S(f) \geq M_{S_i}(f)$, and thus $U(f,P) \geq U(f, P')$.
 \end{proof}
-\begin{definition}
-	Given a compact cuboid $Q = \prod_{i = 1}^n [a_i, b_i] \subseteq \bR^n$ and a continuous function $f : Q \to \bR$, we declare the \tib{integral of $f$ over $Q$} to be the nested integral
-	\begin{align*}
-		\int_Q f(x) ~d^nx := \int_{a_n}^{b_n} \hdots \int_{a_1}^{b_1} f(x_1, \hdots, x_n) dx_1 \hdots dx_n
-	\end{align*}
-\end{definition}
-By Lemma \ref{th:parameterintegral}, all involved functions are continuous, and thus their integrals are indeed well-defined. This definition will become a fully justified theorem once we begin our study of the Lebesgue integral later on.
-\begin{exercise}
-	Verify that linearity and monotonicity carry over from the single-variable case, i.e show that for any $f,g : Q \to \bR$ and $\lambda \in \bR$, we have:
-	\begin{enumerate}
-		\item $\int_Q f(x) + g(x) ~d^nx = \int_Q f(x) ~d^nx + \int_Q g(x) ~d^nx$
-		\item $\int_Q \lambda f(x) ~d^nx = \lambda \int_Q f(x) ~d^nx$
-		\item $f \leq g \implies \int_Q f(x) ~d^nx \leq \int_Q g(x) ~d^nx$
-		\item $\abs{\int_Q f(x) ~d^nx} \leq \int_Q \abs{f(x)} ~d^nx$
-	\end{enumerate}
-\end{exercise}
-\begin{definition}
-	We define
-	\begin{align*}
-		\vol~ Q = \int_Q 1 = \prod_{i = 1}^n \abs{b_i - a_i}
-	\end{align*}
-\end{definition}
-\begin{definition}
-	By partitioning the intervals $[a, b] \times [c, d] := Q \subseteq \bR^2$ into $r$ equidistant chunks with boundaries
-	\begin{align*}
-		a = a_{1} \leq a_{2} \leq \hdots \leq a_{r} = b\\
-		c = c_{1} \leq c_{2} \leq \hdots \leq c_{r} = d,
-	\end{align*}
-	we partition $Q$ into $r^2$ equally sized smaller rectangles
-	\begin{align*}
-		Q_{ij} := [a_i, c_{i+1}] \times [a_j, c_{j+1}]
-	\end{align*}
-	which must each have area $\vol~ Q /r^2$. We can thus define \tib{two-dimensional Riemann sums} analogously to how we did it in one dimension:
-	\begin{align*}
-		S_r^2(f) := \sum_{i = 0}^{r-1} \sum_{j = 0}^{r-1} f(a_i, c_j) \frac{\vol~ Q}{r^2}
-	\end{align*}
-\end{definition}
-\begin{importantlemma}{Multivariable Integration via Riemann Sums}{multiriemannsums}
-	Given a compact cuboid $Q \subseteq \bR^2$ and a continuous function $f : Q \to \bR$, we have
-	\begin{align*}
-		\int_Q f(x) ~d^2x = \lim_{r \to \infty} S_r^2(f)
-	\end{align*}
-\end{importantlemma}
+\begin{corollary}
+	Let $P^1$ and $P^2$ be any two partitions. Then $L(f,P^1) \leq U(f, P^2)$.
+\end{corollary}
 \begin{proof}
-	Applying the single-variable version of this theorem twice, we get:
+	We can obtain a partition $P'$ that refines both $P^1$ and $P^2$ by taking the unions $P^1_i \cup P^2_i$ over each component of our two partitions. Then the previous lemma tells us
 	\begin{align*}
-		\int_Q f(x) ~d^2x
-		&=
-		\int_c^d \int_a^b f(x_1, x_2) ~dx_1 ~dx_2\\
-		&=
-		\lim_{r \to \infty} S_r\lr(\int_a^b f(x_1, x_2) ~dx_1)\\
-		&=
-		\lim_{r \to \infty} S_r^2\lr(f(x_1, x_2))
+		L(f, P^1) \leq L(f, P') \leq U(f, P') \leq U(f, P^2)
 	\end{align*}
 \end{proof}
+In particular, we get
+\begin{align*}
+	\sup_P L(f,P) \leq \inf_P U(f,P)
+\end{align*}
+\begin{importantdefinition}{Integrability}{}
+	Let $C$ be a cuboid. Let $f : C \to \bR$ be bounded. Then we call $f$ \tib{integrable} if
+	\begin{align*}
+		\sup_P L(f,P) = \inf_P U(f,P),
+	\end{align*}
+	in which case we write
+	\begin{align*}
+		\int_C f = \sup_P L(f,P) = \inf_P U(f,P),
+	\end{align*}
+\end{importantdefinition}
+\begin{exercise}
+	A bounded function $f : C \to \bR$ defined on a cuboid $C$ is integrable if and only if for every $\eps \in \bR_{> 0}$, there exists a partition $P$ of $C$ such that
+	\begin{align*}
+		U(f,P) - L(f,P) \leq \eps
+	\end{align*}
+\end{exercise}
+
+\clearpage
+
+\section{Fubini's Theorem}
+
+\clearpage
+
+\section{Characterization of Integrable Functions}
+
+\clearpage
+
+\section{Partitions of Unity}
+
+\clearpage
+
+\section{Change of Variable}
+
 \chapter{Integration of Differential Forms}
 \section{Tangent Space of $\bR^n$}
 \begin{importantdefinition}{}{}
@@ -723,15 +749,19 @@ By Lemma \ref{th:parameterintegral}, all involved functions are continuous, and 
 		\bR^n_p := \lr{v_p := (p,v) \mid v \in \bR^n}.
 	\end{align*}
 \end{importantdefinition}
+
+\clearpage
+
 \section{Differential Forms}
-Recall the definitions of tensors and alternating forms given in the chapter on linear algebra.
+If you haven't yet, make sure to familiarize yourself with alternating tensors and wedge products, described in the chapter on linear algebra.
+
 \begin{importantdefinition}{Differential Form}{}
-	A function $\omega : \bR^n_p \mapsto \Lambda^k(\bR^n_p)$ is called a \tib{differential $k$-form}.
+	A function $\omega : \bR^n \mapsto \Lambda^k(\bR^n_p)$ is called a \tib{differential $k$-form}.
 \end{importantdefinition}
 Unless stated otherwise, we will assume that any given differential form is smooth.
 Since a scalar $c \in \bR$ is in a sense a zero-argument function into $\bR$, functions $f : \bR^n_p \to \bR$ are sometimes interpreted as differential $0$-forms, which allows the notation $f \wedge \omega := f \cdot \omega$.
 \begin{definition}
-	Let $f : \bR^n \to \bR$ be smooth. Then $Df(p)$ is a column vector, so we have $Df(p) \in \bR^n* = \Lambda^1(\bR^n)$. We obtain a $1$-form $df$ via
+	Let $f : \bR^n \to \bR$ be smooth. Then $Df(p)$ is a column vector, so we have $Df(p) \in (\bR^n)^* = \Lambda^1(\bR^n)$. We obtain a $1$-form $df$ via
 	\begin{align*}
 		df(p)(v_p) = Df(p)(v)
 	\end{align*}
@@ -742,7 +772,7 @@ Since a scalar $c \in \bR$ is in a sense a zero-argument function into $\bR$, fu
 \begin{importanttheorem}{}{}
 	If $dx^1(p), \hdots, dx^n(p)$ is the dual of the standard basis of $\bR^n_p$, then every differential $k$-form on $\bR^n_p$ can be written as
 	\begin{align*}
-		\omega(p) = \sum_{i_1 < \hdots i_k} w_{i_1, \hdots, i_k}(p) \cdot (dx^{i_1}(p) \wedge \hdots \wedge d^{i_k}(p))
+		\omega(p) = \sum_{i_1 < \hdots i_k} w_{i_1, \hdots, i_k}(p) \cdot (dx^{i_1}(p) \wedge \hdots \wedge dx^{i_k}(p))
 	\end{align*}
 	for some functions $w_{i_1, \hdots, i_k} : \bR^n_p \to \bR$, or
 	\begin{align*}
@@ -750,6 +780,24 @@ Since a scalar $c \in \bR$ is in a sense a zero-argument function into $\bR$, fu
 	\end{align*}
 	for short.
 \end{importanttheorem}
+Most importantly, this means that every $1$-form can be written as 
+\begin{align*}
+	\omega = \sum_{i = 1}^k \omega_i dx^i.
+\end{align*}
+For example, partial evaluation of the standard scalar product assigns to every $p \in \bR^n$ the map
+\begin{align*}
+	\scalar{p}{\cdot} : \bR^n \to \bR\\
+	v \mapsto \sum_{i = 1}^n p^i v^i.
+\end{align*}
+we can turn this map into a proper $1$-form by making it take tangent vectors as arguments:
+\begin{align*}
+	\scalar{p}{\cdot} : \bR^n_p \to \bR\\
+	v_p \mapsto \scalar{p}{v} = \sum_{i = 1}^n p^i v^i.
+\end{align*}
+We have $p^i = x^i(p)$ and $v^i = ~dx^i(p)(v_p)$, giving us
+\begin{align*}
+	\scalar{\cdot}{\cdot} = \sum_{i = 1}^n x^i ~dx^i
+\end{align*}
 \begin{theorem}
 	Let $f : \bR^n \to \bR$ be differentiable. Then
 	\begin{align*}
@@ -808,7 +856,7 @@ The operator $d$ changes $0$-forms $f : \bR^n \to \bR$ into $1$-forms $df : \bR^
 	\begin{align*}
 		d\omega 
 		&= \sum_{i_1 < \hdots < i_k} dw_{i_1, \hdots, i_k} \wedge dx^{i_1} \wedge \hdots \wedge dx^{i_k}\\
-		&= \sum_{i_1 < \hdots < i_k} \sum_{m = 1}^n \del_m w_{i_1, \hdots, i_k} \cdot dx^\alpha \wedge dx^{i_1} \wedge \hdots \wedge dx^{i_k}\\
+		&= \sum_{i_1 < \hdots < i_k} \sum_{m = 1}^n \del_m w_{i_1, \hdots, i_k} \cdot dx^m \wedge dx^{i_1} \wedge \hdots \wedge dx^{i_k}\\
 	\end{align*}
 \end{importantdefinition}
 \begin{lemma}
@@ -820,4 +868,288 @@ The operator $d$ changes $0$-forms $f : \bR^n \to \bR$ into $1$-forms $df : \bR^
 		d(\omega \wedge \eta) = d\omega \wedge \eta + (-1)^k\omega \wedge d\eta
 	\end{align*}
 \end{lemma}
-\chapter{Integration on Embedded Manifolds}
+\begin{importanttheorem}{Exterior Differentiation Commutes with Pullbacks}{}
+	If $\omega$ is a $k$-form on $\bR^m$ and $f : \bR^n \to \bR^m$ is differentiable, then
+	\begin{align*}
+		f^*(d\omega) = d(f*\omega)
+	\end{align*}
+\end{importanttheorem}
+\begin{importantdefinition}{Exactness and Closedness}{}
+	A differential form $\omega$ is called \tib{closed} if $d\omega = 0$ and \tib{exact} if $\omega = d\eta$ for some differential form $\eta$.
+\end{importantdefinition}
+\begin{importanttheorem}{Exact Forms are Closed}{}
+	For any form $\eta$, we have $d(d\eta) = 0$.
+\end{importanttheorem}
+Given any $1$-form $\eta = P ~dx + Q ~dy$ on $\bR^2$, its exterior derivative $d\eta$ is a $2$-form, given by
+\begin{align*}
+	d\eta 
+	&= (\del_1 P ~dx + \del_2 P ~dy) \wedge dx + (\del_1 Q ~dx + \del_2 Q ~dy) \wedge dy\\
+	&= \underbrace{\del_1 P ~(dx \wedge dx)}_{= 0} + \del_2 P ~(dy \wedge ~dx) + \del_1 Q ~(dx \wedge dy) + \underbrace{\del_2 Q ~(dy \wedge dy)}_{= 0}\\
+	&= (\del_1 Q - \del_2 P) ~dx \wedge dy.
+\end{align*}
+\begin{importantcorollary}{Exactness of $2$-forms}{}
+	A $2$-form $\omega = f ~(dx \wedge dy)$ is exact if and only if there exist smooth functions $P, Q : \bR^2 \to \bR$ such that
+	\begin{align*}
+		f = \del_1 Q - \del_2 P
+	\end{align*}
+\end{importantcorollary}
+Using a little integral trick, this condition turns out to be easily fulfillable, and the same trick continues to work in higher dimensions:
+\begin{importantcorollary}{}{}
+	Every $n$-form on $\bR^n$ is exact.
+\end{importantcorollary}
+\begin{proofsketch}
+	Any $n$-form on $\bR^n$ has the form
+	\begin{align*}
+		\omega = f ~(dx_1 \wedge \hdots \wedge dx_n)
+	\end{align*}
+	with $f : \bR^n \to \bR$, giving us $\omega = d\eta$ for the $n-1$ form $\eta$ given by
+	\begin{align*}
+		\eta := \lr(\int_{0}^{x_1} f(t, x_2, \hdots, x_n) ~dt) ~(dx_2 \wedge \hdots \wedge dx_n)
+	\end{align*}
+\end{proofsketch}
+\begin{proposition}
+	The $1$-form
+	\begin{align*}
+		\omega = \frac{-y}{x^2 + y^2} ~dx + \frac{x}{x^2 + y^2} ~dy,
+	\end{align*}
+	defined on $\bR^2 \setminus \lr{0}$, isn't exact on $\bR^2 \setminus \lr{0}$.
+\end{proposition}
+\begin{proofsketch}
+	On the right half-plane $\bR^2_{x > 0}$, we have $\omega = \del_1 \theta ~dx + \del_2 \theta ~dy = d\theta$, where $\theta = \arctan(y/x)$. If $\omega$ was exact we would obtain, up to addition of a constant, a smooth extension of $\theta = \arctan(y/x)$ from $\bR^2_{x > 0}$ to $\bR^2 \setminus \lr{0}$, which is impossible.
+\end{proofsketch}
+\begin{importanttheorem}{Poincaré Lemma in $\bR^n$}{}
+	If $S \subseteq \bR^n$ is star-shaped around $0$, then every closed differential form on $S$ is exact.
+\end{importanttheorem}
+
+\clearpage
+
+\section{Chains and Cubes}
+\begin{importantdefinition}{}{}
+	A \tib{singular $n$-cube in $S \subseteq \bR^k$} is a continuous function $c : [0,1]^n \to S$.
+\end{importantdefinition}
+The "singular" comes from the fact that we don't require $c$ to be injective. Notice that a $0$-cube is a point and a $1$-cube is a compact curve.
+\begin{importantdefinition}{}{}
+	A \tib{singular $n$-chain in $S \subseteq \bR^k$} is a finite sum of singular $n$-cubes with integer coefficients.
+\end{importantdefinition}
+Clearly, for every $n$-chain $c$, we can define an $(n-1)$-chain $\del c$ by taking the boundary. We want to formalize this notion.
+\begin{definition}
+	We denote by $I^n$ the standard $n$-cube 
+	\begin{align*}
+		I^n : [0,1]^n &\to \bR^n\\
+		 x &\mapsto x
+	\end{align*} 
+\end{definition}
+\begin{definition}
+	Given $i \in [1..n]$, we can define the \tib{$i$th-faces of $I^n$} to be the $(n-1)$-cubes
+	\begin{align*}
+		I^n_{(i,0)} : [0,1]^{n-1} &\to [0,1]^n\\
+		x &\mapsto (x^1, \hdots, x^{i-1},0,x^i, \hdots, x^{n-1})
+	\end{align*}
+	and
+	\begin{align*}
+		I^n_{(i,1)} : [0,1]^{n-1} &\to [0,1]^n\\
+		x &\mapsto (x^1, \hdots, x^{i-1},1,x^i, \hdots, x^{n-1})
+	\end{align*}
+\end{definition}
+\begin{definition}
+	Similarly, we define the faces of a general singular $n$-cube via
+	\begin{align*}
+		c_{(i,b)} = c \circ \lr(I^n_{(i,b)}) 
+	\end{align*}
+\end{definition}
+\begin{definition}
+	The boundary of the standard cube is now the $(n-1)$-chain
+	\begin{align*}
+		\del I^n = \sum_{i = 1}^n \sum_{b \in \lr{0,1}} (-1)^{i+b} I^n_{(i,b)}
+	\end{align*}
+	and, similarly, the boundary of a general singular $n$-cube $c$ is the $(n-1)$-chain
+	\begin{align*}
+		\del c = \sum_{i = 1}^n \sum_{b \in \lr{0,1}} (-1)^{i+b} c_{(i,b)}
+	\end{align*}
+	Finally, we obtain the boundary of an $n$-chain via linear extension:
+	\begin{align*}
+		\del \lr(\sum_{i} \lambda_i c_i) = \sum \lambda_i \del c_i
+	\end{align*}
+\end{definition}
+\begin{proposition}
+	If $c$ is an $n$-chain in an arbitrary set $S$, then we get $\del(\del c) = 0$.
+\end{proposition}
+\begin{proofsketch}
+	Notice that we assigned opposite signs to opposite faces. This may seem strange at first, but this convention is exactly what leads to $\del(\del c) = 0$ - each face ends up occuring twice, with opposite signs.
+\end{proofsketch}
+Our convention also makes sure that overlapping faces cancel nicely when dealing with chains made up of translated copies of the same cube - the cuboid $[0,1]^2 \times [0,2]$ can be represented as two copies of $[0,1]^3$.
+\newpar
+In general, this theorem doesn't have a converse - if $c$ is a chain in a set $S$ such that $\del c = 0$, there isnt necessarily a chain $d$ in $S$ such that $c = \del d$.
+\begin{proposition}
+	The $1$-chain
+	\begin{align*}
+		c_n : [0,1] &\to \bR^2 \setminus \lr{0}\\
+		t &\mapsto (\sin 2\pi n t, \cos 2\pi n t),
+	\end{align*}
+	with $n$ any nonzero integer, isn't the boundary of a $2$-chain in $\bR^2 \setminus \lr{0}$.
+\end{proposition}
+
+\clearpage
+
+\section{Stokes' Theorem in $\bR^n$}
+The typographical similarities between a differential form $d$, where $d^2 = 0$, and the boundary operator $\del$, which fulfills $\del^2 = 0$, isn't a coincidence - the connection is given by integrating forms over chains.
+\begin{importantdefinition}{Integration Forms over Cubes}{}
+	Let $\omega$ be a $k$-form on $[0,1]^k$. Recall that we have
+	\begin{align*}
+		\omega = f dx^1 \wedge \hdots \wedge dx^k
+	\end{align*}
+	for some unique function $f : [0,1]^k \to \bR$. We can thus define integrations of forms by the confusingly trivial formula
+	\begin{align*}
+		\int_{[0,1]^k} \omega := \int_{[0,1]^k} f.
+	\end{align*}
+	We could write this out as
+	\begin{align*}
+		\int_{[0,1]^k}f dx^1 \wedge \hdots \wedge dx^k = \int_{[0,1]^k} f(x^1, \hdots, x^k) dx^1 \hdots dx^k.
+	\end{align*}
+	More generally, we can integrate $k$-forms on a set $S$ over arbitrary (differentiable) $k$-cubes in $S$ by integrating their pushforwards:
+	\begin{align*}
+		\int_c \omega := \int_{[0,1]^k} c^*\omega
+	\end{align*}
+	We need to define the case $k = 0$ separately, which we do by setting
+	\begin{align*}
+		\int_c \omega = \omega(c(0)).
+	\end{align*}
+	Lastly, we once again extend our definition from cubes to chains by linear extension - if $c$ is a $k$-chain $c = \sum \lambda_i c_i$, we set
+	\begin{align*}
+		\int_c \omega = \sum \lambda_i \int_{c_i} \omega
+	\end{align*}
+\end{importantdefinition}
+There is one very important pitfall here: We are calculating \tib{oriented volumes}. Our standard form $\omega = f dx^1 \wedge \hdots \wedge dx^k$ assumes that our wedge products are brought into a canonical order. If we want to integrate over a form $f dx^2 \wedge dx^1$, we have to rewrite our form into $f dx^2 \wedge dx^1 = -f dx^1 \wedge dx^2$, and only then can we integrate. Trying to integrate a wedge product with a different orientation the exact same way leads to issues, since Fubini's theorem would then tell us
+\begin{align*}
+	\int_{[0,1]^2} f dx^1 \wedge dx^2
+	&=
+	\int_0^1 \int_0^1 f dx^1 dx^2
+	=
+	\int_0^1 \int_0^1 f dx^2 dx^1\\
+	&=
+	\int_{[0,1]^2} f dx^2 \wedge dx^1
+	=
+	- \int_{[0,1]^2} f dx^1 \wedge dx^2	
+\end{align*}
+An integral of a $1$-form over a $1$-chain is often called a \tib{line integral}, and an integral of a $2$-form over $2$-cube is called a \tib{surface integral}. We investigate these more closely in a later chapter on classical results that follow directly from Stokes' theorem.
+\newpar
+\begin{theorem}
+	Let $c$ be a singular $k$-cube. Let $\omega$ be a $k$-form. Let $p : [0,1]^k \to [0,1]^l$ be an orientation-preserving bijection, i.e. $\det p'(x) \geq 0$ for all $x$. Then
+	\begin{align*}
+		\int_c \omega = \int_{c \circ p} \omega
+	\end{align*}
+\end{theorem}
+The beauty of this notion of integrating differential forms is that one of the most important results in modern mathematics now follows immediately by very straightforward calculation:
+\begin{importanttheorem}{Stokes' Theorem in $\bR^n$}{}
+	Let $\omega$ be a $(k-1)$-form on an open set $U \subseteq \bR^n$. Let $c$ be a $k$-chain in $U$. Then
+	\begin{align*}
+		\int_c ~d\omega = \int_{\del c} \omega.
+	\end{align*}
+\end{importanttheorem}
+For $k = 1$, this is just the fundamental theorem of calculus!
+\begin{proof}
+	Suppose first that $c = I^k$ and that $\omega$ is a $(k-1)$-form on $[0,1]^k$.
+	Using the standard basis for the space of alternating tensors, we know that we can write $\omega$ as a sum of $(k-1)$-forms
+	\begin{align*}
+		f_i \bigwedge_{m \neq i} dx^m,
+	\end{align*}
+	with one such term for each $i$. If we prove our theorem for each of these, the general result follows from linearity of integrals and exterior derivatives.
+	\newpar
+	Our desired equality can now be established by direct calculation: The faces of our cube fulfill
+	\begin{align*}
+		\int_{[0,1]^{k-1}} {I^k_{(j,\alpha)}}^*\lr(f \bigwedge_{m \neq i} dx^m)
+		&=
+		\begin{cases}
+			\int_{[0,1]^k} f(x^1, \hdots, \alpha, \hdots, x^k) \bigwedge_{m} dx^m & j = i\\
+			0 & j \neq i\\
+		\end{cases}
+	\end{align*}
+	Thus, the outer sum of the boundary integral collapses:
+	\begin{align*}
+		\int_{\del I^k} f \bigwedge_{m \neq i} dx^m
+		&=
+		\sum_{j = 1}^k \sum_{\alpha \in {0,1}} (-1)^{j+\alpha} \int_{[0,1]^{k-1}} {I^k_{(j,\alpha)}}^*\lr(f \bigwedge_{m \neq i} dx^m)\\
+		&=
+		\sum_{\alpha \in {0,1}} (-1)^{i+\alpha} \int_{[0,1]^k} f(x^1, \hdots, \alpha, \hdots, x^k) \bigwedge_{m} dx^m\\
+		&=
+		(-1)^{i} \int_{[0,1]^k} f(x^1, \hdots, 0, \hdots, x^k) \bigwedge_{m} dx^m\\ 
+		&+
+		(-1)^{i+1} \int_{[0,1]^k} f(x^1, \hdots, 1, \hdots, x^k) \bigwedge_{m} dx^m
+	\end{align*}
+	On the other hand, we have
+	\begin{align*}
+		\int_{I^k} d\lr(f \bigwedge_{m \neq i} dx^m)
+		&=
+		\int_{I^k} \del_i f dx^i \wedge \bigwedge_{m \neq i} dx^m\\
+		&=
+		(-1)^{i-1} \int_{I^k} \del_i f \bigwedge_{m} dx^m
+	\end{align*}
+	We can rewrite this term into our desired form from the last equation by writing $\int_{I^k} \del_i f$ as an iterated integral using Fubini's theorem and then applying the fundamental theorem of calculus to the innermost term:
+	\begin{align*}
+		\int_{I^k} \del_i f \bigwedge_{m} dx^m
+		&=
+		\int_0^1 \hdots \int_0^1 \lr(\int_0^1 \del_i f dx^i) dx^1 \hdots dx^{i-1} dx^{i+1} \hdots dx^k\\
+		&=
+		\int_0^1 \hdots \int_0^1 \lr(f(x^1, \hdots, 1, \hdots, x^k) - f(x^1, \hdots, 0, \hdots, x^k)) dx^1 \hdots dx^{i-1} dx^{i+1} \hdots dx^k
+	\end{align*}
+	Since our integrands are constant in the $i$-th term, we can add an extra integral over $dx^i$ without changing the result, giving us
+	\begin{align*}
+		\int_{I^k} \del_i f \bigwedge_{m} dx^m = \int_{[0,1]^k} \lr(f(x^1, \hdots, 1, \hdots, x^k) - f(x^1, \hdots, 0, \hdots, x^k))
+	\end{align*}
+	and thus
+	\begin{align*}
+		\int_{I^k} d\lr(f \bigwedge_{m \neq i} dx^m)
+		&=
+		(-1)^{i-1} \int_{[0,1]^k} \lr(f(x^1, \hdots, 1, \hdots, x^k) - f(x^1, \hdots, 0, \hdots, x^k))\\
+		&=
+		\int_{\del I^k} f \bigwedge_{m \neq i} dx^m
+	\end{align*}
+	For an arbitrary singular $n$-cube, we thus get
+	\begin{align*}
+		\int_c d\omega 
+		&= \int_{I^k}c^*(d\omega)\\
+		&= \int_{I^k}d(c^*\omega)\\
+		&= \int_{\del I^k}(c^*\omega)\\
+		&= \int_{\del c}\omega,
+	\end{align*}
+	and the result for general chains follows directly by linear extension.
+\end{proof}
+\chapter{First Steps in Complex Analysis}
+\section{Holomorphic Functions}
+\section{The Cauchy Integral Theorems}
+\chapter{Embedded Manifolds}
+\section{Embedded Manifolds}
+\section{Fields and Forms on Embedded Manifolds}
+\section{Volume Elements}
+\clearpage
+\section{Stokes' Theorem for Embedded Manifolds}
+\begin{importanttheorem}{Stokes' Theorem for Embedded Manifolds}{}
+	Let $M$ be a compact oriented $n$-dimensional embedded manifold with boundary. Let $\omega$ be a $(k-1)$-form on $M$. Then
+	\begin{align*}
+		\int_M d\omega = \int_{\del M} \omega
+	\end{align*}
+\end{importanttheorem}
+\begin{proofsketch}
+	We know that Stokes' theorem holds for any singular cube inside $M$. We can thus cover $M$ by singular cubes and use a partition of unity to extend the result to all of $M$.
+\end{proofsketch}
+\chapter{Classical Vector Calculus}
+\section{The Stokes-Type Triplets}
+\begin{importanttheorem}{Green's Theorem}{}
+	Let $M \subseteq \bR^2$ be a compact two-dimensional manifold with boundary equipped with the standard orientation. Let $\alpha, \beta : M \to \bR$ be differentiable. Then
+	\begin{align*}
+		\int_{\del M} \alpha dx + \beta dy = \int_M (\del_x \beta - \del_y \alpha) ~dx dy
+	\end{align*} 
+\end{importanttheorem}
+Note that Green's Theorem is generally interpreted as a statement about closed curves and their interior, where $\del M$ is the trace of a curve and $M$ is the region it encloses. Similarly, the following two theorems are best interpreted as a statement about a surface $\del M \subseteq \bR^3$ enclosing a region $M$.
+\begin{importanttheorem}{Divergence Theorem}{}
+	Let $M \subseteq \bR^3$ be a compact three-dimensional manifold with boundary equipped with the standard orientation. Let $n$ be the unit outward normal on $\del M$. Let $F$ be a differentiable vector field on $M$. Then
+	\begin{align*}
+		\int_M \div F ~dV = \int_{\del M} \scalar{F}{n} dA
+	\end{align*}
+\end{importanttheorem}
+\begin{importanttheorem}{Classical Stokes' Theorem}{}
+	Let $M \subseteq \bR^3$ be a compact three-dimensional manifold with boundary equipped with the standard orientation. Let $n$ be the outward unit normal on $M$. Let $T$ be unique positively oriented unit tangent vector field on $\del M$. Let $F$ be a differentiable vector field in an open set containing $M$. Then
+	\begin{align*}
+		\int_M \scalar{\curl F}{n} dA = \int_{\del M} \scalar{F}{T} ds
+	\end{align*}
+\end{importanttheorem}
